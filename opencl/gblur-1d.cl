@@ -26,7 +26,7 @@ __kernel void fir_ver_blur (const global float *src_buf,
                                   global float *dst_buf,
                             const global float *cmatrix,
                             const        int    clen,
-                            const        int    nc)
+                            const        int    nchannels)
 {
     const int gidx          = get_global_id (0);
     const int gidy          = get_global_id (1);
@@ -35,18 +35,18 @@ __kernel void fir_ver_blur (const global float *src_buf,
 
     const int half_clen     = clen / 2;
 
-    const int src_offset    = (gidx + (gidy + half_clen) * src_rowstride) * nc;
-    const int dst_offset    = (gidx +  gidy              * dst_rowstride) * nc;
+    const int src_offset    = (gidx + (gidy + half_clen) * src_rowstride) * nchannels;
+    const int dst_offset    = (gidx +  gidy              * dst_rowstride) * nchannels;
 
-    const int src_start_ind = src_offset - half_clen * src_rowstride * nc;
+    const int src_start_ind = src_offset - half_clen * src_rowstride * nchannels;
 
     float v[MAX_CHANNELS] = {0.0f};
 
     for (int i = 0; i < clen; i++)
-      for(int comp = 0; comp < nc; comp++)
-        v[comp] += src_buf[src_start_ind + i * src_rowstride * nc + comp] * cmatrix[i];
+      for (int comp = 0; comp < nchannels; comp++)
+        v[comp] += src_buf[src_start_ind + i * src_rowstride * nchannels + comp] * cmatrix[i];
 
-    for(int comp = 0; comp < nc; comp++)
+    for (int comp = 0; comp < nchannels; comp++)
       dst_buf[dst_offset + comp] = v[comp];
 }
 
@@ -54,7 +54,7 @@ __kernel void fir_hor_blur (const global float *src_buf,
                                   global float *dst_buf,
                             const global float *cmatrix,
                             const        int    clen,
-                            const        int    nc)
+                            const        int    nchannels)
 { 
     const int gidx          = get_global_id (0);
     const int gidy          = get_global_id (1);
@@ -63,18 +63,18 @@ __kernel void fir_hor_blur (const global float *src_buf,
 
     const int half_clen     = clen / 2;
 
-    const int src_offset    = (gidx + gidy * src_rowstride + half_clen) * nc;
-    const int dst_offset    = (gidx + gidy * dst_rowstride) * nc;
+    const int src_offset    = (gidx + gidy * src_rowstride + half_clen) * nchannels;
+    const int dst_offset    = (gidx + gidy * dst_rowstride) * nchannels;
 
-    const int src_start_ind = src_offset - half_clen * nc;
+    const int src_start_ind = src_offset - half_clen * nchannels;
 
     float v[MAX_CHANNELS] = {0.0f};
 
     for (int i = 0; i < clen; i++)
-      for(int comp = 0; comp < nc; comp++)
-        v[comp] += src_buf[(src_start_ind + i * nc + comp)] * cmatrix[i];
+      for (int comp = 0; comp < nchannels; comp++)
+        v[comp] += src_buf[(src_start_ind + i * nchannels + comp)] * cmatrix[i];
 
-    for(int comp = 0; comp < nc; comp++)
+    for (int comp = 0; comp < nchannels; comp++)
       dst_buf[dst_offset + comp] = v[comp];
 }
 
