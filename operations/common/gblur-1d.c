@@ -853,8 +853,10 @@ cl_gaussian_blur (cl_mem                 in_tex,
   CL_CHECK;
 
   if (nchannels != 4)
-    cl_err = gegl_clSetKernelArg (cl_data->kernel[kernel_num], 4, sizeof(cl_int), (void*)&nchannels);
-
+    {
+      cl_err = gegl_clSetKernelArg (cl_data->kernel[kernel_num], 4, sizeof(cl_int), (void*)&nchannels);
+      CL_CHECK;
+    }
   cl_err = gegl_clEnqueueNDRangeKernel (gegl_cl_get_command_queue (),
                                         cl_data->kernel[kernel_num], 2,
                                         NULL, global_ws, NULL,
@@ -1315,7 +1317,7 @@ gegl_gblur_1d_process (GeglOperation       *operation,
   else
     {
       gfloat     *cmatrix;
-      gint        clen        = fir_gen_convolve_matrix (std_dev, &cmatrix);
+      gint        clen      = fir_gen_convolve_matrix (std_dev, &cmatrix);
 
       /* INSTRUCTIONS: To implement other format cases 
          The general kernel should run for any format, to add support to other formats,
@@ -1331,38 +1333,34 @@ gegl_gblur_1d_process (GeglOperation       *operation,
           if (in_format)
             {
               const Babl *model = babl_format_get_model (in_format);
-              if (babl_model_is (model, "RGB") ||
+              if (babl_model_is (model, "RGB")            ||
                   babl_model_is (model, "R'G'B'"))
                 {
                   format = "RGBA float"; 
-                  // Changing to RGBA allows for float4.
+                  // Changing to RGBA allows the use of vectorized kernel.
                   isSupported = TRUE;
                 }
-              else if (babl_model_is (model, "RGBA") || 
-                      babl_model_is (model, "R'G'B'A"))
+              else if (babl_model_is (model, "RGBA")      || 
+                      babl_model_is (model, "R'G'B'A")    ||
+                      babl_model_is (model, "RaGaBaA")    ||
+                      babl_model_is (model, "R'aG'aB'aA"))
                 {
                   format = "RaGaBaA float";
                   isSupported = TRUE;
                 }
-              else if (babl_model_is (model, "RaGaBaA") ||
-                       babl_model_is (model, "R'aG'aB'aA"))
-                {
-                  format = "RaGaBaA float";
-                  isSupported = TRUE;
-                }
-              else if (babl_model_is (model, "Y") || 
+              else if (babl_model_is (model, "Y")         || 
                        babl_model_is (model, "Y'"))
                 {
                   format = "YaA float";
                   isSupported = TRUE;
                 }
-              else if (babl_model_is (model, "YA") || 
+              else if (babl_model_is (model, "YA")        || 
                        babl_model_is (model, "Y'A"))
                 {
                   format = "YA float";
                   isSupported = TRUE;
                 }
-              else if (babl_model_is (model, "YaA") ||
+              else if (babl_model_is (model, "YaA")       ||
                        babl_model_is (model, "Y'aA"))
                 {
                   format = "YaA float";
@@ -1378,9 +1376,9 @@ gegl_gblur_1d_process (GeglOperation       *operation,
                   format = "CMYK float";
                   isSupported = TRUE;;
                 }
-              else if (babl_model_is (model, "cmykA") ||
+              else if (babl_model_is (model, "cmykA")     ||
                        babl_model_is (model, "camayakaA") ||
-                       babl_model_is (model, "CMYKA") ||
+                       babl_model_is (model, "CMYKA")     ||
                        babl_model_is (model, "CaMaYaKaA"))
                 {
                   format = "camayakaA float";
@@ -1394,7 +1392,7 @@ gegl_gblur_1d_process (GeglOperation       *operation,
                 // Modify MAX_CHANNELS in gblur-1d.cl to add support for more than 5.
               }
 
-          if (isSupported && fir_cl_process(input, output, result, babl_format_with_space (format, space), 
+          if (isSupported && fir_cl_process (input, output, result, babl_format_with_space (format, space), 
                             nchannels, cmatrix, clen, o->orientation, abyss_policy))
             {
               gegl_free (cmatrix);
