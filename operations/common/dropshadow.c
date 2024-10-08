@@ -75,7 +75,7 @@ property_double (opacity, _("Opacity"), 0.5)
   value_range   (0.0, 2.0)
   ui_steps      (0.01, 0.10)
 
-property_boolean (enable_knockout, _("Enable Knockout"), FALSE)
+property_boolean (knockout, _("Enable Knockout"), FALSE)
     description (_("Remove the original content while keeping the shadow"))
 
 
@@ -116,8 +116,8 @@ update_graph (GeglOperation *operation)
   else
   xgrow = state->nothing;
 
-  if (o->enable_knockout) xover  = state->dstout;
-  if (!o->enable_knockout) xover  = state->over;
+  if (o->knockout) xover  = state->dstout;
+  if (!o->knockout) xover  = state->over;
 
   gegl_node_link_many (state->input, xgrow, state->darken,  state->blur,  state->opacity, state->translate, xover, state->output,
                        NULL);
