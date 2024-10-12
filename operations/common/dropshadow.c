@@ -75,7 +75,7 @@ property_double (opacity, _("Opacity"), 0.5)
   value_range   (0.0, 2.0)
   ui_steps      (0.01, 0.10)
 
-property_boolean (knockout, _("Enable Knockout"), FALSE)
+property_boolean (knockout, _("Knockout"), FALSE)
     description (_("Remove the original content while keeping the shadow"))
 
 
