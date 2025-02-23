@@ -69,7 +69,7 @@ property_boolean (field_matching, _("Field matching"), FALSE)
 
 #else
 
-#define GEGL_OP_FILTER
+#define GEGL_OP_AREA_FILTER
 #define GEGL_OP_NAME perlovka
 #define GEGL_OP_C_SOURCE perlovka.c
 
@@ -93,26 +93,6 @@ void normalize (int *data, gint size);
 
 void read_options (GeglOperation *operation, PerlovkaOptions *options);
 
-static GeglRectangle
-get_required_for_output (GeglOperation *operation, const gchar *input_pad,
-                         const GeglRectangle *roi)
-{
-  return gegl_operation_get_bounding_box (operation);
-}
-
-static GeglRectangle
-get_invalidated_by_change (GeglOperation *operation, const gchar *input_pad,
-                           const GeglRectangle *roi)
-{
-  return gegl_operation_get_bounding_box (operation);
-}
-
-static GeglRectangle
-get_cached_region (GeglOperation *operation, const GeglRectangle *roi)
-{
-  return gegl_operation_get_bounding_box (operation);
-}
-
 static void
 prepare (GeglOperation *operation)
 {
@@ -123,54 +103,20 @@ prepare (GeglOperation *operation)
   gegl_operation_set_format (operation, "output", format);
 }
 
-void
-normalize (int *data, gint size)
+static void
+clamp (int *data, gint size)
 {
-  int amplitude;
-  double q;
+  int value;
 
-  int min = INT_MAX;
-  int max = INT_MIN;
-  int *end = data + size;
-  int *ptr = data;
-
-  while (ptr < end)
+  int *pend = data + size;
+  while (data < pend)
     {
-      min = MIN (min, *ptr);
-      max = MAX (max, *ptr);
-      ++ptr;
-    }
-
-  amplitude = max - min;
-
-  /*
-      Can't do linear transformation in one go:
-      if negative values have been discovered but the amplitude is
-      well inside byte limits,  we may get channel's hystogram
-      widening which is outside the filter's responsibility zone.
-      We compensate data once from below and then (only if needed) from above.
-  */
-
-  if (min < 0)
-    {
-      ptr = data;
-      while (ptr < end)
-        {
-          *ptr -= min;
-          ++ptr;
-        }
-    }
-
-  if (amplitude > USHRT_MAX)
-    {
-      q = (double)USHRT_MAX / (double)amplitude;
-
-      ptr = data;
-      while (ptr < end)
-        {
-          *ptr = (int)((double)*ptr * q);
-          ++ptr;
-        }
+      value = *data;
+      if (value < 1)
+        *data = 0;
+      else if (value > USHRT_MAX)
+        *data = USHRT_MAX;
+      ++data;
     }
 }
 
@@ -223,18 +169,47 @@ read_options (GeglOperation *operation, PerlovkaOptions *options)
     }
 }
 
+static void
+move_and_shrink(guint16 *buffer, gint radius, gint components, gint width, gint height)
+{
+  gint source_stride = width * components;
+  gint dest_stride = (width - radius * 2) * components;
+  gint radius_stride = radius * components;
+
+  guint16 *psource = buffer + radius * source_stride;
+  guint16 *pend = buffer + (height - radius) * source_stride;
+  guint16 *psource_end;
+
+  while (psource < pend)
+    {
+      psource += radius_stride;
+      psource_end = psource + dest_stride;
+      while (psource < psource_end)
+      {
+        for (int i = components; i > 0; --i)
+          {
+            *buffer = *psource;
+            ++buffer;
+            ++psource;
+          }
+      }
+      psource += radius_stride;
+    }
+}
+
 static gboolean
 process (GeglOperation *operation, GeglBuffer *input, GeglBuffer *output,
          const GeglRectangle *roi, gint level)
 {
   PerlovkaOptions options;
+  GeglRectangle compute = gegl_operation_get_required_for_output (operation, "input", roi);
   const Babl *format = babl_format (format_code);
   guint16 *buffer, *pbuffer;
   int *perlovka_data, *pdata, *pend;
 
   gint components = babl_format_get_n_components (format);
-  gint width = roi->width;
-  gint height = roi->height;
+  gint width = compute.width;
+  gint height = compute.height;
   gint size = width * height;
   double tick_size = 1 / components;
   double position = -tick_size;
@@ -255,7 +230,7 @@ process (GeglOperation *operation, GeglBuffer *input, GeglBuffer *output,
   perlovka_data = g_new (int, size);
   pend = perlovka_data + size;
 
-  gegl_buffer_get (input, roi, 1.0, format, buffer, GEGL_AUTO_ROWSTRIDE,
+  gegl_buffer_get (input, &compute, 1.0, format, buffer, GEGL_AUTO_ROWSTRIDE,
                    GEGL_ABYSS_NONE);
 
   pbuffer = buffer;
@@ -269,7 +244,7 @@ process (GeglOperation *operation, GeglBuffer *input, GeglBuffer *output,
 
   options.data = perlovka_data;
   perlovka_denoize (&options);
-  normalize (perlovka_data, size);
+  clamp (perlovka_data, size);
 
   pbuffer = buffer;
   pdata = perlovka_data;
@@ -279,6 +254,8 @@ process (GeglOperation *operation, GeglBuffer *input, GeglBuffer *output,
       ++pdata;
       pbuffer += components;
     }
+
+  move_and_shrink(buffer, options.radius, components, width, height);
 
   gegl_buffer_set (output, roi, 0, format, buffer, GEGL_AUTO_ROWSTRIDE);
 
@@ -299,12 +276,7 @@ gegl_op_class_init (GeglOpClass *klass)
   operation_class = GEGL_OPERATION_CLASS (klass);
   filter_class = GEGL_OPERATION_FILTER_CLASS (klass);
 
-  operation_class->get_required_for_output = get_required_for_output;
-  operation_class->get_invalidated_by_change = get_invalidated_by_change;
-  operation_class->get_cached_region = get_cached_region;
-
   operation_class->prepare = prepare;
-
   filter_class->process = process;
 
   gegl_operation_class_set_keys (operation_class,
