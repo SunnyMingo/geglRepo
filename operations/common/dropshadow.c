@@ -91,7 +91,6 @@ typedef struct
 {
   GeglNode *input;
   GeglNode *grow;
-  GeglNode *fix;
   GeglNode *darken;
   GeglNode *blur;
   GeglNode *opacity;
@@ -100,6 +99,7 @@ typedef struct
   GeglNode *over;
   GeglNode *dstout;
   GeglNode *nothing;
+  GeglNode *alpha_clip;
   GeglNode *output;
 } State;
 
@@ -120,7 +120,7 @@ update_graph (GeglOperation *operation)
   if (o->knockout) xover  = state->dstout;
   if (!o->knockout) xover  = state->over;
 
-  gegl_node_link_many (state->input, xgrow, state->darken,  state->blur,  state->opacity, state->translate, xover, state->fix, state->output,
+  gegl_node_link_many (state->input, xgrow, state->darken,  state->blur,  state->opacity, state->translate, xover, state->alpha_clip, state->output,
                        NULL);
   gegl_node_connect (xover, "aux", state->input, "output");
   gegl_node_connect (state->darken, "aux", state->color, "output");
@@ -133,7 +133,7 @@ attach (GeglOperation *operation)
 {
   GeglProperties *o = GEGL_PROPERTIES (operation);
   GeglNode  *gegl = operation->node;
-  GeglNode  *input, *output, /* *over, *translate, *opacity, */ *grow, *blur, *darken, *fix, *color;
+  GeglNode  *input, *output, /* *over, *translate, *opacity, */ *grow, *blur, *darken, *alpha_clip, *color;
   GeglColor *black_color = gegl_color_new ("rgb(0.0,0.0,0.0)");
 
   input     = gegl_node_get_input_proxy (gegl, "input");
@@ -150,9 +150,7 @@ attach (GeglOperation *operation)
                                          "alpha-percentile", 100.0,
                                          "abyss-policy",     GEGL_ABYSS_NONE,
                                          NULL);
-  fix      = gegl_node_new_child (gegl, "operation", "gegl:median-blur",
-                                         "radius",       0,
-                                         "abyss-policy",     GEGL_ABYSS_NONE,
+  alpha_clip      = gegl_node_new_child (gegl, "operation", "gegl:alpha-clip",
                                          NULL);
   darken    = gegl_node_new_child (gegl, "operation", "gegl:src-in", NULL);
   color     = gegl_node_new_child (gegl, "operation", "gegl:color",
@@ -164,7 +162,7 @@ attach (GeglOperation *operation)
   state->grow = grow;
   state->darken = darken;
   state->blur = blur;
-  state->fix = fix;
+  state->alpha_clip = alpha_clip;
   state->color  = color;
   state->input     = input     = gegl_node_get_input_proxy (gegl, "input");
   state->output    = output    = gegl_node_get_output_proxy (gegl, "output");
@@ -175,7 +173,7 @@ attach (GeglOperation *operation)
   state->opacity    = gegl_node_new_child (gegl, "operation", "gegl:opacity", NULL);
   g_object_unref (black_color);
 
-  gegl_node_link_many (input, grow, darken, blur, /*opacity,  translate, over,*/ fix, output,
+  gegl_node_link_many (input, grow, darken, blur, /*opacity,  translate, over,*/ alpha_clip, output,
                        NULL);
 /*  gegl_node_connect (over, "aux", input, "output"); */
   gegl_node_connect (darken, "aux", color, "output");
