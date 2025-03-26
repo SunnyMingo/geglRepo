@@ -1,3 +1,4 @@
+
 /* This file is an image processing operation for GEGL
  *
  * GEGL is free software; you can redistribute it and/or
@@ -24,7 +25,7 @@ color-overlay  value=#ffffff
 gaussian-blur std-dev-x=1 std-dev-y=1
 emboss azimuth=44 depth=29 
 id=1
-dst-out aux=[ ref=1 dst-over aux=[ color value=#000000  ]  crop  color-to-alpha opacity-threshold=0.14 color-overlay value=#000000 ]  ]
+dst-out aux=[ ref=1 dst-over aux=[ color value=#000000  ]  color-to-alpha opacity-threshold=0.14 color-overlay value=#000000 ]  ]
 color-overlay value=#ffffff
 gaussian-blur std-dev-x=0 std-dev-y=0
  */
@@ -36,7 +37,7 @@ gaussian-blur std-dev-x=0 std-dev-y=0
 
 
 #define GLASSTEXT \
-" id=1 dst-out aux=[ ref=1 dst-over aux=[ color value=#000000  ]  crop  color-to-alpha opacity-threshold=0.14 color-overlay value=#000000 ]  ]  "\
+" id=1 dst-out aux=[ ref=1 dst-over aux=[ color value=#000000  ] color-to-alpha opacity-threshold=0.14 color-overlay value=#000000 ]  ]  "\
 
 property_double (azimuth, _("Azimuth"), 30.0)
     description (_("Light angle of the shine"))
@@ -112,11 +113,11 @@ static void attach (GeglOperation *operation)
                                   NULL);
 
   retract    = gegl_node_new_child (gegl,
-                                  "operation", "gegl:gaussian-blur",
+                                  "operation", "gegl:gaussian-blur", "abyss-policy", 0, "clip-extent", 0,
                                   NULL);
 
   gaussian    = gegl_node_new_child (gegl,
-                                  "operation", "gegl:gaussian-blur",
+                                  "operation", "gegl:gaussian-blur", "abyss-policy", 0, "clip-extent", 0,
                                   NULL);
 
 
