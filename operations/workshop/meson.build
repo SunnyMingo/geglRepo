@@ -20,8 +20,7 @@ gegl_workshop_sources = files(
   'rawbayer-load.c',
   'segment-kmeans.c',
   'shuffle-search.c',
-  'selective-hue-saturation.c',
-  'styles.c'
+  'selective-hue-saturation.c'
 )
 
 gegl_workshop_sources += custom_target('module_workshop.c',
@@ -33,7 +32,7 @@ gegl_workshop_sources += custom_target('module_workshop.c',
 
 gegl_workshop = shared_library('gegl-workshop',
   gegl_workshop_sources,
-  include_directories: [ rootInclude, geglInclude, ],
+  include_directories: [ rootInclude, geglInclude],
   dependencies: [
     babl,
     glib,

@@ -17,11 +17,7 @@
  * 2022 Sam Lester (GEGL inner glow) *2023 InnerShadow for GEGL Styles
  */
 
- /* The name innerglow has already been taken by Sam's most popular text styling plugin GEGL Effects. Which is a incompatible fork of this. (they cannot be swapped)
-    Releases of GEGL Effects post May 2023 use (namespace:innerglow) name space but for now thousands of people are using the plugin and they will experience a breakage
-    if they don't rountinely update. I assume they don't. */
-
- /* This filter is a stand alone meant to be fused with Gimp's blending options. But it also is meant to be called with GEGL Styles 
+ /* This filter is a stand alone meant to be fused with Gimp's blending options. But it also is meant to be called with GEGL Styles
     From a technical perspective this is literally inverted transparency a drop shadow then removal of the color fill that drop shadow applied too*/
 
 
@@ -29,11 +25,6 @@
 #include <glib/gi18n-lib.h>
 
 #ifdef GEGL_PROPERTIES
-
-#define IGGUIDE \
-"id=1 dst-atop aux=[ ref=1 color value=#ffffff ] crop  xor srgb=true aux=[ ref=1 ] color-overlay value=#000000 "\
- /* This is a GEGL Graph. It replaces color with transparency and transparency with color. */
-
 
 enum_start (gegl_innerglow_grow_shape)
   enum_value (GEGL_INNERGLOW_GROW_SHAPE_SQUARE,  "squareig",  N_("Square"))
@@ -50,16 +41,14 @@ property_enum   (grow_shape, _("Grow shape"),
 
 property_double (x, _("X"), 0.0)
   description   (_("Horizontal shadow offset"))
-  ui_range      (-15.0, 15.0)
-  value_range   (-15.0, 15.0)
+  ui_range      (-30.0, 30.0)
   ui_steps      (1, 2)
   ui_meta       ("unit", "pixel-distance")
   ui_meta       ("axis", "x")
 
 property_double (y, _("Y"), 0.0)
   description   (_("Vertical shadow offset"))
-  ui_range      (-15.0, 15.0)
-  value_range   (-15.0, 15.0)
+  ui_range      (-30.0, 30.0)
   ui_steps      (1, 2)
   ui_meta       ("unit", "pixel-distance")
   ui_meta       ("axis", "y")
@@ -75,8 +64,8 @@ property_double (radius, _("Blur radius"), 7.5)
 
 
 property_double (grow_radius, _("Grow radius"), 4.0)
-  value_range   (2, 30.0)
-  ui_range      (2, 30.0)
+  value_range   (1, 30.0)
+  ui_range      (1, 30.0)
   ui_digits     (0)
   ui_steps      (1, 5)
   ui_gamma      (1.5)
@@ -93,9 +82,9 @@ property_color (value, _("Color"), "#fbff00")
     ui_meta     ("role", "color-primary")
 
 
-property_double  (cover, _("Median fix for non-effected pixels on edges"), 60)
+property_double  (cover, _("Median fix for non-affected pixels on edges"), 60)
   value_range (50, 100)
-  description (_("Median Blur covers uneffected pixels. Making this slider too high will make it outline-like. So only slide it as high as you need to cover thin shape corners."))
+  description (_("Median Blur covers unaffected pixels. Making this slider too high will make it outline-like. So only slide it as high as you need to cover thin shape corners."))
  /* This option has to be visible as certain inner shadows will look bad if it is locked at 100. And if it is disabled all the pixels on the text's edges will be unmodified.  */
 
 #else
@@ -109,58 +98,62 @@ property_double  (cover, _("Median fix for non-effected pixels on edges"), 60)
 static void attach (GeglOperation *operation)
 {
   GeglNode *gegl = operation->node;
-  GeglNode *input, *it, *shadow, *hiddencolor, *color, *atop, *median, *in,  *output;
-  GeglColor *hidden_color = gegl_color_new ("#00ffffAA");
- /* Inner Glow's GEGL Graph will break without this hidden color */
+  GeglNode *input, *color, *translate, *out, *median, *medianfix, *crop, *opacity, *gaussian,  *output;
 
   input    = gegl_node_get_input_proxy (gegl, "input");
   output   = gegl_node_get_output_proxy (gegl, "output");
 
-
-  it    = gegl_node_new_child (gegl,
-                                  "operation", "gegl:gegl", "string", IGGUIDE,
-                                  NULL);
- /* Inner Glow's GEGL Graph will break without this hidden GEGL graph.*/
-
-  in    = gegl_node_new_child (gegl,
-                                  "operation", "gegl:src-in",
+ gaussian    = gegl_node_new_child (gegl,
+                                  "operation", "gegl:gaussian-blur", "abyss-policy", 0, "clip-extent", FALSE,  
                                   NULL);
 
-  shadow    = gegl_node_new_child (gegl,
-                                  "operation", "gegl:dropshadow",
+ opacity    = gegl_node_new_child (gegl,
+                                  "operation", "gegl:opacity", 
                                   NULL);
 
-  hiddencolor    = gegl_node_new_child (gegl,
+ translate    = gegl_node_new_child (gegl,
+                                  "operation", "gegl:translate",
+                                  NULL);
+
+ median     = gegl_node_new_child (gegl, "operation", "gegl:median-blur",
+                                         "radius",       1,
+                                         "alpha-percentile", 0.0,
+                                         NULL);
+
+ crop    = gegl_node_new_child (gegl,
+                                  "operation", "gegl:crop",
+                                  NULL);
+
+ color    = gegl_node_new_child (gegl,
                                   "operation", "gegl:color-overlay",
-                                   "value", hidden_color, NULL);
- /* Inner Glow's GEGL Graph will break without this hidden color */
-
-  color    = gegl_node_new_child (gegl,
-                                  "operation", "gegl:color-overlay",
                                   NULL);
 
-  atop    = gegl_node_new_child (gegl,
-                                  "operation", "gegl:src-atop",
-                                  NULL);
 
-  median     = gegl_node_new_child (gegl, "operation", "gegl:median-blur",
+ medianfix     = gegl_node_new_child (gegl, "operation", "gegl:median-blur",
                                          "radius",       1,
                                          "abyss-policy",     GEGL_ABYSS_NONE,
                                          NULL);
+
+ out    = gegl_node_new_child (gegl,
+                                  "operation", "gegl:src-out",
+                                  NULL);
  /* This is meant so inner glow to reach pixels in tight corners */
 
-gegl_operation_meta_redirect (operation, "grow_radius", shadow, "grow-radius");
-gegl_operation_meta_redirect (operation, "radius", shadow, "radius");
-gegl_operation_meta_redirect (operation, "opacity", shadow, "opacity");
-gegl_operation_meta_redirect (operation, "grow_shape", shadow, "grow-shape");
+gegl_operation_meta_redirect (operation, "grow_radius", median, "radius");
+gegl_operation_meta_redirect (operation, "radius", gaussian, "std-dev-x");
+gegl_operation_meta_redirect (operation, "radius", gaussian, "std-dev-y");
+gegl_operation_meta_redirect (operation, "opacity", opacity, "value");
+gegl_operation_meta_redirect (operation, "grow_shape", median, "neighborhood");
 gegl_operation_meta_redirect (operation, "value", color, "value");
-gegl_operation_meta_redirect (operation, "x", shadow, "x");
-gegl_operation_meta_redirect (operation, "y", shadow, "y");
-gegl_operation_meta_redirect (operation, "cover", median, "alpha-percentile");
+gegl_operation_meta_redirect (operation, "x", translate, "x");
+gegl_operation_meta_redirect (operation, "y", translate, "y");
+gegl_operation_meta_redirect (operation, "cover", medianfix, "alpha-percentile");
 
 
- gegl_node_link_many (input, it,  shadow, hiddencolor, atop, in, median, color, output, NULL);
- gegl_node_connect (in, "aux", input, "output");
+ gegl_node_link_many (input, median, gaussian, translate, out, color, opacity, medianfix, crop, output, NULL);
+ gegl_node_connect (out, "aux", input, "output");
+ gegl_node_connect (crop, "aux", input, "output");
+
 
 }
 

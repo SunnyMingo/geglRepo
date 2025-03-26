@@ -7,21 +7,21 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gegl master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gegl/issues/\n"
-"POT-Creation-Date: 2024-02-28 20:45+0000\n"
-"PO-Revision-Date: 2024-03-09 17:46+0100\n"
+"POT-Creation-Date: 2025-03-07 18:57+0000\n"
+"PO-Revision-Date: 2025-03-16 18:05+0100\n"
 "Last-Translator: Kolbjørn Stuestøl <kolbjoern@stuestoel.no>\n"
-"Language-Team: Norwegian Nynorsk <nn@li.org>\n"
+"Language-Team: Norwegian Nynorsk <l10n-no@lister.huftis.org>\n"
 "Language: nn\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.2\n"
+"X-Generator: Poedit 3.5\n"
 
 #: bin/gegl.c:179
 #, c-format
 msgid "Unable to read file: %s"
-msgstr "Kunne ikkje lesa fila %s"
+msgstr "Klarte ikkje lesa fila %s"
 
 #: bin/gegl.c:227
 msgid "Invalid graph, abort.\n"
@@ -127,7 +127,7 @@ msgstr "Vis hjelpinformasjon"
 
 #: bin/gegl-options.c:134
 msgid "unknown mode"
-msgstr "ukjent modus"
+msgstr "ukjend modus"
 
 #: bin/gegl-options.c:139
 #, c-format
@@ -163,7 +163,7 @@ msgid ""
 msgstr ""
 "\n"
 "\n"
-"ukjent argument «%s» gjev deg hjelp i staden\n"
+"ukjend argument «%s» gjev deg hjelp i staden\n"
 "\n"
 "\n"
 
@@ -182,7 +182,7 @@ msgstr "Ingen"
 #: gegl/buffer/gegl-buffer-enums.c:33 operations/common/gaussian-blur.c:31
 #: operations/common/gblur-1d.c:33 operations/common/median-blur.c:34
 msgid "Clamp"
-msgstr ""
+msgstr "Klem"
 
 #: gegl/buffer/gegl-buffer-enums.c:34
 msgid "Loop"
@@ -235,11 +235,11 @@ msgstr "LågHalo"
 
 #: gegl/buffer/gegl-buffer-enums.c:117
 msgid "Subset"
-msgstr ""
+msgstr "Undersett"
 
 #: gegl/buffer/gegl-buffer-enums.c:118
 msgid "Superset"
-msgstr ""
+msgstr "Oversett"
 
 #: gegl/gegl-enums.c:34
 msgid "Floyd-Steinberg"
@@ -319,19 +319,19 @@ msgstr "Perseptuell"
 
 #: gegl/gegl-enums.c:124
 msgid "Linear-premultiplied"
-msgstr ""
+msgstr "Lineær førehandsmultiplisert"
 
 #: gegl/gegl-enums.c:125
 msgid "Perceptual-premultiplied"
-msgstr ""
+msgstr "Perseptuell førehandsmultiplisert"
 
 #: gegl/gegl-enums.c:126
 msgid "Linear-premultiplied-if-alpha"
-msgstr ""
+msgstr "Lineær førehandsmultiplisert viss alfa"
 
 #: gegl/gegl-enums.c:127
 msgid "Perceptual-premultiplied-if-alpha"
-msgstr ""
+msgstr "Perseptuell førehandsmultiplisert viss alfa"
 
 #: gegl/gegl-enums.c:128
 msgid "add-alpha"
@@ -350,41 +350,41 @@ msgstr "Aldri"
 msgid "Always"
 msgstr "Alltid"
 
-#: gegl/gegl-init.c:225
+#: gegl/gegl-init.c:358
 msgid "Where GEGL stores its swap"
 msgstr "Kvar GEGL lagrar vekselminnet sitt"
 
-#: gegl/gegl-init.c:230
+#: gegl/gegl-init.c:363
 msgid "Compression algorithm used for data stored in the swap"
 msgstr "Komprimeringsalgoritme brukt for data lagra i vekselminnet"
 
-#: gegl/gegl-init.c:235
+#: gegl/gegl-init.c:368
 msgid "How much memory to (approximately) use for caching imagery"
 msgstr "Kor mye minne du (omtrent) skal bruka for å bufra bilete"
 
-#: gegl/gegl-init.c:240
+#: gegl/gegl-init.c:373
 msgid "Default size of tiles in GeglBuffers"
 msgstr "Standardstorleik på fliser i GeglBuffers"
 
-#: gegl/gegl-init.c:245
+#: gegl/gegl-init.c:378
 msgid "The count of pixels to compute simultaneously"
 msgstr "Talet på pikslar som skal reknast ut samstundes"
 
-#: gegl/gegl-init.c:250
+#: gegl/gegl-init.c:383
 msgid ""
 "The quality of rendering, a value between 0.0 (fast) and 1.0 (reference)"
 msgstr ""
 "Kvaliteten på gjengjevinga, ein verdi mellom 0,0 (rask) og 1,0 (referanse)"
 
-#: gegl/gegl-init.c:255
+#: gegl/gegl-init.c:388
 msgid "The number of concurrent processing threads to use"
 msgstr "Talet på handsamingstrådar som skal brukast samstundes"
 
-#: gegl/gegl-init.c:260
+#: gegl/gegl-init.c:393
 msgid "Disable OpenCL"
 msgstr "Slå av OpenCL"
 
-#: gegl/gegl-init.c:272
+#: gegl/gegl-init.c:405
 msgid "Show GEGL Options"
 msgstr "Vis GEGL-innstillingar"
 
@@ -444,6 +444,7 @@ msgid "Output pad for generated image buffer."
 msgstr "Utdatablokk for generert biletbuffer."
 
 #: gegl/operation/gegl-operation-composer3.c:86
+#: gegl/operation/gegl-operation-filter.c:96
 msgid "Input pad, for image buffer input."
 msgstr "Inndatablokk, for inndata biletbuffer."
 
@@ -456,6 +457,10 @@ msgstr "Inndatablokk for ekstra biletbuffer."
 #: gegl/operation/gegl-operation-composer3.c:104
 msgid "Second auxiliary image buffer input pad."
 msgstr "Den andre inndatablokka for ekstra biletbuffer."
+
+#: gegl/operation/gegl-operation-filter.c:95
+msgid "Input"
+msgstr "Inndata"
 
 #: operations/common/absolute.c:72
 msgid "Absolute"
@@ -642,12 +647,163 @@ msgstr "Klipp alfa"
 msgid "Keep alpha values inside a specific range"
 msgstr "Hald alfaverdiane innføre eit spesifisert område"
 
+#: operations/common/bevel.c:47
+msgid "Chamfer"
+msgstr "Avfasing"
+
+#: operations/common/bevel.c:49
+msgid "Bump"
+msgstr "Rugle"
+
+#: operations/common/bevel.c:52
+msgid "Bevel Type"
+msgstr "Fasett-type"
+
+#: operations/common/bevel.c:55
+msgid "The family of bevel to use"
+msgstr "Fasettfamilien som skal brukast"
+
+#: operations/common/bevel.c:59
+msgid "None (for use with GIMPs blending options)"
+msgstr "Ingen (for bruk med GIMP sine blandingsinnstillingar)"
+
+#: operations/common/bevel.c:61 operations/common/styles.c:202
+#: operations/common/styles.c:310 operations/common/styles.c:418
+msgid "Hard Light"
+msgstr "Hardt lys"
+
+#: operations/common/bevel.c:63 operations/common/styles.c:59
+#: operations/common/styles.c:198 operations/common/styles.c:414
+msgid "Multiply"
+msgstr "Multipliser"
+
+#: operations/common/bevel.c:65 operations/common/styles.c:206
+#: operations/common/styles.c:312 operations/common/styles.c:422
+msgid "Color Dodge"
+msgstr "Farge avskugging"
+
+#: operations/common/bevel.c:67 operations/common/styles.c:204
+#: operations/common/styles.c:420
+msgid "Darken"
+msgstr "Gjer mørkare"
+
+#: operations/common/bevel.c:69
+msgid "Lighten"
+msgstr "Gjer lysare"
+
+#: operations/common/bevel.c:71 operations/common/styles.c:200
+#: operations/common/styles.c:416
+#: operations/workshop/external/paint-select.cc:30
+msgid "Add"
+msgstr "Legg til"
+
+#: operations/common/bevel.c:74 operations/common-gpl3+/sinus.c:67
+msgid "Blend Mode"
+msgstr "Blandemåte"
+
+#: operations/common/bevel.c:77
+msgid ""
+"What blending mode the bevel's emboss will be. Light Map is a special blend "
+"mode that allows users to extract the filters output as a light map which "
+"should be put on a layer above or be used with Gimp's blending options."
+msgstr ""
+"Kva blandingsmodus som preginga av fasetten skal bruka. Lyskart er ein "
+"spesiell blandingsmodus som let brukarane trekkja ut filtera som eit lyskart "
+"som skal leggjast på eit lag over eller brukast med GIMP sine "
+"blandingsalternativ."
+
+#: operations/common/bevel.c:79
+msgid "Distance Map Setting"
+msgstr "Innstillingar for avstandskart"
+
+#: operations/common/bevel.c:81
+msgid ""
+"Distance Map is unique to chamfer bevel and has three settings that alter "
+"the structure of the chamfer."
+msgstr ""
+"Avstandskart er unikt for avfasing og har tre innstillingar som endrar "
+"strukturen til avfasinga."
+
+#: operations/common/bevel.c:84 operations/common/bloom.c:35
+#: operations/common/box-blur.c:25 operations/common/c2g.c:28
+#: operations/common/edge-neon.c:47 operations/common/local-threshold.c:24
+#: operations/common/median-blur.c:42 operations/common/snn-mean.c:26
+#: operations/common/stress.c:27 operations/common/unsharp-mask.c:24
+#: operations/common/vignette.c:40 operations/common/wavelet-blur-1d.c:28
+#: operations/common/wavelet-blur.c:27 operations/common-cxx/focus-blur.c:85
+#: operations/common-cxx/lens-blur.cc:24
+#: operations/common-cxx/variable-blur.c:30
+#: operations/common-gpl3+/shadows-highlights.c:40
+#: operations/common-gpl3+/spiral.c:47 operations/common-gpl3+/supernova.c:44
+#: operations/common-gpl3+/whirl-pinch.c:46
+#: operations/external/matting-levin.c:29 operations/workshop/boxblur-1d.c:27
+#: operations/workshop/boxblur.c:24
+#: operations/workshop/external/spyrograph.c:63
+msgid "Radius"
+msgstr "Radius"
+
+#: operations/common/bevel.c:89
+msgid "Radius of softening for making bump of the shape."
+msgstr "Mjukgjeringsradius for å laga hump av forma."
+
+#: operations/common/bevel.c:92 operations/common-gpl3+/bump-map.c:56
+#: operations/common-gpl3+/emboss.c:40
+msgid "Elevation"
+msgstr "Elevasjon"
+
+#: operations/common/bevel.c:93
+msgid "Elevation angle of the Bevel."
+msgstr "Elevasjonsvinkel for fasetten."
+
+#. The only issue  with this filter is that emboss depth= above 15 does nothing on chamfer bevel , but works great on bump bevel.
+#. so I made an extra node just for it that only updates emboss depth=, as a result depth and sharpness' are co-existing properties
+#.
+#. I am fully aware 'depth' and 'detail' are just words used to describe the same thing.
+#: operations/common/bevel.c:104 operations/common-gpl3+/bump-map.c:59
+#: operations/common-gpl3+/emboss.c:45
+#: operations/common-gpl3+/fractal-trace.c:60
+#: operations/common-gpl3+/texturize-canvas.c:44
+msgid "Depth"
+msgstr "Djupn"
+
+#: operations/common/bevel.c:105
+msgid "Emboss depth - Brings out depth and detail of the bump bevel."
+msgstr "Relieffdjupn ‒ Får fram djupn og detaljar i hump-fasinga."
+
+#: operations/common/bevel.c:109
+msgid "Light Angle"
+msgstr "Lysvinkel"
+
+#: operations/common/bevel.c:110
+msgid "Direction of a light source illuminating and shading the bevel."
+msgstr "Lysretninga for å lyssetja og setja skuggar på fasetten."
+
+#: operations/common/bevel.c:309
+msgid "Bevel"
+msgstr "Fasett"
+
+#: operations/common/bevel.c:311
+msgid ""
+"Two bevel effects in one place, Chamfer - which simulates lighting of "
+"chamfered 3D-edges, and Bump - the second make a 3D inflation effect by an "
+"emboss covering a blur. Both bevels benefit from color filled alpha defined "
+"shapes."
+msgstr ""
+"To fasetteffektar på same staden. Avfasing ‒ som simulerer opplysinga av "
+"avfasa 3D-kantar og Hump ‒ den andre effekten lagar ei 3D-utflating ved at "
+"ei preging dekkjer ei sløring. Begge fasettane dreg nytte av fargefylte alfa-"
+"definerte former."
+
+#: operations/common/bevel.c:313
+msgid "Bevel..."
+msgstr "Fasett …"
+
 #: operations/common/bilateral-filter.c:26
 #: operations/common/domain-transform.c:29 operations/common/dropshadow.c:46
-#: operations/common-cxx/focus-blur.c:45 operations/common-cxx/lens-blur.cc:25
+#: operations/common/inner-glow.c:58 operations/common-cxx/focus-blur.c:45
+#: operations/common-cxx/lens-blur.cc:25
 #: operations/common-gpl3+/gaussian-blur-selective.c:29
 #: operations/workshop/bilateral-filter-fast.c:43
-#: operations/workshop/inner-glow.c:69
 msgid "Blur radius"
 msgstr "Sløringsradius"
 
@@ -656,7 +812,7 @@ msgstr "Sløringsradius"
 #: operations/workshop/bilateral-filter-fast.c:44
 msgid "Radius of square pixel region, (width and height will be radius*2+1)."
 msgstr ""
-"Radius på kvadratiske pikselområde, (breidde og høgde vert radius*2+1)."
+"Radius på kvadratiske pikselområde, (breidd og høgd vert radius · 2 + 1)."
 
 #: operations/common/bilateral-filter.c:32
 #: operations/common/domain-transform.c:34
@@ -698,23 +854,6 @@ msgstr "Mjukjleik"
 msgid "Glow-area edge softness"
 msgstr "Mjukleiken på kantane til glødeområdet"
 
-#: operations/common/bloom.c:35 operations/common/box-blur.c:25
-#: operations/common/c2g.c:28 operations/common/edge-neon.c:47
-#: operations/common/local-threshold.c:24 operations/common/median-blur.c:42
-#: operations/common/snn-mean.c:26 operations/common/stress.c:27
-#: operations/common/unsharp-mask.c:24 operations/common/vignette.c:40
-#: operations/common/wavelet-blur-1d.c:28 operations/common/wavelet-blur.c:27
-#: operations/common-cxx/focus-blur.c:85 operations/common-cxx/lens-blur.cc:24
-#: operations/common-cxx/variable-blur.c:30
-#: operations/common-gpl3+/shadows-highlights.c:40
-#: operations/common-gpl3+/spiral.c:47 operations/common-gpl3+/supernova.c:44
-#: operations/common-gpl3+/whirl-pinch.c:46
-#: operations/external/matting-levin.c:29 operations/workshop/boxblur-1d.c:27
-#: operations/workshop/boxblur.c:24 operations/workshop/bevel.c:83
-#: operations/workshop/external/spyrograph.c:63
-msgid "Radius"
-msgstr "Radius"
-
 #: operations/common/bloom.c:36 operations/common-gpl3+/softglow.c:26
 msgid "Glow radius"
 msgstr "Glødradius"
@@ -749,7 +888,7 @@ msgstr "Legg til glød rundt lyse område"
 #: operations/workshop/boxblur.c:25
 msgid "Radius of square pixel region, (width and height will be radius*2+1)"
 msgstr ""
-"Radius på kvadratiske pikselområde, (breidde og høgde vert radius*2+1)."
+"Radius på kvadratiske pikselområde, (breidd og høgd vert radius · 2 + 1)."
 
 #: operations/common/box-blur.c:404
 msgid "Box Blur"
@@ -820,7 +959,7 @@ msgstr ""
 
 #: operations/common/buffer-sink.c:86
 msgid "Buffer Sink"
-msgstr ""
+msgstr "Buffervask"
 
 #: operations/common/buffer-sink.c:88
 msgid "Create a new GEGL buffer to write the resulting rendering."
@@ -832,7 +971,7 @@ msgstr "Inndatabuffer"
 
 #: operations/common/buffer-source.c:26
 msgid "The GeglBuffer to load into the pipeline"
-msgstr ""
+msgstr "GeglBuffaren som skal lastast inn i «pipeline»"
 
 #: operations/common/buffer-source.c:219
 msgid "Buffer Source"
@@ -906,12 +1045,12 @@ msgstr ""
 #: operations/workshop/external/line-profile.c:39
 #: operations/workshop/external/v4l2.c:26
 msgid "Width"
-msgstr "Breidde"
+msgstr "Breidd"
 
 #: operations/common/checkerboard.c:27 operations/common/grid.c:25
 #: operations/common-gpl3+/maze.c:43
 msgid "Horizontal width of cells pixels"
-msgstr "Vassrett breidde på cellepikslane"
+msgstr "Vassrett breidd på cellepikslane"
 
 #: operations/common/checkerboard.c:34 operations/common/grid.c:31
 #: operations/common/little-planet.c:49
@@ -930,7 +1069,7 @@ msgstr "Høgd"
 #: operations/common/checkerboard.c:35 operations/common/grid.c:32
 #: operations/common-gpl3+/maze.c:51
 msgid "Vertical width of cells pixels"
-msgstr "Loddrett breidde på cellepikslane"
+msgstr "Loddrett breidd på cellepikslane"
 
 #: operations/common/checkerboard.c:42 operations/common/grid.c:38
 #: operations/common/mirrors.c:46 operations/common/pixelize.c:51
@@ -993,14 +1132,13 @@ msgstr "Lagar eit sjakkbrettmønster"
 
 #: operations/common/color.c:24 operations/common/color.c:87
 #: operations/common/color-overlay.c:26 operations/common/dropshadow.c:67
-#: operations/common/grid.c:64 operations/common/long-shadow.c:83
-#: operations/common/rectangle.c:48 operations/common/vignette.c:36
-#: operations/common-gpl3+/color-to-alpha.c:29
+#: operations/common/grid.c:64 operations/common/inner-glow.c:80
+#: operations/common/long-shadow.c:83 operations/common/rectangle.c:48
+#: operations/common/vignette.c:36 operations/common-gpl3+/color-to-alpha.c:29
 #: operations/common-gpl3+/supernova.c:60
 #: operations/common-gpl3+/tile-paper.c:31
 #: operations/common-gpl3+/value-propagate.c:54 operations/external/text.c:37
 #: operations/external/vector-fill.c:26 operations/external/vector-stroke.c:27
-#: operations/workshop/inner-glow.c:91
 msgid "Color"
 msgstr "Farge"
 
@@ -1021,10 +1159,16 @@ msgstr ""
 msgid "Grid size"
 msgstr "Storleik på rutenettet"
 
+#.
+#. property_double (imagehue, _("Hue rotation"),  0.0)
+#. description  (_("Hue adjustment"))
+#. value_range  (-180.0, 180.0)
+#. description (_("Hue rotation of the uploaded image file or whatever is on canvas"))
+#. ui_meta ("visible", "guichange {imageoutlinebevel}")
 #: operations/common/color-assimilation-grid.c:31
 #: operations/common/color-rotate.c:84 operations/common/fattal02.c:39
 #: operations/common/mantiuk06.c:33 operations/common/noise-hsv.c:34
-#: operations/common/saturation.c:404
+#: operations/common/saturation.c:404 operations/common/styles.c:387
 #: operations/external/lcms-from-profile.c:35
 #: operations/workshop/selective-hue-saturation.c:38
 msgid "Saturation"
@@ -1042,7 +1186,7 @@ msgstr "Vinkel"
 
 #: operations/common/color-assimilation-grid.c:40
 msgid "Line thickness"
-msgstr "Linjebreidde"
+msgstr "Linjebreidd"
 
 #: operations/common/color-assimilation-grid.c:145
 msgid "Color Assimilation Grid"
@@ -1068,10 +1212,10 @@ msgid ""
 "Stretch color chroma to cover maximum possible range, keeping hue and "
 "lightness untouched."
 msgstr ""
-"Strekkjer fargekromaen over størst mogeleg område, men held kulør og "
+"Strekkjer fargekromaen over størst mogleg område, men held kulør og "
 "lysstyrke uendra."
 
-#: operations/common/color-overlay.c:27 operations/workshop/inner-glow.c:92
+#: operations/common/color-overlay.c:27 operations/common/inner-glow.c:81
 msgid "The color to paint over the input"
 msgstr "Fargen som skal brukast over inndataa"
 
@@ -1345,8 +1489,8 @@ msgid ""
 "the mapping."
 msgstr ""
 "Forvrenger fargane på eit bilete mellom fargar med vekta "
-"forvrengningsfaktorar, fargepar som er svart til svart vert ignorerte når "
-"kartlegginga vert laga."
+"forvrengingsfaktorar, fargepar som er svart til svart vert ignorerte når "
+"kartleggjinga vert laga."
 
 #: operations/common/component-extract.c:25
 msgid "RGB Red"
@@ -1435,7 +1579,7 @@ msgstr "Komponent"
 
 #: operations/common/component-extract.c:51
 msgid "Component to extract"
-msgstr "Komponenten som skal ekstraherast"
+msgstr "Komponenten som skal trekkjast ut"
 
 #: operations/common/component-extract.c:53
 msgid "Invert component"
@@ -1443,7 +1587,7 @@ msgstr "Inverter komponent"
 
 #: operations/common/component-extract.c:54
 msgid "Invert the extracted component"
-msgstr "Inventer den ekstraherte komponenten"
+msgstr "Inventer den utdregne komponenten"
 
 #: operations/common/component-extract.c:56
 #: operations/workshop/connected-components.c:45
@@ -1456,11 +1600,11 @@ msgstr "Bruk lineære utdata i staden for gammakorrigerte"
 
 #: operations/common/component-extract.c:260
 msgid "Extract Component"
-msgstr "Ekstraher komponent"
+msgstr "Trekk ut komponent"
 
 #: operations/common/component-extract.c:264
 msgid "Extract a color model component"
-msgstr "Ekstraher ein komponent i ein fargemodell"
+msgstr "Trekk ut ein komponent i ein fargemodell"
 
 #: operations/common/contrast-curve.c:25
 msgid "Sample points"
@@ -1785,7 +1929,7 @@ msgid ""
 "Amount of edge preservation. This quantity is inversely proportional to the "
 "range standard deviation of the blur kernel."
 msgstr ""
-"Mengde kantkonservering. Denne mengda er omvendt proporsjonal med "
+"Mengd kantkonservering. Denne mengda er omvendt proporsjonal med "
 "standardavviket til sløringskjerna."
 
 #: operations/common/domain-transform.c:528
@@ -1801,27 +1945,30 @@ msgstr ""
 "rekursiv teknikk. Liknar på eit bilateralt filter, men med raskare "
 "utrekningar."
 
-#: operations/common/dropshadow.c:27 operations/common/median-blur.c:27
-#: operations/common/pixelize.c:28 operations/common/vignette.c:26
-#: operations/common-cxx/focus-blur.c:35 operations/workshop/inner-glow.c:39
+#: operations/common/dropshadow.c:27 operations/common/inner-glow.c:30
+#: operations/common/median-blur.c:27 operations/common/pixelize.c:28
+#: operations/common/styles.c:96 operations/common/vignette.c:26
+#: operations/common-cxx/focus-blur.c:35
 msgid "Square"
 msgstr "Kvadrat"
 
-#: operations/common/dropshadow.c:28 operations/common/median-blur.c:28
-#: operations/common/newsprint.c:26 operations/common/vignette.c:25
-#: operations/common-cxx/focus-blur.c:34 operations/workshop/inner-glow.c:40
+#: operations/common/dropshadow.c:28 operations/common/inner-glow.c:31
+#: operations/common/median-blur.c:28 operations/common/newsprint.c:26
+#: operations/common/styles.c:97 operations/common/vignette.c:25
+#: operations/common-cxx/focus-blur.c:34
 msgid "Circle"
 msgstr "Sirkel"
 
-#: operations/common/dropshadow.c:29 operations/common/median-blur.c:29
-#: operations/common/newsprint.c:27 operations/common/pixelize.c:26
+#: operations/common/dropshadow.c:29 operations/common/inner-glow.c:32
+#: operations/common/median-blur.c:29 operations/common/newsprint.c:27
+#: operations/common/pixelize.c:26 operations/common/styles.c:98
 #: operations/common/vignette.c:27 operations/common-cxx/focus-blur.c:36
-#: operations/workshop/inner-glow.c:41
 msgid "Diamond"
 msgstr "Rombe"
 
-#: operations/common/dropshadow.c:32 operations/common/layer.c:36
-#: operations/common/rectangle.c:26 operations/common-gpl3+/plasma.c:40
+#: operations/common/dropshadow.c:32 operations/common/inner-glow.c:42
+#: operations/common/layer.c:36 operations/common/rectangle.c:26
+#: operations/common-gpl3+/plasma.c:40
 #: operations/common-gpl3+/polar-coordinates.c:52
 #: operations/common-gpl3+/spiral.c:35 operations/core/crop.c:25
 #: operations/transform/border-align.c:24 operations/transform/reflect.c:26
@@ -1829,16 +1976,17 @@ msgstr "Rombe"
 #: operations/transform/scale-size-keepaspect.c:25
 #: operations/transform/shear.c:25 operations/transform/translate.c:25
 #: operations/workshop/external/spyrograph.c:51
-#: operations/workshop/inner-glow.c:51
 msgid "X"
 msgstr "X"
 
-#: operations/common/dropshadow.c:33 operations/workshop/inner-glow.c:52
+#: operations/common/dropshadow.c:33 operations/common/inner-glow.c:43
+#: operations/common/styles.c:145
 msgid "Horizontal shadow offset"
 msgstr "Vassrett forskyving av skuggen"
 
-#: operations/common/dropshadow.c:39 operations/common/layer.c:41
-#: operations/common/rectangle.c:31 operations/common-gpl3+/plasma.c:47
+#: operations/common/dropshadow.c:39 operations/common/inner-glow.c:49
+#: operations/common/layer.c:41 operations/common/rectangle.c:31
+#: operations/common-gpl3+/plasma.c:47
 #: operations/common-gpl3+/polar-coordinates.c:59
 #: operations/common-gpl3+/spiral.c:41 operations/core/crop.c:30
 #: operations/transform/border-align.c:30 operations/transform/reflect.c:30
@@ -1846,27 +1994,27 @@ msgstr "Vassrett forskyving av skuggen"
 #: operations/transform/scale-size-keepaspect.c:30
 #: operations/transform/shear.c:29 operations/transform/translate.c:31
 #: operations/workshop/external/spyrograph.c:57
-#: operations/workshop/inner-glow.c:59
 msgid "Y"
 msgstr "Y"
 
-#: operations/common/dropshadow.c:40 operations/workshop/inner-glow.c:60
+#: operations/common/dropshadow.c:40 operations/common/inner-glow.c:50
+#: operations/common/styles.c:154
 msgid "Vertical shadow offset"
 msgstr "Loddrett forskyving av skuggen"
 
-#: operations/common/dropshadow.c:53 operations/workshop/inner-glow.c:45
+#: operations/common/dropshadow.c:53 operations/common/inner-glow.c:36
 msgid "Grow shape"
 msgstr "Auk forma"
 
-#: operations/common/dropshadow.c:56 operations/workshop/inner-glow.c:48
+#: operations/common/dropshadow.c:56 operations/common/inner-glow.c:39
 msgid "The shape to expand or contract the shadow in"
 msgstr "Forma som skuggen skal utvidast eller trekkjast saman i"
 
-#: operations/common/dropshadow.c:58 operations/workshop/inner-glow.c:77
+#: operations/common/dropshadow.c:58 operations/common/inner-glow.c:66
 msgid "Grow radius"
 msgstr "Aukingsradius"
 
-#: operations/common/dropshadow.c:65 operations/workshop/inner-glow.c:84
+#: operations/common/dropshadow.c:65 operations/common/inner-glow.c:73
 msgid ""
 "The distance to expand the shadow before blurring; a negative value will "
 "contract the shadow instead"
@@ -1879,21 +2027,21 @@ msgstr ""
 msgid "The shadow's color (defaults to 'black')"
 msgstr "Skuggefarge (standard er svart)"
 
-#. It does make sense to sometimes have opacities > 1 (see GEGL logo
-#. * for example)
+#. We used to permit opacity values > 1.0, similar results can in many cases be
+#. * achieved with grow_radius.
 #.
-#: operations/common/dropshadow.c:74 operations/common/layer.c:33
-#: operations/common/opacity.c:25 operations/common/opacity.c:289
-#: operations/external/vector-fill.c:29 operations/external/vector-stroke.c:34
-#: operations/workshop/inner-glow.c:86
+#: operations/common/dropshadow.c:74 operations/common/inner-glow.c:75
+#: operations/common/layer.c:33 operations/common/opacity.c:25
+#: operations/common/opacity.c:289 operations/external/vector-fill.c:29
+#: operations/external/vector-stroke.c:34
 msgid "Opacity"
 msgstr "Dekkevne"
 
-#: operations/common/dropshadow.c:184
+#: operations/common/dropshadow.c:185
 msgid "Dropshadow"
 msgstr "Slagskugge"
 
-#: operations/common/dropshadow.c:188
+#: operations/common/dropshadow.c:189
 msgid "Creates a dropshadow effect on the input buffer"
 msgstr "Lag ein slagskuggeeffekt på inndatabufferen"
 
@@ -1929,11 +2077,11 @@ msgstr ""
 "Behald negative verdiar i resultatet. Når denne er av, vert absolutte "
 "verdiar i resultatet brukte."
 
-#: operations/common/edge-sobel.c:404
+#: operations/common/edge-sobel.c:397
 msgid "Sobel Edge Detection"
 msgstr "Sobel kantfinning"
 
-#: operations/common/edge-sobel.c:408
+#: operations/common/edge-sobel.c:401
 msgid "Specialized direction-dependent edge detection"
 msgstr "Spesialisert retningsavhengig kantfinning"
 
@@ -1959,7 +2107,7 @@ msgstr "Vekta sigma"
 
 #: operations/common/exp-combine.c:33
 msgid "Weight distribution sigma controlling response contributions"
-msgstr ""
+msgstr "Vektfordeling-sigma som kontrollerer responsfordelinga"
 
 #: operations/common/exp-combine.c:1270
 msgid "Combine Exposures"
@@ -1985,7 +2133,7 @@ msgstr "Eksponering"
 
 #: operations/common/exposure.c:31
 msgid "Relative brightness change in stops"
-msgstr ""
+msgstr "Relative endringar i lysmengd i steg"
 
 #: operations/common/exposure.c:484
 msgid "Change exposure of an image in shutter speed stops"
@@ -2127,7 +2275,7 @@ msgstr "1D Gaussisk sløring"
 #: operations/common/icc-save.c:25 operations/common/magick-load.c:26
 #: operations/common/open-buffer.c:25 operations/common/save.c:26
 #: operations/core/load.c:29 operations/external/exr-save.cc:24
-#: operations/external/ff-load.c:29 operations/external/ff-save.c:29
+#: operations/external/ff-load.c:30 operations/external/ff-save.c:30
 #: operations/external/gif-load.c:34 operations/external/jp2-load.c:25
 #: operations/external/jpg-load.c:24 operations/external/jpg-save.c:25
 #: operations/external/npy-save.c:31 operations/external/png-load.c:32
@@ -2201,7 +2349,7 @@ msgstr "Gjer biletet om til gråtoner"
 
 #: operations/common/grid.c:50
 msgid "Line width"
-msgstr "Linjebreidde"
+msgstr "Linjebreidd"
 
 #: operations/common/grid.c:51
 msgid "Width of grid lines in pixels"
@@ -2233,11 +2381,11 @@ msgstr "Std.avvik."
 
 #: operations/common/high-pass.c:31
 msgid "Contrast of high-pass"
-msgstr ""
+msgstr "Kontrast for høgpass"
 
 #: operations/common/high-pass.c:82
 msgid "High Pass Filter"
-msgstr ""
+msgstr "Høgpass-filter"
 
 #: operations/common/high-pass.c:87
 msgid "Enhances fine details."
@@ -2257,6 +2405,7 @@ msgid "Chroma adjustment"
 msgstr "Justering av kroma"
 
 #: operations/common/hue-chroma.c:33 operations/common/noise-cie-lch.c:29
+#: operations/common/styles.c:392
 #: operations/workshop/selective-hue-saturation.c:42
 msgid "Lightness"
 msgstr "Lysverdi"
@@ -2377,13 +2526,43 @@ msgstr ""
 "Rekn ut storleikar på fargeovergangar og/eller retning ved sentrale "
 "ulikskapar"
 
+#: operations/common/inner-glow.c:85
+msgid "Median fix for non-affected pixels on edges"
+msgstr "Medianfiksing for ikkje-påverka pikslar på kantane"
+
+#: operations/common/inner-glow.c:87
+msgid ""
+"Median Blur covers unaffected pixels. Making this slider too high will make "
+"it outline-like. So only slide it as high as you need to cover thin shape "
+"corners."
+msgstr ""
+"Mediansløring dekkjer pikslar som ikkje er påverka. Vert denne glidebrytaren "
+"sett for høgt, vert effekten meir konturaktig. Så berre set han så høgt at "
+"tynne hjørne vert dekka."
+
+#: operations/common/inner-glow.c:171
+msgid "Inner Glow"
+msgstr "Indre glød"
+
+#: operations/common/inner-glow.c:173
+msgid ""
+"GEGL does an inner shadow glow effect; for more interesting use different "
+"blend mode than the default, Replace."
+msgstr ""
+"GEGL har ein indre skuggeglødeffekt. Er du interessert, kan du også prøva "
+"annan blandingsmodus enn standard «Byt ut»."
+
+#: operations/common/inner-glow.c:175
+msgid "Inner Glow..."
+msgstr "Indre glød …"
+
 #: operations/common/introspect.c:27
 msgid "Node"
 msgstr "Node"
 
 #: operations/common/introspect.c:205
 msgid "GEGL graph visualizer."
-msgstr ""
+msgstr "GEGL grafvisualisering."
 
 #: operations/common/invert-gamma.c:52
 msgid "Invert in Perceptual space"
@@ -2596,12 +2775,12 @@ msgstr "Forstørringsgrad"
 #: operations/common/little-planet.c:44
 #: operations/common/panorama-projection.c:44
 msgid "output/rendering width in pixels, -1 for input width"
-msgstr "utgangsbreidde/gjengjevingsbreidde i pikslar, -1 for inngangsbreidde"
+msgstr "utgangsbreidd/gjengjevingsbreidd i pikslar, -1 for inngangsbreidd"
 
 #: operations/common/little-planet.c:50
 #: operations/common/panorama-projection.c:50
 msgid "output/rendering height in pixels, -1 for input height"
-msgstr "utgangsbreidde/gjengjevingshøgde i pikslar, -1 for inngangshøgde"
+msgstr "utgangsbreidd/gjengjevingshøgd i pikslar, -1 for inngangshøgd"
 
 #: operations/common/little-planet.c:55
 #: operations/common/panorama-projection.c:55
@@ -2799,7 +2978,7 @@ msgstr "Stien til fila som skal lastast inn."
 
 #: operations/common/magick-load.c:171
 msgid "Image Magick wrapper using the png op."
-msgstr ""
+msgstr "«Image Magic wrapper» ved bruk av png-operasjonen."
 
 #: operations/common/mantiuk06.c:30
 msgid "The amount of contrast compression"
@@ -2813,11 +2992,11 @@ msgstr "Detlaj"
 msgid "Level of emphasis on image gradient details"
 msgstr "Nivå av vekt på detaljar i fargeovergangen i biletet"
 
-#: operations/common/mantiuk06.c:1655
+#: operations/common/mantiuk06.c:1642
 msgid "Mantiuk 2006 Tone Mapping"
 msgstr "Mantiuk 2006 tonetilordning"
 
-#: operations/common/mantiuk06.c:1659
+#: operations/common/mantiuk06.c:1646
 msgid ""
 "Adapt an image, which may have a high dynamic range, for presentation using "
 "a low dynamic range. This operator constrains contrasts across multiple "
@@ -2829,7 +3008,7 @@ msgstr ""
 
 #: operations/common/map-absolute.c:61
 msgid "Map Absolute"
-msgstr ""
+msgstr "Kartlegg absolutt"
 
 #: operations/common/map-absolute.c:64
 msgid ""
@@ -2852,7 +3031,7 @@ msgstr ""
 
 #: operations/common/map-relative.c:80
 msgid "Map Relative"
-msgstr ""
+msgstr "Kartlegg relativt"
 
 #: operations/common/map-relative.c:84
 msgid ""
@@ -2871,6 +3050,9 @@ msgid ""
 "alpha matte. Set white as foreground, black as background for the tri-map. "
 "Everything else will be treated as unknown and filled in."
 msgstr ""
+"Med utgangspunkt i eit enkelt brukartilført tri-kart og eit inngangsbilete, "
+"lag ein alfamatt forgrunn. Set kvit som forgrunn, svart som bakgrunn for tri-"
+"kartet. Alt anna vert handsama som ukjend og fylt ut."
 
 #: operations/common/mblur.c:25
 msgid "Dampness"
@@ -3062,7 +3244,7 @@ msgstr "Forhold"
 #: operations/common/mix.c:26
 msgid "Mixing ratio, read as amount of aux, 0=input 0.5=half 1.0=aux"
 msgstr ""
-"Blandingsforhold, avlese som mengde tillegg, 0=inngang 0,5=halv 1,0=tillegg"
+"Blandingsforhold, avlese som mengd av tillegg, 0=inngang 0,5=halv 1,0=tillegg"
 
 #: operations/common/mix.c:112
 msgid "Mix"
@@ -3161,11 +3343,21 @@ msgstr "Klipp base + tåke"
 msgid "Clip base + fog to have a pure white output value"
 msgstr "Klipp base + tåke for å få ein reint kvit uthangsverdi"
 
-#: operations/common/negative-darkroom.c:52
-msgid "Density boost"
-msgstr "Tettleiksauking"
+#: operations/common/negative-darkroom.c:51
+msgid "Add base and fog"
+msgstr "Legg til base og tåke"
 
-#: operations/common/negative-darkroom.c:53
+#: operations/common/negative-darkroom.c:52
+msgid "Artificially reintroduce base and fog."
+msgstr "Introduserer på nytt kunstigbase og tåke."
+
+#: operations/common/negative-darkroom.c:57
+msgid "Cyan density boost"
+msgstr "Tettleiksauking av cyanblå"
+
+#: operations/common/negative-darkroom.c:58
+#: operations/common/negative-darkroom.c:63
+#: operations/common/negative-darkroom.c:68
 msgid ""
 "Boost paper density to take advantage of increased dynamic range of a "
 "monitor compared to a photographic paper"
@@ -3173,131 +3365,173 @@ msgstr ""
 "Auk papirtettleiken for å dra nytte av auka dynamisk rekkjevidde på ein "
 "skjerm samanlikna med eit fotografisk papir"
 
-#: operations/common/negative-darkroom.c:57
+#: operations/common/negative-darkroom.c:62
+msgid "Density boost"
+msgstr "Tettleiksauking"
+
+#: operations/common/negative-darkroom.c:67
+msgid "Yellow density boost"
+msgstr "Tettleiksauking av gul"
+
+#: operations/common/negative-darkroom.c:72
+msgid "Contrast boost R"
+msgstr "Kontrastauking R"
+
+#: operations/common/negative-darkroom.c:73
+msgid ""
+"Increase red contrast for papers with fixed contrast (usually color papers)"
+msgstr "Auk kontrasten for papir med fast kontrast (til vanleg farga papir)"
+
+#: operations/common/negative-darkroom.c:77
 msgid "Contrast boost"
 msgstr "Kontrastauking"
 
-#: operations/common/negative-darkroom.c:58
+#: operations/common/negative-darkroom.c:78
 msgid "Increase contrast for papers with fixed contrast (usually color papers)"
 msgstr "Auk kontrasten for papir med fast kontrast (vanlegvis fargepapir)"
 
-#: operations/common/negative-darkroom.c:63
+#: operations/common/negative-darkroom.c:82
+msgid "Contrast boost B"
+msgstr "Kontrastauking B"
+
+#: operations/common/negative-darkroom.c:83
+msgid ""
+"Increase blue contrast for papers with fixed contrast (usually color papers)"
+msgstr "Auk kontrasten for papir med fast kontrast (til vanleg fargepapir)"
+
+#: operations/common/negative-darkroom.c:88
 msgid "Dodge/burn multiplier"
 msgstr "Avskugging/etterbelys multiplikator"
 
-#: operations/common/negative-darkroom.c:64
+#: operations/common/negative-darkroom.c:89
 msgid "The f-stop of dodge/burn for pure white/black auxiliary input"
 msgstr ""
 "F-stoppet for avskugging/etterbelysing for rein svart/kvit hjelpeinngang"
 
-#: operations/common/negative-darkroom.c:68
+#: operations/common/negative-darkroom.c:93
 msgid "Enable preflashing"
 msgstr "Slå på førehandsblink"
 
-#: operations/common/negative-darkroom.c:69
+#: operations/common/negative-darkroom.c:94
 msgid "Show preflash controls"
 msgstr "Vis kontrollelementa for førehandsblink"
 
-#: operations/common/negative-darkroom.c:71
+#: operations/common/negative-darkroom.c:96
 msgid "Red preflash"
 msgstr "Raudt førehandsblink"
 
-#: operations/common/negative-darkroom.c:72
+#: operations/common/negative-darkroom.c:97
 msgid "Preflash the negative with red light to reduce contrast of the print"
 msgstr ""
 "Førehandsblink negativet med raudt lys for å redusera konrasten i utskrifta"
 
-#: operations/common/negative-darkroom.c:76
+#: operations/common/negative-darkroom.c:101
 msgid "Green preflash"
 msgstr "Grønt førehandsblink"
 
-#: operations/common/negative-darkroom.c:77
+#: operations/common/negative-darkroom.c:102
 msgid "Preflash the negative with green light to reduce contrast of the print"
 msgstr ""
 "Førehandsblink negativet med grønt lys for å redusera konrasten i utskrifta"
 
-#: operations/common/negative-darkroom.c:81
+#: operations/common/negative-darkroom.c:106
 msgid "Blue preflash"
 msgstr "Blått førehandsblink"
 
-#: operations/common/negative-darkroom.c:82
+#: operations/common/negative-darkroom.c:107
 msgid "Preflash the negative with blue light to reduce contrast of the print"
 msgstr ""
 "Førehandsblink negativet med blått lys for å redusera konrasten i utskrifta"
 
-#: operations/common/negative-darkroom.c:86
+#: operations/common/negative-darkroom.c:111
 msgid "Illuminant adjustment"
 msgstr "Justering av lyskjelda"
 
-#: operations/common/negative-darkroom.c:87
+#: operations/common/negative-darkroom.c:112
 msgid "Show illuminant controls"
 msgstr "Vis kontrollelementa for justering av lyskjelda"
 
-#: operations/common/negative-darkroom.c:88
+#: operations/common/negative-darkroom.c:113
 msgid "X multiplier"
 msgstr "X-multiplikator"
 
-#: operations/common/negative-darkroom.c:89
+#: operations/common/negative-darkroom.c:114
 msgid "Adjust the X tristimulus value for output"
 msgstr "Juster X tristimulus-verdien for utgang"
 
-#: operations/common/negative-darkroom.c:92
+#: operations/common/negative-darkroom.c:117
 msgid "Z multiplier"
 msgstr "Z-multiplikator"
 
-#: operations/common/negative-darkroom.c:93
+#: operations/common/negative-darkroom.c:118
 msgid "Adjust the Z tristimulus value for output"
 msgstr "Juster Z tristimulus-verdien for utgang"
 
-#: operations/common/negative-darkroom.c:386
+#: operations/common/negative-darkroom.c:437
 msgid "Negative Darkroom"
 msgstr "Negativt mørkerom"
 
-#: operations/common/negative-darkroom.c:389
-msgid "Simulate a negative film enlargement in an analog darkroom."
-msgstr "Simuler ei negativ filmforstørring i eit analogt mørkerom."
+#: operations/common/negative-darkroom.c:440
+msgid "Simulate a film enlargement in an analog darkroom."
+msgstr "Simuler ei filmforstørring i eit analogt mørkerom."
 
 #: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:2
+msgid "Kodak Professional Ultra Endura"
+msgstr "Kodak Professional Ultra Endura"
+
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:3
+msgid "Kodak Professional Portra Endura"
+msgstr "Kodak Professional Portra Endura"
+
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:4
+msgid "Kodak Professional Supra Endura"
+msgstr "Kodak Professional Supra Endura"
+
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:5
+msgid "Kodak Ektachrome Radiance III"
+msgstr "Kodak Ektachrome Radiance III"
+
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:6
 msgid "Fujicolor Crystal Archive Digital Pearl Paper"
 msgstr "Fujicolor Crystal Archive Digital Pearl Paper"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:3
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:7
 msgid "Ilford Ilfobrom Galerie FB 1"
 msgstr "Ilford Ilfobrom Galerie FB 1"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:4
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:8
 msgid "Ilford Ilfobrom Galerie FB 2"
 msgstr "Ilford Ilfobrom Galerie FB 2"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:5
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:9
 msgid "Ilford Ilfobrom Galerie FB 3"
 msgstr "Ilford Ilfobrom Galerie FB 3"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:6
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:10
 msgid "Ilford Ilfobrom Galerie FB 4"
 msgstr "Ilford Ilfobrom Galerie FB 4"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:7
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:11
 msgid "Ilford Multigrade IV RC Deluxe"
 msgstr "Ilford Multigrade IV RC Deluxe"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:8
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:12
 msgid "Foma Fomabrom C"
 msgstr "Foma Fomabrom C"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:9
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:13
 msgid "Foma Fomabrom N"
 msgstr "Foma Fomabrom N"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:10
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:14
 msgid "Foma Fomabrom Sp"
 msgstr "Foma Fomabrom Sp"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:11
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:15
 msgid "Foma Fomabrom S"
 msgstr "Foma Fomabrom S"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:12
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:16
 msgid "Foma Fomabrom Variant III"
 msgstr "Foma Fomabrom Variant III"
 
@@ -3534,11 +3768,11 @@ msgstr ""
 "Måten dette vert rekna ut på gjer det svakt for avmetta fargar og kanskje "
 "sterkare der det er farge."
 
-#: operations/common/newsprint.c:653
+#: operations/common/newsprint.c:662
 msgid "Newsprint"
 msgstr "Avistrykk"
 
-#: operations/common/newsprint.c:658
+#: operations/common/newsprint.c:667
 msgid "Digital halftoning with optional modulations. "
 msgstr "Digital halvtoning med valfrie moduleringar. "
 
@@ -3663,11 +3897,11 @@ msgstr ""
 "Kontrollerer talet på gjentakingar. Lågare verdiar gjev mindre plastiske "
 "resultat"
 
-#: operations/common/noise-reduction.c:455
+#: operations/common/noise-reduction.c:461
 msgid "Noise Reduction"
 msgstr "Støyredusering"
 
-#: operations/common/noise-reduction.c:459
+#: operations/common/noise-reduction.c:465
 msgid "Anisotropic smoothing operation"
 msgstr "Anisotropisk utjamningsoperasjon"
 
@@ -3739,11 +3973,11 @@ msgstr "Vassrett spreiingsmengd"
 msgid "Vertical spread amount"
 msgstr "Loddrett spreiingsmengd"
 
-#: operations/common/noise-spread.c:158
+#: operations/common/noise-spread.c:183
 msgid "Noise Spread"
 msgstr "Støyspreiing"
 
-#: operations/common/noise-spread.c:162
+#: operations/common/noise-spread.c:187
 msgid "Move pixels around randomly"
 msgstr "Flytt pikslane tilfeldig"
 
@@ -3900,7 +4134,7 @@ msgstr "Forma på pikslane"
 
 #: operations/common/pixelize.c:35
 msgid "Block width"
-msgstr "Blokkbreidde"
+msgstr "Blokkbreidd"
 
 #: operations/common/pixelize.c:36
 msgid "Width of blocks in pixels"
@@ -3908,7 +4142,7 @@ msgstr "Breiddda på blokka i pikslar"
 
 #: operations/common/pixelize.c:43
 msgid "Block height"
-msgstr "Blokkhøgde"
+msgstr "Blokkhøgd"
 
 #: operations/common/pixelize.c:44
 msgid "Height of blocks in pixels"
@@ -4185,7 +4419,7 @@ msgid ""
 msgstr ""
 "Fleirbruks fillagrarprogram, som brukar andre opphavlege lagringshandsamarar "
 "avhengig av utvidinga, som brukar formatspesifikke lagringsoperasjonar for å "
-"spesifisera tilleggsparametera."
+"spesifisera tilleggsparameterane."
 
 #: operations/common/sepia.c:24
 msgid "Effect strength"
@@ -4221,11 +4455,11 @@ msgstr "Klasestorleik"
 
 #: operations/common/slic.c:481
 msgid "Simple Linear Iterative Clustering"
-msgstr "Enkel lineær interaktiv klasing"
+msgstr "Enkel lineær gjentakande gruppering"
 
 #: operations/common/slic.c:484
 msgid "Superpixels based on k-means clustering"
-msgstr ""
+msgstr "Superpikslar basert på k-gjennomsnitt klasing"
 
 #: operations/common/snn-mean.c:33
 msgid "Pairs"
@@ -4288,7 +4522,7 @@ msgstr "Kuleforma topp-vinkel, som ein brøkdel av samsynsvinkelen"
 #: operations/common/spherize.c:52 operations/common/unsharp-mask.c:31
 #: operations/common-gpl3+/edge.c:42
 msgid "Amount"
-msgstr "Mengde"
+msgstr "Mengd"
 
 #: operations/common/spherize.c:53
 msgid ""
@@ -4385,6 +4619,512 @@ msgstr ""
 "«Strekk kontrast automatisk» ved at han arbeider i HSV og beheld kuløren "
 "uendra."
 
+#: operations/common/styles.c:29
+msgid "Color, Outline and Shadow"
+msgstr "Farge, omriss og skugge"
+
+#: operations/common/styles.c:30
+msgid "Bevel and Inner Glow"
+msgstr "Fasett og indre glød"
+
+#: operations/common/styles.c:31
+msgid "Image upload and Outline Bevel"
+msgstr "Biletopplasting og fasettkonturen"
+
+#. List of all GUI options
+#. GUI Change list in GUI
+#: operations/common/styles.c:38
+msgid "Part of filter to be displayed"
+msgstr "Stien til fila som skal visast"
+
+#: operations/common/styles.c:41
+msgid "Display a different part of the GUI"
+msgstr "Vis ein annan del av GUI"
+
+#. Color Overlays GUI options begin here
+#: operations/common/styles.c:45
+msgid "Color overlay"
+msgstr "Fargeoverlegg"
+
+#: operations/common/styles.c:47
+msgid "Color overlay setting"
+msgstr "Innstillingar for fargeoverlegg"
+
+#: operations/common/styles.c:49
+msgid "Color policy"
+msgstr "Fargepolicy"
+
+#: operations/common/styles.c:50
+msgid "Change the blend mode of the color overlay"
+msgstr "Endra blandemodus for fargeoverlegget"
+
+#: operations/common/styles.c:57
+msgid "No Color"
+msgstr "Ingen farge"
+
+#: operations/common/styles.c:61
+msgid "Solid Color"
+msgstr "Einsfarga"
+
+#. Outline's normal GUI options begin here
+#: operations/common/styles.c:67
+msgid "Enable Outline"
+msgstr "Slå på omriss"
+
+#: operations/common/styles.c:68
+msgid "Disable or enable the outline"
+msgstr "Slå av eller på omrisset"
+
+#: operations/common/styles.c:71
+msgid "Outline opacity"
+msgstr "Dekkevne for omrisset"
+
+#: operations/common/styles.c:74
+msgid "Opacity of the outline"
+msgstr "Dekkevne for omrisset"
+
+#: operations/common/styles.c:78
+msgid "Outline X"
+msgstr "Omriss X"
+
+#: operations/common/styles.c:79
+msgid "Horizontal outline offset"
+msgstr "Vassrett forskyving av omrisset"
+
+#: operations/common/styles.c:86
+msgid "Outline Y"
+msgstr "Omriss Y"
+
+#: operations/common/styles.c:87
+msgid "Vertical outline offset"
+msgstr "Loddrett forskyving av omrisset"
+
+#: operations/common/styles.c:101
+msgid "Outline grow shape"
+msgstr "Forma på omrissaukinga"
+
+#: operations/common/styles.c:104
+msgid "The shape to expand or contract the outline in"
+msgstr "Forma som omrisset skal utvidast eller trekkjast saman i"
+
+#: operations/common/styles.c:108
+msgid "Outline blur radius"
+msgstr "Sløringsradius for omrisset"
+
+#: operations/common/styles.c:114
+msgid "A mild blur for the outline"
+msgstr "Ei mild sløring av omrisset"
+
+#: operations/common/styles.c:118
+msgid "Outline grow radius"
+msgstr "Aukingsradius for omrisset"
+
+#: operations/common/styles.c:125
+msgid "The distance to expand the outline"
+msgstr "Avstanden som omrisset skal aukast"
+
+#. Shadow's GUI options begin here
+#: operations/common/styles.c:130
+msgid "Outline’s color"
+msgstr "Farge på omrisset"
+
+#: operations/common/styles.c:131
+msgid "Color of the outline (defaults to 'black') "
+msgstr "Farge på omrisset (standard er «svart») "
+
+#: operations/common/styles.c:136
+msgid "Shadow/Glow opacity"
+msgstr "Dekkevne for skugge/glød"
+
+#: operations/common/styles.c:140
+msgid "Shadow opacity which will also enable or disable the shadow glow effect"
+msgstr "Skuggedekkevne som også vil slå av eller på skuggeglødeffekten"
+
+#: operations/common/styles.c:144
+msgid "Shadow/Glow X"
+msgstr "Skugge / glød X"
+
+#: operations/common/styles.c:150
+msgid "Horizontal axis of the shadow glow"
+msgstr "Vassrett akse for skuggegløden"
+
+#: operations/common/styles.c:153
+msgid "Shadow/Glow Y"
+msgstr "Skugge / glød Y"
+
+#: operations/common/styles.c:159
+msgid "Vertical axis of the shadow glow"
+msgstr "Loddrett akse for skuggegløden"
+
+#: operations/common/styles.c:162
+msgid "Shadow/Glow’s color"
+msgstr "Farge på skugge / glød"
+
+#. TRANSLATORS: the string 'black' should not be translated
+#: operations/common/styles.c:164
+msgid "The shadow’s color (defaults to 'black')"
+msgstr "Skuggefarge (standard er «svart»)"
+
+#: operations/common/styles.c:167
+msgid "Shadow/Glow grow radius"
+msgstr "Radius for skugge / glød"
+
+#: operations/common/styles.c:174
+msgid "The distance to expand the shadow before blurring."
+msgstr "Kor langt skuggen skal ekspanderst før sløringa."
+
+#: operations/common/styles.c:177
+msgid "Shadow/Glow blur radius"
+msgstr "Sløringsradius for skugge / glød"
+
+#: operations/common/styles.c:183
+msgid "The shadow’s blur range"
+msgstr "Sløringsområdet for skuggen"
+
+#. Bevel's GUI options begin here
+#. This is the Bevel's ENUM List listed in the GUI
+#. This is the ENUM list for bevel's emboss blend modes
+#: operations/common/styles.c:191
+msgid "Enable Bevel"
+msgstr "Slå på fasett"
+
+#: operations/common/styles.c:192
+msgid "Whether to add a bevel effect"
+msgstr "Om du skal leggja til ein fasetteffekt"
+
+#: operations/common/styles.c:209
+msgid "Bevel blend mode"
+msgstr "Blandemåte for fasetten"
+
+#: operations/common/styles.c:210
+msgid "Blend mode of the bevel"
+msgstr "Blandemodus for fasetten"
+
+#: operations/common/styles.c:218
+msgid "Chamfer Bevel"
+msgstr "Avfasingsfasett"
+
+#: operations/common/styles.c:220
+msgid "Bump Bevel"
+msgstr "Relieffhump"
+
+#: operations/common/styles.c:223
+msgid "Select Bevel"
+msgstr "Vel fasett"
+
+#: operations/common/styles.c:226
+msgid "Type of bevel "
+msgstr "Fasetttype "
+
+#: operations/common/styles.c:232
+msgid "Bevel depth"
+msgstr "Fasettdjupn"
+
+#: operations/common/styles.c:233
+msgid "Emboss depth for the bevel"
+msgstr "Relieffdjupn for fasetten"
+
+#: operations/common/styles.c:239
+msgid "Bevel elevation"
+msgstr "Fasettelevasjon"
+
+#: operations/common/styles.c:240
+msgid "Emboss elevation of the bevel"
+msgstr "Relieffelevasjon for fasetten"
+
+#: operations/common/styles.c:247
+msgid "Bevel azimuth"
+msgstr "Fasettasimut"
+
+#: operations/common/styles.c:248
+msgid "Emboss azimuth of the bevel"
+msgstr "Relieffasimut for fasetten"
+
+#: operations/common/styles.c:255
+msgid "Bevel radius (bump only)"
+msgstr "Fasettradius (berre for hump)"
+
+#: operations/common/styles.c:259
+msgid ""
+"Internal gaussian blur to inflate the bump bevel. This option does not work "
+"on chamfer"
+msgstr ""
+"Intern gaussisk sløring for å flata ut ruglefasetteringa, Denne innstillinga "
+"verkar ikkje på avfasing"
+
+#: operations/common/styles.c:265
+msgid "Levels low output lighting for Bevel"
+msgstr "Nivå låg utgangsbelysning for fasett"
+
+#: operations/common/styles.c:266
+msgid "Levels low output as a light adjustment for the bevel"
+msgstr "Nivå låg utgangsbelysning som justering for fasetten"
+
+#: operations/common/styles.c:274
+msgid "Levels high output lighting for Bevel"
+msgstr "Nivå høg utgangsbelysning for fasett"
+
+#: operations/common/styles.c:275
+msgid "Levels high output as a light adjustment for the bevel"
+msgstr "Nivå høg utgangsbelysning som justering for fasetten"
+
+#: operations/common/styles.c:283
+msgid "Dark Bevel/ignore image mode"
+msgstr "Mørk fasett / ignorer biletmodus"
+
+#: operations/common/styles.c:284
+msgid ""
+"This instructs the bevel to ignore image details if there is an image file "
+"overlay below it. It also allows bevel to work better when the user selects "
+"darker colors. The effect is noticeable on bump bevel but barely effects "
+"chamfer bevel"
+msgstr ""
+"Denne instruerer fasetten til å ignorera biletdetaljar viss det finst eit "
+"biletoverlegg nedanfor. Det gjer også at fasetten verkar betre viss brukaren "
+"vel mørkare fargar. Denne effekten er svært merkbar på humpfasettar, men er "
+"knapt synleg på avfasingane"
+
+#. This operation is extremely important for bevels with image file overlays
+#. Inner Glow GUI options begin here
+#: operations/common/styles.c:294
+msgid "Enable Inner Glow"
+msgstr "Slå på indre glød"
+
+#: operations/common/styles.c:295
+msgid "Whether to add the inner glow effect"
+msgstr "Om den indre glødeffekten skal leggjast til"
+
+#: operations/common/styles.c:304
+msgid "Normal"
+msgstr "Normal"
+
+#: operations/common/styles.c:306
+msgid "Overlay"
+msgstr "Overlegg"
+
+#: operations/common/styles.c:308
+msgid "Screen"
+msgstr "Skjerm"
+
+#: operations/common/styles.c:314
+msgid "Plus"
+msgstr "Pluss"
+
+#: operations/common/styles.c:317
+msgid "Blend mode of Inner Glow"
+msgstr "Blandemodus for indre glød"
+
+#: operations/common/styles.c:323
+msgid "Inner Glow's blur radius"
+msgstr "Sløringsradius for indre gløs"
+
+#: operations/common/styles.c:329
+msgid "Blur control of the inner glow"
+msgstr "Sløringskontroll for indre gløs"
+
+#: operations/common/styles.c:333
+msgid "Inner Glow's grow radius"
+msgstr "Aukingsradius for indre glød"
+
+#: operations/common/styles.c:340
+msgid "The distance to expand the inner glow before blurring"
+msgstr "Kor langt den indre gløden skal utvidast før sløringa"
+
+#: operations/common/styles.c:344
+msgid "Inner Glow's opacity"
+msgstr "Dekkevne for indre glød"
+
+#: operations/common/styles.c:347
+msgid "Opacity of the inner glow"
+msgstr "Dekkevne for indre glød"
+
+#: operations/common/styles.c:351
+msgid "Inner Glow's color"
+msgstr "Farge på indre glød"
+
+#: operations/common/styles.c:352
+msgid "The color of the inner glow"
+msgstr "Fargen på indre glød"
+
+#: operations/common/styles.c:356
+msgid "Inner Glow's unmodified pixel fix"
+msgstr "Uendra pikselfiks for indre glød"
+
+#: operations/common/styles.c:358
+msgid "Cover pixels that inner glow might miss"
+msgstr "Dekk pikslar som innerglød måtte missa"
+
+#. Without this Inner Glow would miss many pixels around alpha defined shapes edges'
+#. Image file overlay GUI options begin here
+#: operations/common/styles.c:365
+msgid "Enable image upload"
+msgstr "Slå på biletopplasting"
+
+#: operations/common/styles.c:366 operations/common/styles.c:465
+msgid "Whether to enable or disable the image file upload."
+msgstr "Om opplastinga av biletfila skal slåast av eller på."
+
+#: operations/common/styles.c:369
+msgid "Image file overlay"
+msgstr "Overlegg for biletfila"
+
+#: operations/common/styles.c:370
+msgid ""
+"Upload an image file from your computer to be in the fill area. Allows (png, "
+"jpg, raw, svg, bmp, tif, ...)"
+msgstr ""
+"Last opp ei biletfil som skal brukast i fyllområdet. Tillet (png, jpg, raw, "
+"svg, bmp, tif, ...)"
+
+#: operations/common/styles.c:374
+msgid "Opacity of image file overlay"
+msgstr "Dekkevna for biletfiloverlegget"
+
+#: operations/common/styles.c:377
+msgid "Opacity of the image file overlay that was uploaded. "
+msgstr "Dekkevna for overlegget på biletfila som vart lasta opp. "
+
+#: operations/common/styles.c:388
+msgid ""
+"Saturation adjustment of the uploaded image file or whatever is on canvas"
+msgstr ""
+"Metningsjustering av den nedlasta biletfila eller kva som måtte vera på "
+"lerretet"
+
+#: operations/common/styles.c:393
+msgid ""
+"Lightness adjustment of the uploaded image file or whatever is on canvas"
+msgstr ""
+"Lysjustering av den nedlasta biletfila eller kva som måtte vera på lerretet"
+
+#. Outline special options in GUI begin here
+#: operations/common/styles.c:398
+msgid "Enable advanced options on Outline (requires outline)"
+msgstr "Slå på avanserte innstillingar for omriss (krev omriss)"
+
+#: operations/common/styles.c:399
+msgid "Turn on advanced outline abilities"
+msgstr "Slå på avanserte omrisseigenskapar"
+
+#: operations/common/styles.c:404
+msgid "Enable Outline Bevel (requires advanced options)"
+msgstr "Slå på fasettkonturen (krev avanserte innstillingar)"
+
+#: operations/common/styles.c:405
+msgid "Turn on outlines ability to bevel"
+msgstr "Slå på høve til å laga omriss for fasett"
+
+#: operations/common/styles.c:426
+msgid "Outline Bevel blend mode"
+msgstr "Blandemodus for fasettkonturen"
+
+#: operations/common/styles.c:427
+msgid "Blend mode of the outline bevel"
+msgstr "Blandemodus for fasettkonturen"
+
+#: operations/common/styles.c:434
+msgid "Outline Bevel depth"
+msgstr "Djupna for fasettkonturen"
+
+#: operations/common/styles.c:435
+msgid "Emboss depth for the outline bevel"
+msgstr "Relieffdjupn for fasettomrisset"
+
+#: operations/common/styles.c:440
+msgid "Outline Bevel elevation"
+msgstr "Elevasjon for fasettkonturen"
+
+#: operations/common/styles.c:441
+msgid "Emboss elevation for the outline bevel"
+msgstr "Relieffelevasjon for fasettomrisset"
+
+#: operations/common/styles.c:447
+msgid "Outline Bevel azimuth"
+msgstr "Asimut for fasettkonturen"
+
+#: operations/common/styles.c:448
+msgid "Emboss azimuth for the outline bevel"
+msgstr "Relieffasimut for fasettkonturen"
+
+#: operations/common/styles.c:455
+msgid "Outline Bevel radius"
+msgstr "Radius for omrissfasetten"
+
+#: operations/common/styles.c:456
+msgid "Internal gaussian blur to inflate the outline bevel"
+msgstr "Intern gaussisk sløring for å flata ut omrissfasetten"
+
+#: operations/common/styles.c:464
+msgid "Enable image upload on Outline (requires advanced options)"
+msgstr "Slå på opplasting av bilete på omriss (krev avanserte innstillingar)"
+
+#: operations/common/styles.c:469
+msgid "Outline image file overlay"
+msgstr "Overlegg for omrissfil"
+
+#: operations/common/styles.c:470
+msgid ""
+"Upload an image file from your computer to be in the outline area. Allows "
+"(png, jpg, raw, svg, bmp, tif, ...)"
+msgstr ""
+"Last opp ei biletfil frå datamaskinen for å brukast i omrissområdet. Tillet "
+"(png, jpg, raw, svg, bmp, tif, ...)"
+
+#: operations/common/styles.c:475
+msgid "Outline image opacity"
+msgstr "Dekkevne for omrissbiletet"
+
+#: operations/common/styles.c:476
+msgid "Outline image opacity adjustment"
+msgstr "Justering av dekkevna for omrissbiletet"
+
+#: operations/common/styles.c:481
+msgid "Levels low output lighting for Outline Bevel"
+msgstr "Nivå med låg effektbelysning for fasettkonturen"
+
+#: operations/common/styles.c:482
+msgid "Levels low output as a light adjustment for the outline bevel"
+msgstr "Nivå med låg utgang som lysjustering for fasettkonturen"
+
+#: operations/common/styles.c:489
+msgid "Levels high output lighting for Outline Bevel"
+msgstr "Nivå med høgt lysnivå for fasettkonturen"
+
+#: operations/common/styles.c:490
+msgid "Levels high output as a light adjustment for the outline bevel"
+msgstr "Nivå med høg utgang som lysjustering for fasettkonturen"
+
+#: operations/common/styles.c:498
+msgid "Outline Dark Bevel/ignore image mode"
+msgstr "Mørk omrissfasett / ignorer biletmodus"
+
+#: operations/common/styles.c:499
+msgid ""
+"This instructs the outline bevel to ignore image details if there is an "
+"image file overlay below it. It also allows outline bevel to work better "
+"when the user selects darker colors."
+msgstr ""
+"Dette instruerer omrissfasetten til å ignorera biletdetaljar viss det er eit "
+"biletfiloverlegg nedanfor. Det gjer også at omrissasetten arbeidar betre når "
+"brukaren vel mørkare fargar."
+
+#: operations/common/styles.c:1267
+msgid "GEGL Styles"
+msgstr "GEGL-stilar"
+
+#: operations/common/styles.c:1270
+msgid ""
+"An engine to style text and add popular effects to alpha channel images. "
+"Effects include outline, bevel, shadow, and inner glow all in one place."
+msgstr ""
+"Ein motor for å style tekst og leggja til populære effektar til bilete med "
+"alfakanal. Effektane tek med omriss, skråkant, skugge og indre glød, alle på "
+"ein stad."
+
+#: operations/common/styles.c:1273
+msgid "Text Styling..."
+msgstr "Tekststyling …"
+
 #: operations/common/svg-huerotate.c:27 operations/common/svg-matrix.c:27
 #: operations/common/svg-saturate.c:25
 msgid "Values"
@@ -4432,8 +5172,8 @@ msgid "Lowest value to be included."
 msgstr "Lågaste verdi som skal takast med."
 
 #: operations/common/threshold.c:33
-msgid "Highest value to be include as white."
-msgstr "Høgdte verdi som skal takast med som kvitt."
+msgid "Highest value to be included as white."
+msgstr "Høgaste verdi som skal takast med som kvitt."
 
 #: operations/common/threshold.c:169
 msgid ""
@@ -4537,7 +5277,7 @@ msgstr "Gamma"
 
 #: operations/common/vignette.c:50
 msgid "Falloff linearity"
-msgstr ""
+msgstr "Minskande linearitet"
 
 #: operations/common/vignette.c:54
 msgid "Proportion"
@@ -4545,7 +5285,7 @@ msgstr "Proporsjon"
 
 #: operations/common/vignette.c:55
 msgid "How close we are to image proportions"
-msgstr "Kor nære vi er biletproporsjonane"
+msgstr "Kor nære me er biletproporsjonane"
 
 #: operations/common/vignette.c:58
 msgid "Squeeze"
@@ -4632,7 +5372,7 @@ msgstr "flag"
 
 #: operations/common/watershed-transform.c:31
 msgid "Pointer to flag value for unlabelled pixels"
-msgstr "Peikar for å flagga verdi for umerka pikslar"
+msgstr "Peikar for å flagga verdi for umerkte pikslar"
 
 #: operations/common/watershed-transform.c:489
 msgid "Watershed Transform"
@@ -4667,8 +5407,8 @@ msgid ""
 "This blur is used for the wavelet decomposition filter, each pixel is "
 "computed from another by the HAT transform"
 msgstr ""
-"Denne dløringa vert brukt av wavelet-dekomponeringsfilteret der kvar piksel "
-"vert rekna ut i ein annan i ein HAT-transformasjon"
+"Denne sløringa vert brukt av wavelet-separeringsfilteret der kvar piksel "
+"vert rekna ut frå ein annan i ein HAT-transformasjon"
 
 #: operations/common/weighted-blend.c:176
 msgid "Weighted Blend"
@@ -4851,11 +5591,11 @@ msgstr "Storleiken på lappane som vert brukte for å gjera støyen mindre"
 msgid "Noise standard deviation"
 msgstr "Standardavvik for støy"
 
-#: operations/common-cxx/denoise-dct.cc:480
+#: operations/common-cxx/denoise-dct.cc:486
 msgid "Denoise DCT"
 msgstr "Gjer støyen mindre DCT"
 
-#: operations/common-cxx/denoise-dct.cc:482
+#: operations/common-cxx/denoise-dct.cc:488
 msgid "Denoising algorithm using a per-patch DCT thresholding"
 msgstr ""
 "Algoritme for å gjera støyen mindre ved å bruka DCT-terskelverdi per lapp"
@@ -4959,7 +5699,7 @@ msgstr "Oppførsel"
 
 #: operations/common-cxx/warp.cc:51
 msgid "Behavior of the op"
-msgstr ""
+msgstr "Oppførsla til operasjonen"
 
 #: operations/common-cxx/warp.cc:986
 msgid "Warp"
@@ -5003,11 +5743,11 @@ msgstr ""
 
 #: operations/common-gpl3+/bayer-matrix.c:25
 msgid "Subdivisions"
-msgstr ""
+msgstr "Underdivisjonar"
 
 #: operations/common-gpl3+/bayer-matrix.c:26
 msgid "Number of subdivisions"
-msgstr ""
+msgstr "Kor mange underdivisjonar som er brukt"
 
 #: operations/common-gpl3+/bayer-matrix.c:29 operations/common-gpl3+/sinus.c:31
 msgid "X Scale"
@@ -5146,22 +5886,6 @@ msgstr "Flislagt ruglekart"
 #: operations/common-gpl3+/bump-map.c:51 operations/common-gpl3+/emboss.c:34
 msgid "Azimuth"
 msgstr "Asimut"
-
-#: operations/common-gpl3+/bump-map.c:56 operations/common-gpl3+/emboss.c:40
-#: operations/workshop/bevel.c:91
-msgid "Elevation"
-msgstr "Elevasjon"
-
-#. The only issue  with this filter is that emboss depth= above 15 does nothing on chamfer bevel , but works great on bump bevel.
-#. so I made an extra node just for it that only updates emboss depth=, as a result depth and sharpness' are co-existing properties
-#.
-#. I am fully aware 'depth' and 'detail' are just words used to describe the same thing.
-#: operations/common-gpl3+/bump-map.c:59 operations/common-gpl3+/emboss.c:45
-#: operations/common-gpl3+/fractal-trace.c:60
-#: operations/common-gpl3+/texturize-canvas.c:44
-#: operations/workshop/bevel.c:103
-msgid "Depth"
-msgstr "Djupn"
 
 #: operations/common-gpl3+/bump-map.c:74
 msgid "Waterlevel"
@@ -5375,11 +6099,11 @@ msgstr "Dekkevneterskel"
 msgid "The limit above which colors remain opaque."
 msgstr "Grensa for når fargen over skal verta opak."
 
-#: operations/common-gpl3+/color-to-alpha.c:285
+#: operations/common-gpl3+/color-to-alpha.c:283
 msgid "Color to Alpha"
 msgstr "Farge til alfa"
 
-#: operations/common-gpl3+/color-to-alpha.c:291
+#: operations/common-gpl3+/color-to-alpha.c:289
 msgid "Convert a specified color to transparency, works best with white."
 msgstr "Konverter ein bestemt farge til gjennomsikt. Fungerer best med kvitt."
 
@@ -5635,6 +6359,22 @@ msgstr "X-koordinat for forskyvingssenteret"
 msgid "Y coordinate of the displacement center"
 msgstr "Y-koordinat for forskyvingssenteret"
 
+#: operations/common-gpl3+/displace.c:190
+msgid "Horizontal/Radial"
+msgstr "Vassrett / radial"
+
+#: operations/common-gpl3+/displace.c:191
+msgid "Horizontal or radial per pixel input"
+msgstr "Vassrett eller radial pikselinngang"
+
+#: operations/common-gpl3+/displace.c:199
+msgid "Vertical/Angular"
+msgstr "Loddrett / vinkla"
+
+#: operations/common-gpl3+/displace.c:200
+msgid "Vertical or angular per pixel input"
+msgstr "Loddrett eller radial pikselinngang"
+
 #: operations/common-gpl3+/displace.c:479
 msgid "Displace"
 msgstr "Forskyv"
@@ -5717,7 +6457,7 @@ msgstr "Reliefftype"
 
 #: operations/common-gpl3+/emboss.c:32
 msgid "Rendering type"
-msgstr ""
+msgstr "Teiknetype"
 
 #: operations/common-gpl3+/emboss.c:35
 msgid "Light angle (degrees)"
@@ -5729,7 +6469,7 @@ msgstr "Høgdevinkel (grader)"
 
 #: operations/common-gpl3+/emboss.c:46
 msgid "Filter width"
-msgstr "Filterbreidde"
+msgstr "Filterbreidd"
 
 #: operations/common-gpl3+/emboss.c:283
 msgid "Simulates an image created by embossing"
@@ -5940,7 +6680,7 @@ msgstr "Julia frø Y verdi, posisjon"
 
 #: operations/common-gpl3+/fractal-trace.c:63
 msgid "Bailout length"
-msgstr "Bailout-lengde"
+msgstr "Bailout-lengd"
 
 #: operations/common-gpl3+/fractal-trace.c:69
 msgid "How to deal with pixels outside of the input buffer"
@@ -6076,19 +6816,19 @@ msgstr "Legg til einlinsereflekseffekt."
 
 #: operations/common-gpl3+/linear-sinusoid.c:25
 msgid "X Period"
-msgstr ""
+msgstr "X-periode"
 
 #: operations/common-gpl3+/linear-sinusoid.c:26
 msgid "Period for X axis"
-msgstr ""
+msgstr "Periode for X-aksen"
 
 #: operations/common-gpl3+/linear-sinusoid.c:32
 msgid "Y Period"
-msgstr ""
+msgstr "Y-periode"
 
 #: operations/common-gpl3+/linear-sinusoid.c:33
 msgid "Period for Y axis"
-msgstr ""
+msgstr "Periode for Y-aksen"
 
 #: operations/common-gpl3+/linear-sinusoid.c:39
 msgid "X Amplitude"
@@ -6404,11 +7144,11 @@ msgstr "Intensitetsmodus"
 msgid "Use pixel luminance values"
 msgstr "Bruk verdiane for pikselluminans"
 
-#: operations/common-gpl3+/oilify.c:587
+#: operations/common-gpl3+/oilify.c:612
 msgid "Mask radius buffer"
 msgstr "Masker radiusbufferen"
 
-#: operations/common-gpl3+/oilify.c:588
+#: operations/common-gpl3+/oilify.c:613
 msgid ""
 "Per pixel buffer for modulating the mask radius, expecting a scaling factor "
 "in range 0.0-1.0"
@@ -6416,11 +7156,11 @@ msgstr ""
 "Pikselbuffer for modulering av maskeradius for kvar piksel. Ventar ein "
 "skaleringsfaktor i området 0,0-1,0"
 
-#: operations/common-gpl3+/oilify.c:591
+#: operations/common-gpl3+/oilify.c:616
 msgid "Exponent buffer"
 msgstr "Eksponentbuffer"
 
-#: operations/common-gpl3+/oilify.c:592
+#: operations/common-gpl3+/oilify.c:617
 msgid ""
 "Per pixel buffer for modulating the exponent parameter, expecting a scaling "
 "factor in range 0.0-1.0"
@@ -6428,13 +7168,13 @@ msgstr ""
 "Pikselbuffer for modulering av eksponentparametera for kvar piksel. Ventar "
 "ein skaleringsfaktor i området 0,0-1,0"
 
-#: operations/common-gpl3+/oilify.c:603
+#: operations/common-gpl3+/oilify.c:628
 msgid "Oilify"
-msgstr "Oljemaling"
+msgstr "Oljemåling"
 
-#: operations/common-gpl3+/oilify.c:607
+#: operations/common-gpl3+/oilify.c:632
 msgid "Emulate an oil painting"
-msgstr "Emulerer oljemaling"
+msgstr "Emulerer oljemåling"
 
 #: operations/common-gpl3+/photocopy.c:32
 msgid "Percent Black"
@@ -6647,7 +7387,7 @@ msgstr "Skift"
 
 #: operations/common-gpl3+/shift.c:27
 msgid "Maximum amount to shift"
-msgstr "Maksimal mengde som skal skiftast"
+msgstr "Maksimal mengd som skal skiftast"
 
 #: operations/common-gpl3+/shift.c:31
 msgid "Shift direction"
@@ -6693,13 +7433,9 @@ msgstr "Viss sett vert mønsteret litt meir forvrengt"
 msgid "Bilinear"
 msgstr "Bilineær"
 
-#: operations/common-gpl3+/sinus.c:67 operations/workshop/bevel.c:72
-msgid "Blend Mode"
-msgstr "Blandemåte"
-
 #: operations/common-gpl3+/sinus.c:72
 msgid "Power used to stretch the blend"
-msgstr "Kraft brukt for å strekka blandinga"
+msgstr "Kraft brukt for å strekkja blandinga"
 
 #: operations/common-gpl3+/sinus.c:316
 msgid "Sinus"
@@ -6996,11 +7732,11 @@ msgstr "Øvre terskel"
 
 #: operations/common-gpl3+/value-propagate.c:47
 msgid "The maximum difference in value at which to propagate a pixel"
-msgstr "Den høgste skilnaden i verdi for å spreia ein piksel"
+msgstr "Den høgaste skilnaden i verdi for å spreia ein piksel"
 
 #: operations/common-gpl3+/value-propagate.c:50
 msgid "Propagating rate"
-msgstr "Flyttegrad"
+msgstr "Spreiingsfart"
 
 #: operations/common-gpl3+/value-propagate.c:51
 msgid "The strength with which to propagate a pixel to its neighbors"
@@ -7044,7 +7780,7 @@ msgstr "Sprei til botnen"
 
 #: operations/common-gpl3+/value-propagate.c:72
 msgid "Propagating value channel"
-msgstr "Sprei verdikanalen"
+msgstr "Verdikanalen for spreiinga"
 
 #: operations/common-gpl3+/value-propagate.c:73
 msgid "Whether to propagate a pixel's color"
@@ -7052,7 +7788,7 @@ msgstr "Om fargen til ein piksel skal spreiast"
 
 #: operations/common-gpl3+/value-propagate.c:75
 msgid "Propagating alpha channel"
-msgstr "Sprei alfakanalen"
+msgstr "Alfakanalen for spreiinga"
 
 #: operations/common-gpl3+/value-propagate.c:76
 msgid "Whether to propagate a pixel's opacity"
@@ -7439,19 +8175,19 @@ msgstr "stien til fila det skal skrivast i."
 msgid "tile size to use."
 msgstr "flisstorleik som skal brukast."
 
-#: operations/external/ff-load.c:30
+#: operations/external/ff-load.c:31
 msgid "Path of video file to load"
 msgstr "Stien til videofila som skal lastast inn"
 
-#: operations/external/ff-load.c:32
+#: operations/external/ff-load.c:33
 msgid "Frame number"
 msgstr "Rammenummer"
 
-#: operations/external/ff-load.c:36 operations/external/gif-load.c:38
+#: operations/external/ff-load.c:37 operations/external/gif-load.c:38
 msgid "frames"
 msgstr "rammer"
 
-#: operations/external/ff-load.c:37
+#: operations/external/ff-load.c:38
 msgid ""
 "Number of frames in video, updates at least when first frame has been "
 "decoded."
@@ -7459,188 +8195,188 @@ msgstr ""
 "Kor mange rammer i videoen. Vert oppdatert seinast når første ramma er "
 "dekoda."
 
-#: operations/external/ff-load.c:41
+#: operations/external/ff-load.c:42
 msgid "audio_sample_rate"
 msgstr "samplingsfrekvens for lyd"
 
-#: operations/external/ff-load.c:42
+#: operations/external/ff-load.c:43
 msgid "audio_channels"
 msgstr "lydkanalar"
 
-#: operations/external/ff-load.c:44
+#: operations/external/ff-load.c:45
 msgid "frame-rate"
 msgstr "biletfrekvens"
 
-#: operations/external/ff-load.c:45
+#: operations/external/ff-load.c:46
 msgid "Frames per second, permits computing time vs frame"
 msgstr "Rammer per sekund. Vert brukt for å rekna ut tidsbruken for rammene"
 
-#: operations/external/ff-load.c:49
+#: operations/external/ff-load.c:50
 msgid "video-codec"
 msgstr "video-codec"
 
-#: operations/external/ff-load.c:50
+#: operations/external/ff-load.c:51
 msgid "audio-codec"
 msgstr "audio-codec"
 
-#: operations/external/ff-load.c:52 operations/external/ff-save.c:32
+#: operations/external/ff-load.c:53 operations/external/ff-save.c:33
 msgid "audio"
 msgstr "audio"
 
-#: operations/external/ff-load.c:868
+#: operations/external/ff-load.c:877
 msgid "FFmpeg Frame Loader"
 msgstr "FFmpeg rammelastar"
 
-#: operations/external/ff-load.c:870
+#: operations/external/ff-load.c:879
 msgid "FFmpeg video frame importer."
 msgstr "FFmpeg videoramme importerar."
 
-#: operations/external/ff-save.c:30 operations/external/png-save.c:27
+#: operations/external/ff-save.c:31 operations/external/png-save.c:27
 #: operations/external/ppm-save.c:26 operations/external/rgbe-save.c:27
 msgid "Target path and filename, use '-' for stdout."
 msgstr "Målstien og filnamnet. Bruk «-» for stdout."
 
-#: operations/external/ff-save.c:33
+#: operations/external/ff-save.c:34
 msgid "Audio codec"
 msgstr "Audio codec"
 
-#: operations/external/ff-save.c:34
+#: operations/external/ff-save.c:35
 msgid ""
 "Audio codec to use, or auto to use a good default based on container format."
 msgstr ""
 "Lydkodek som skal brukast, eller auto for å bruka ein god standard basert på "
 "behaldarformat."
 
-#: operations/external/ff-save.c:35
+#: operations/external/ff-save.c:36
 msgid "audio sample rate"
 msgstr "samplingsfrekvens for lyd"
 
-#: operations/external/ff-save.c:36
+#: operations/external/ff-save.c:37
 msgid "-1 means autodetect on first audio fragment"
 msgstr "-1 betyr å automatisk oppdaga ved første lydfragment"
 
-#: operations/external/ff-save.c:38
+#: operations/external/ff-save.c:39
 msgid "audio bitrate in kb/s"
 msgstr "audio bitfrekvens i kb/s"
 
-#: operations/external/ff-save.c:39 operations/external/ff-save.c:47
+#: operations/external/ff-save.c:40 operations/external/ff-save.c:48
 msgid "Target encoded video bitrate in kb/s"
 msgstr "Video bitfrekvens i kb/s for målet"
 
-#: operations/external/ff-save.c:41
+#: operations/external/ff-save.c:42
 msgid "Frames/second"
 msgstr "Rammer/sekund"
 
-#: operations/external/ff-save.c:44
+#: operations/external/ff-save.c:45
 msgid "Video codec"
 msgstr "Video codec"
 
-#: operations/external/ff-save.c:45
+#: operations/external/ff-save.c:46
 msgid ""
 "Video codec to use, or auto to use a good default based on container format."
 msgstr ""
 "Videokodek som skal brukast, eller auto for å bruka ein god standard basert "
 "på behaldarformat."
 
-#: operations/external/ff-save.c:46
+#: operations/external/ff-save.c:47
 msgid "video bitrate in kb/s"
 msgstr "videofrekvens i kb/s"
 
-#: operations/external/ff-save.c:48
+#: operations/external/ff-save.c:49
 msgid "Video bufsize"
 msgstr "Bufferstorleik for video"
 
-#: operations/external/ff-save.c:50
+#: operations/external/ff-save.c:51
 msgid "Container format"
 msgstr "Behaldarformat"
 
-#: operations/external/ff-save.c:51
+#: operations/external/ff-save.c:52
 msgid "Container format to use, or auto to autodetect based on file extension."
 msgstr ""
 "Behaldarformatet som skal brukast, eller auto for automatisk å oppdaga ut "
 "frå filutvidinga."
 
-#: operations/external/ff-save.c:54
+#: operations/external/ff-save.c:55
 msgid "global quality"
 msgstr "global kvalitet"
 
-#: operations/external/ff-save.c:57
+#: operations/external/ff-save.c:58
 msgid "noise reduction"
 msgstr "støyreduksjon"
 
-#: operations/external/ff-save.c:58
+#: operations/external/ff-save.c:59
 msgid "scenechange threshold"
 msgstr "terskel for scenebyte"
 
-#: operations/external/ff-save.c:59
+#: operations/external/ff-save.c:60
 msgid "video bitrate min"
 msgstr "minste videofrekvens"
 
-#: operations/external/ff-save.c:60
+#: operations/external/ff-save.c:61
 msgid "video bitrate max"
 msgstr "største videofrekvens"
 
-#: operations/external/ff-save.c:61
+#: operations/external/ff-save.c:62
 msgid "video bitrate tolerance"
 msgstr "video bitfrekvens toleranse"
 
-#: operations/external/ff-save.c:64
+#: operations/external/ff-save.c:65
 msgid "keyint-min"
 msgstr "keyint-min"
 
-#: operations/external/ff-save.c:65
+#: operations/external/ff-save.c:66
 msgid "trellis"
 msgstr "trellis"
 
-#: operations/external/ff-save.c:66
+#: operations/external/ff-save.c:67
 msgid "qmin"
 msgstr "qmin"
 
-#: operations/external/ff-save.c:67
+#: operations/external/ff-save.c:68
 msgid "qmax"
 msgstr "qmax"
 
-#: operations/external/ff-save.c:68
+#: operations/external/ff-save.c:69
 msgid "max_qdiff"
 msgstr "max_qdiff"
 
-#: operations/external/ff-save.c:69
+#: operations/external/ff-save.c:70
 msgid "me_range"
 msgstr "me_range"
 
-#: operations/external/ff-save.c:70
+#: operations/external/ff-save.c:71
 msgid "max_b_frames"
 msgstr "max_b_frames"
 
-#: operations/external/ff-save.c:71
+#: operations/external/ff-save.c:72
 msgid "gop-size"
 msgstr "gop-size"
 
-#: operations/external/ff-save.c:72
+#: operations/external/ff-save.c:73
 msgid "qcompress"
 msgstr "qcompress"
 
-#: operations/external/ff-save.c:73
+#: operations/external/ff-save.c:74
 msgid "qblur"
 msgstr "qblur"
 
-#: operations/external/ff-save.c:74
+#: operations/external/ff-save.c:75
 msgid "i-quant-factor"
 msgstr "i-quant-factor"
 
-#: operations/external/ff-save.c:75
+#: operations/external/ff-save.c:76
 msgid "i-quant-offset"
 msgstr "i-quant-offset"
 
-#: operations/external/ff-save.c:76
+#: operations/external/ff-save.c:77
 msgid "me-subpel-quality"
 msgstr "me-subpel-quality"
 
-#: operations/external/ff-save.c:1218
+#: operations/external/ff-save.c:1244
 msgid "FFmpeg Frame Saver"
 msgstr "FFmpeg rammelagrar"
 
-#: operations/external/ff-save.c:1220
+#: operations/external/ff-save.c:1246
 msgid "FFmpeg video output sink"
 msgstr "FFmpeg video output sink"
 
@@ -7683,15 +8419,15 @@ msgstr "Ukjend JPEG 2000 biletformat"
 
 #: operations/external/jp2-load.c:135
 msgid "Unable to open JPEG 2000 image"
-msgstr "Kunne ikkje opna JPEG 2000-biletet"
+msgstr "Klarte ikkje opna JPEG 2000-biletet"
 
 #: operations/external/jp2-load.c:142
 msgid "Unable to create output color profile"
-msgstr "Kunne ikkje oppretta fargeprofil for utgangen"
+msgstr "Klarte ikkje oppretta fargeprofil for utgangen"
 
 #: operations/external/jp2-load.c:150
 msgid "Unable to convert image to sRGB color space"
-msgstr "Kunne ikkje konvertera biletet til sRGB-profilen"
+msgstr "Klarte ikkje konvertera biletet til sRGB-profilen"
 
 #: operations/external/jp2-load.c:157
 #, c-format
@@ -7709,7 +8445,7 @@ msgstr "Komponentar i JPEG 2000 inngangen stemmer ikkje overeins"
 
 #: operations/external/jp2-load.c:257
 msgid "could not create a new Jasper stream"
-msgstr "kunne ikkje laga ei ny Jasper-strøyming"
+msgstr "klarte ikkje laga ei ny Jasper-strøyming"
 
 #: operations/external/jp2-load.c:277 operations/external/jp2-load.c:279
 #, c-format
@@ -7874,7 +8610,7 @@ msgstr "Talet på reduserte nivå som skal brukast"
 
 #: operations/external/matting-levin.c:45
 msgid "Active levels"
-msgstr "Aktive nivå"
+msgstr "Verksame nivå"
 
 #: operations/external/matting-levin.c:46
 msgid "Number of levels to perform solving"
@@ -7898,7 +8634,7 @@ msgstr "Modell"
 
 #: operations/external/npd.c:24
 msgid "Model - basic element we operate on"
-msgstr "Modell – grunnelement vi opererer på"
+msgstr "Modell – grunnelement me opererer på"
 
 #: operations/external/npd.c:26
 msgid "Square Size"
@@ -7972,7 +8708,7 @@ msgstr "Fyllfarge"
 #: operations/external/path.c:27
 msgid "Color of paint to use for filling, use 0 opacity to disable filling"
 msgstr ""
-"Farge på malinga som skal brukast til fylling. Bruk 0 dekkevne for å slå av "
+"Farge på målinga som skal brukast til fylling. Bruk 0 dekkevne for å slå av "
 "fyllinga"
 
 #: operations/external/path.c:29 operations/workshop/external/spyrograph.c:74
@@ -7985,7 +8721,7 @@ msgstr "Farge på målinga som skal brukast på stroka"
 
 #: operations/external/path.c:32 operations/workshop/external/spyrograph.c:77
 msgid "Stroke width"
-msgstr "Strokbreidde"
+msgstr "Strokbreidd"
 
 #: operations/external/path.c:33 operations/workshop/external/spyrograph.c:78
 msgid "The width of the brush used to stroke the path"
@@ -8000,8 +8736,8 @@ msgid ""
 "Opacity of stroke, note, does not behave like SVG since at the moment "
 "stroking is done using an airbrush tool"
 msgstr ""
-"Dekkevne for strok. Merk at denne oppfører seg ikkje som SVG sidan stroka "
-"for tida vert gjort med ein luftpensel"
+"Dekkevne for strok. Merk at denne oppfører seg ikkje som SVG sidan stroka no "
+"vert gjort med ein luftpensel"
 
 #: operations/external/path.c:41 operations/workshop/external/spyrograph.c:86
 msgid "Hardness of the brush, 0.0 for a soft brush, 1.0 for a hard brush"
@@ -8009,15 +8745,15 @@ msgstr "Hardleik på penselen. 0,0 for mjuk pensel, 1,0 for har pensel"
 
 #: operations/external/path.c:44
 msgid "Fill rule"
-msgstr ""
+msgstr "Fyllregel"
 
 #: operations/external/path.c:45
 msgid "How to determine what to fill (nonzero|evenodd)"
-msgstr ""
+msgstr "Korleis bestemma kva som skal fyllast (ikkje null, odde eller like)"
 
 #: operations/external/path.c:48
 msgid "SVG style description of transform"
-msgstr ""
+msgstr "SVG stilbeskriving av transformeringa"
 
 #: operations/external/path.c:50
 msgid "Fill opacity"
@@ -8029,13 +8765,11 @@ msgstr "Fyll dekkevne som skal brukast"
 
 #: operations/external/path.c:54 operations/external/vector-fill.c:40
 #: operations/external/vector-stroke.c:41
-#: operations/workshop/external/ctx-script.c:26
 msgid "Vector"
 msgstr "Vektor"
 
 #: operations/external/path.c:55 operations/external/vector-fill.c:41
 #: operations/external/vector-stroke.c:42
-#: operations/workshop/external/ctx-script.c:27
 msgid "A GeglVector representing the path of the stroke"
 msgstr "Ein GeglVector som representerer banen til stroket"
 
@@ -8139,7 +8873,7 @@ msgstr "Bitdjupn"
 
 #: operations/external/png-save.c:32 operations/external/ppm-save.c:30
 msgid "8 and 16 are the currently accepted values."
-msgstr "8 og 16 er dei verdiane som for tida vert godkjende."
+msgstr "8 og 16 er gjeldande godkjende verdiar."
 
 #: operations/external/png-save.c:418
 msgid "PNG File Saver"
@@ -8233,11 +8967,11 @@ msgstr "Lagra i GdkPixbuf"
 msgid "Store image in a GdkPixbuf."
 msgstr "Lagra biletet i ein GdkPixbuf."
 
-#: operations/external/sdl2-display.c:196
+#: operations/external/sdl2-display.c:197
 msgid "SDL2 Display"
 msgstr "SDL2-vising"
 
-#: operations/external/sdl2-display.c:199
+#: operations/external/sdl2-display.c:200
 msgid ""
 "Displays the input buffer in an SDL2 window (restricted to one display op/"
 "process, due to SDL2 implementation issues)."
@@ -8253,11 +8987,11 @@ msgstr "Ikontittel"
 msgid "Icon to be used for output window"
 msgstr "Ikonet som skal brukast for utdatavindauget"
 
-#: operations/external/sdl-display.c:168
+#: operations/external/sdl-display.c:169
 msgid "SDL Display"
 msgstr "SDL-vising"
 
-#: operations/external/sdl-display.c:171
+#: operations/external/sdl-display.c:172
 msgid ""
 "Displays the input buffer in an SDL window (restricted to one display op/"
 "process, due to SDL implementation issues)."
@@ -8268,7 +9002,7 @@ msgstr ""
 #: operations/external/svg-load.c:31 operations/external/v4l.c:29
 #: operations/workshop/external/v4l2.c:27
 msgid "Width for rendered image"
-msgstr "Breidde for gjengjeve bilete"
+msgstr "Breidd for gjengjeve bilete"
 
 #: operations/external/svg-load.c:33 operations/external/v4l.c:32
 #: operations/workshop/external/v4l2.c:29
@@ -8311,7 +9045,7 @@ msgstr "Farge for tekst (standard er «black»)"
 
 #: operations/external/text.c:41
 msgid "Wrap width"
-msgstr "Breidde på linjebrytinga"
+msgstr "Breidd på linjebrytinga"
 
 #: operations/external/text.c:42
 msgid ""
@@ -8351,11 +9085,11 @@ msgstr "Loddrett tekstjustering (0 = topp, 1 = midten, 2 = botnen)"
 
 #: operations/external/text.c:62
 msgid "Rendered width in pixels. (read only)"
-msgstr "Gjengjeve breidde i pikslar. (skriveverna)"
+msgstr "Gjengjeve breidd i pikslar. (skriveverna)"
 
 #: operations/external/text.c:64
 msgid "Rendered height in pixels. (read only)"
-msgstr "Gjengjeve høgde i pikslar. (skriveverna)"
+msgstr "Gjengjeve høgd i pikslar. (skriveverna)"
 
 #: operations/external/text.c:383
 msgid "Render Text"
@@ -8387,14 +9121,14 @@ msgstr "TIFF biletlastar ved å bruka libtiff"
 
 #: operations/external/tiff-save.c:28
 msgid "-1, 8, 16, 32 and 64 are the currently accepted values, -1 means auto"
-msgstr "Dei for tida gjeldande verdiane er -1, 8, 16, 32 og 64. -1 betyr auto"
+msgstr "Dei gjeldande verdiane er -1, 8, 16, 32 og 64. -1 betyr auto"
 
 #: operations/external/tiff-save.c:30
 msgid "use floating point"
 msgstr "bruk flytande punkt"
 
 #: operations/external/tiff-save.c:31
-msgid "floating point -1 means auto, 0 means integer 1 meant float."
+msgid "floating point -1 means auto, 0 means integer, 1 means float."
 msgstr ""
 "flytande punkt -1 betyr auto, 0 betyr heiltal, 1 betyr flytande desimaltal."
 
@@ -8425,7 +9159,7 @@ msgstr "FPS"
 
 #: operations/external/v4l.c:38 operations/workshop/external/v4l2.c:33
 msgid "autotrigger reload this many times a second."
-msgstr "autoutløysaren vil lasta dette mange gonger i sekundet."
+msgstr "autoutløysaren vil lasta dette mange gongar i sekundet."
 
 #: operations/external/v4l.c:331
 msgid "Video4Linux Frame Source"
@@ -8446,7 +9180,7 @@ msgstr "Dekkevne for fyll som skal brukast."
 #. XXX: replace with enum?
 #: operations/external/vector-fill.c:34
 msgid "Fill rule."
-msgstr ""
+msgstr "Fyllregel."
 
 #: operations/external/vector-fill.c:35
 msgid "how to determine what to fill (nonzero|evenodd)"
@@ -8477,8 +9211,8 @@ msgid ""
 "Opacity of stroke, note, does not behave like SVG since at the moment "
 "stroking is done using an airbrush tool."
 msgstr ""
-"Dekkevne for strok. Merk at denne oppfører seg ikkje som SVG sidan stroka "
-"for tida vert gjort med ein luftpensel."
+"Dekkevne for strok. Merk at denne oppfører seg ikkje som SVG sidan stroka no "
+"vert gjort med ein luftpensel."
 
 #: operations/external/vector-stroke.c:355
 msgid "Vector Stroke"
@@ -8766,7 +9500,7 @@ msgstr "Foredlingssteg"
 msgid ""
 "Maximal amount of refinement points to be used for the interpolation mesh"
 msgstr ""
-"Det høgste talet på foredlingspunkt som skal brukast på interpoleringsmaska"
+"Det høgaste talet på foredlingspunkt som skal brukast på interpoleringsmaska"
 
 #: operations/seamless-clone/seamless-clone-compose.c:32
 msgid "How much vertical offset should applied to the paste"
@@ -8907,7 +9641,7 @@ msgstr "Klipp"
 
 #: operations/transform/shear.c:95
 msgid "Shears the buffer. "
-msgstr "Klipper bufferen."
+msgstr "Klipper bufferen. "
 
 #: operations/transform/transform.c:25
 msgid "Transformation SVG syntax transformation string"
@@ -8966,7 +9700,6 @@ msgid "ACES RRT"
 msgstr "ACES RRT"
 
 #: operations/workshop/aces-rrt.c:136
-#, fuzzy
 msgid ""
 "HDR to SDR proofing filter/mapping curve that is an approximation of the "
 "ACES RRT (Reference Rendering Transform). When feeding scene-refereed "
@@ -8976,16 +9709,16 @@ msgid ""
 "RRT; without desaturation of highlights and shadows nor red hue "
 "modifications."
 msgstr ""
-"HDR til SDR proofing filter/mapping kurve som er en tilnærming av ACES RRT "
-"(Reference Rendering Transform). Når du mater scenerefererte bilder inn i "
-"denne operasjonen, er resultatet egnet for visningsreferert transformasjon "
-"til sRGB eller utgangsvisning ved bruk av vanlige ICC-matrikkprofiler som "
-"ODT. Merk at foreløpig er dette kun en luminanstilnærming av ACES RRT; uten "
-"desaturation av høylys og skygger eller modifikasjoner av røde fargetoner."
+"HDR til SDR proofing filter/mapping kurve som er ei tilnærming av ACES RRT "
+"(Reference Rendering Transform). Når du mater scenerefererte bilete inn i "
+"denne operasjonen, er resultatet eigna for visingsreferert transformasjon "
+"til sRGB eller utgangsvising ved bruk av vanlege ICC-matrikkprofilar som "
+"ODT. Merk at førebels er dette berre ei luminanstilnærming av ACES RRT; utan "
+"avmetting av høglys og skuggar eller modifikasjonar av raude fargetoner."
 
 #: operations/workshop/band-tune.c:24
 msgid "Detail band"
-msgstr ""
+msgstr "Detaljband"
 
 #: operations/workshop/band-tune.c:25
 msgid "Features size for detail band, used for noise removal."
@@ -9005,11 +9738,11 @@ msgid ""
 "enhances"
 msgstr ""
 "Skaleringsfaktor for biletfunksjonar ved radius, -1 kansellerer dei, 1,0 "
-"forbetrar kantane."
+"forbetrar kantane"
 
 #: operations/workshop/band-tune.c:34
 msgid "Detail bandwidth"
-msgstr "Detaljbandbreidde"
+msgstr "Detaljbandbreidd"
 
 #: operations/workshop/band-tune.c:40
 msgid "Edge band"
@@ -9028,18 +9761,20 @@ msgid ""
 "Edge scale, negative values diminish signal in detail band, positive values "
 "increase signal."
 msgstr ""
+"Kantskala, negative verdiar reduserer signal i detaljband, positive verdiar "
+"aukar signal."
 
 #: operations/workshop/band-tune.c:50
 msgid "Edge bandwidth"
-msgstr ""
+msgstr "Kantbandbreidd"
 
 #: operations/workshop/band-tune.c:54
 msgid "Visualize Adjustment Mask"
-msgstr ""
+msgstr "Visualiser justeringsmaska"
 
 #: operations/workshop/band-tune.c:217
 msgid "Band tune"
-msgstr ""
+msgstr "Bandtuning"
 
 #: operations/workshop/band-tune.c:219
 msgid ""
@@ -9047,20 +9782,24 @@ msgid ""
 "provides abstracted input parameters that control two difference of "
 "gaussians driven band pass filters used as adjustments of the image signal."
 msgstr ""
+"Parametrisk bandutjamnar for innstilling av frekvensband i biletet, "
+"operasjonen gjev abstraherte inngongs-parameterar som kontrollerar to ulike "
+"gaussiske drivne bandpassfilter som vert brukte som justeringar av "
+"biletsignalet."
 
 #: operations/workshop/bilateral-filter-fast.c:39
 msgid "Smoothness"
-msgstr ""
+msgstr "Sløring"
 
 #: operations/workshop/bilateral-filter-fast.c:40
 msgid "Level of smoothness"
-msgstr ""
+msgstr "Nivå på sløringa"
 
-#: operations/workshop/bilateral-filter-fast.c:501
+#: operations/workshop/bilateral-filter-fast.c:505
 msgid "Bilateral Box Filter"
 msgstr "Bilatteralt boksfilter"
 
-#: operations/workshop/bilateral-filter-fast.c:506
+#: operations/workshop/bilateral-filter-fast.c:510
 msgid ""
 "A fast approximation of bilateral filter, using a box-filter instead of a "
 "gaussian blur."
@@ -9083,99 +9822,6 @@ msgstr "Sløring som følgje av gjennomsnittet av fargane i eit radområde."
 #: operations/workshop/boxblur.c:75
 msgid "BoxBlur"
 msgstr "Bokssløring"
-
-#: operations/workshop/bevel.c:47
-msgid "Chamfer"
-msgstr "Avfasing"
-
-#: operations/workshop/bevel.c:49
-msgid "Bump"
-msgstr "Rugle"
-
-#: operations/workshop/bevel.c:52
-msgid "Bevel Type"
-msgstr ""
-
-#: operations/workshop/bevel.c:55
-msgid "The family of bevel to use"
-msgstr ""
-
-#: operations/workshop/bevel.c:59
-msgid "None (for use with GIMPs blending options)"
-msgstr ""
-
-#: operations/workshop/bevel.c:61
-msgid "Hard Light"
-msgstr ""
-
-#: operations/workshop/bevel.c:63
-msgid "Multiply"
-msgstr ""
-
-#: operations/workshop/bevel.c:65
-msgid "Color Dodge"
-msgstr ""
-
-#: operations/workshop/bevel.c:67
-msgid "Darken"
-msgstr ""
-
-#: operations/workshop/bevel.c:69
-msgid "Lighten"
-msgstr ""
-
-#: operations/workshop/bevel.c:75
-msgid ""
-"What blending mode the bevel's emboss will be. Light Map is a special blend "
-"mode that allows users to extract the filters output as a light map which "
-"should be put on a layer above or be used with Gimp's blending options."
-msgstr ""
-
-#: operations/workshop/bevel.c:78
-msgid "Distance Map Setting"
-msgstr ""
-
-#: operations/workshop/bevel.c:80
-msgid ""
-"Distance Map is unique to chamfer bevel and has three settings that alter "
-"the structure of the chamfer."
-msgstr ""
-
-#: operations/workshop/bevel.c:88
-msgid "Radius of softening for making bump of the shape."
-msgstr ""
-
-#: operations/workshop/bevel.c:92
-msgid "Elevation angle of the Bevel."
-msgstr ""
-
-#: operations/workshop/bevel.c:104
-msgid "Emboss depth - Brings out depth and detail of the bump bevel."
-msgstr ""
-
-#: operations/workshop/bevel.c:108
-msgid "Light Angle"
-msgstr ""
-
-#: operations/workshop/bevel.c:109
-msgid "Direction of a light source illuminating and shading the bevel."
-msgstr ""
-
-#: operations/workshop/bevel.c:307
-msgid "Bevel"
-msgstr ""
-
-#: operations/workshop/bevel.c:309
-msgid ""
-"Two bevel effects in one place, Chamfer - which simulates lighting of "
-"chamfered 3D-edges, and Bump - the second make a 3D inflation effect by an "
-"emboss covering a blur. Both bevels benefit from color filled alpha defined "
-"shapes."
-msgstr ""
-
-#: operations/workshop/bevel.c:311
-msgid "Bevel..."
-msgstr "Fasett…"
 
 #: operations/workshop/connected-components.c:25
 msgid "Separator"
@@ -9209,7 +9855,7 @@ msgstr "Normaliser utgangen for området [base, base + steg]"
 msgid "Connected Components"
 msgstr "Samankopla komponentar"
 
-#: operations/workshop/connected-components.c:290
+#: operations/workshop/connected-components.c:292
 msgid ""
 "Fills each connected region of the input, separated from the rest of the "
 "input by a given color, with a unique color."
@@ -9233,22 +9879,26 @@ msgstr ""
 
 #: operations/workshop/demosaic-bimedian.c:220
 msgid "Demosaic With Bimedian Interpolation"
-msgstr ""
+msgstr "Fjern mosaikk med bimedian interpolering"
 
 #: operations/workshop/demosaic-bimedian.c:223
 msgid ""
 "Performs a grayscale2color demosaicing of an image, using bimedian "
 "interpolation."
 msgstr ""
+"Fjernar mosaikk med  grayscale2color i eit bilete ved bruk av bimedian "
+"interpolering."
 
 #: operations/workshop/demosaic-simple.c:152
 msgid "Demosaic Without Interpolation"
-msgstr ""
+msgstr "Fjerning av mosaikk utan interpolering"
 
 #: operations/workshop/demosaic-simple.c:155
 msgid ""
 "Performs a naive grayscale2color demosaicing of an image, no interpolation."
 msgstr ""
+"Utfører ei enkel grayscale2color fjerning av mosaikk i eit bilete, ingen "
+"interpoleringar."
 
 #: operations/workshop/ditto.c:117
 msgid "Ditto"
@@ -9257,14 +9907,8 @@ msgstr "Ditto"
 #: operations/workshop/ditto.c:119
 msgid "Test op to do a 1:1 map of input to output, while sampling"
 msgstr ""
-
-#: operations/workshop/external/ctx-script.c:126
-msgid "Ctx script"
-msgstr "Ctx-skript"
-
-#: operations/workshop/external/ctx-script.c:128
-msgid "Renders a ctx vector graphics"
-msgstr "Lagar ein ctx-vektorgrafikk"
+"Test-operasjon for å gjera eit 1:1-kart av inngang til utgang, medan du "
+"prøver"
 
 #: operations/workshop/external/gluas.c:29
 msgid "Script"
@@ -9280,7 +9924,7 @@ msgstr "Lua-feil"
 
 #: operations/workshop/external/gluas.c:34
 msgid "Parse/compile error, if any."
-msgstr "Kompileringsfeil, viss nokon"
+msgstr "Analys/kompileringsfeil, viss nokon."
 
 #: operations/workshop/external/gluas.c:38
 msgid "A stored lua script on disk implementing an operation."
@@ -9292,7 +9936,7 @@ msgstr "Brukarverdi"
 
 #: operations/workshop/external/gluas.c:41
 msgid "Available as a global variable 'user_value' in lua."
-msgstr "Tilgjengeleg som ein global variabel «user_value» i lua-skriptet"
+msgstr "Tilgjengeleg som ein global variabel «user_value» i lua-skriptet."
 
 #: operations/workshop/external/gluas.c:1008
 msgid "gluas"
@@ -9303,10 +9947,8 @@ msgid ""
 "Pixel level filter/composer scripting prototyping with lua. See http://"
 "pippin.gimp.org/image-processing/ for further details."
 msgstr ""
-
-#: operations/workshop/external/paint-select.cc:30
-msgid "Add"
-msgstr "Legg til"
+"Pikselnivåfilter/utviklarskript prototype med lua. Sjå http://pippin.gimp."
+"org/image-processing/ for fleire detaljar."
 
 #: operations/workshop/external/paint-select.cc:31
 msgid "Subtract"
@@ -9334,15 +9976,15 @@ msgstr "område-y"
 
 #: operations/workshop/external/paint-select.cc:48
 msgid "region-width"
-msgstr "områdebreidde"
+msgstr "områdebreidd"
 
 #: operations/workshop/external/paint-select.cc:51
 msgid "region-height"
-msgstr "områdehøgde"
+msgstr "områdehøgd"
 
 #: operations/workshop/external/paint-select.cc:1287
 msgid "Paint Select"
-msgstr ""
+msgstr "Teikna utval"
 
 #: operations/workshop/external/lens-correct.c:28
 msgid "Maker"
@@ -9407,7 +10049,7 @@ msgstr "Autokorriger d-verdien"
 
 #: operations/workshop/external/lens-correct.c:55
 msgid "Autocorrect D values for lens correction models."
-msgstr "Automatisk korrigering av D-verdien for linsekorrigeringsmodellen"
+msgstr "Automatisk korrigering av D-verdien for linsekorrigeringsmodellen."
 
 #: operations/workshop/external/lens-correct.c:57
 msgid "Model red a"
@@ -9553,7 +10195,7 @@ msgstr "Tenner i fast tannhjul"
 
 #: operations/workshop/external/spyrograph.c:37
 msgid "Number of teeth in fixed gear."
-msgstr "Talet på tenner i det faste tannhjulet"
+msgstr "Talet på tenner i det faste tannhjulet."
 
 #: operations/workshop/external/spyrograph.c:40
 msgid "Moving Gear Teeth"
@@ -9641,7 +10283,7 @@ msgstr "Om også biletkantane skal såast til"
 msgid "Voronoi Diagram"
 msgstr "Voronoi-diagram"
 
-#: operations/workshop/external/voronoi-diagram.cc:531
+#: operations/workshop/external/voronoi-diagram.cc:533
 msgid "Paints each non-seed pixel with the color of the nearest seed pixel."
 msgstr ""
 "Fargar kvar ikkje-sådd piksel med farge frå den næraste sådde pikselen."
@@ -9682,7 +10324,7 @@ msgstr ""
 
 #: operations/workshop/generated/subtractive.c:110
 msgid "Image blending operation 'subtractive' (<tt>c = cA+cB-1.0</tt>)"
-msgstr "Biletblandisngsoperasjon 'subtraktiv' (<tt>c = cA+cB-1.0</tt>)"
+msgstr "Biletblandingsoperasjon «subtraktiv» (<tt>c = cA+cB-1.0</tt>)"
 
 #: operations/workshop/gradient-map.c:26
 msgid "Stop 1"
@@ -9724,36 +10366,6 @@ msgstr "Fargeovergangskart"
 msgid "Applies a color gradient."
 msgstr "Legg til ein .fargeovergang."
 
-#: operations/workshop/inner-glow.c:96
-msgid "Median fix for non-effected pixels on edges"
-msgstr "Medianfiksering for ikkje-påverka pikslar på kantane"
-
-#: operations/workshop/inner-glow.c:98
-msgid ""
-"Median Blur covers uneffected pixels. Making this slider too high will make "
-"it outline-like. So only slide it has high as you need to cover thin shape "
-"corners.'"
-msgstr ""
-"Mediansløring dekkjer pikslar som ikkje er påverka. Vert denne glidebrytaren "
-"sett for høgt, vil gjera effekten meir konturaktig. Så berre set han så høgt "
-"at tynne hjørne vert dekka."
-
-#: operations/workshop/inner-glow.c:182
-msgid "Inner Glow"
-msgstr "Indre glød"
-
-#: operations/workshop/inner-glow.c:184
-msgid ""
-"GEGL does an inner shadow glow effect; for more interesting use different "
-"blend mode than the default, Replace."
-msgstr ""
-"GEGL har ein indre skuggeglødeffekt. Er du interessert, kan du også prøva "
-"annan blandingsmodus enn standard «Byt ut»."
-
-#: operations/workshop/inner-glow.c:186
-msgid "Inner Glow..."
-msgstr "Indre glød…"
-
 #: operations/workshop/integral-image.c:25
 msgid "squared integral"
 msgstr "kvadrert integral"
@@ -9768,7 +10380,7 @@ msgstr "Integralbilete"
 
 #: operations/workshop/integral-image.c:254
 msgid "Compute integral and squared integral image"
-msgstr "Rekna ut integral og kvadratisk integrert bilde"
+msgstr "Rekna ut integral og kvadratisk integrert bilete"
 
 #: operations/workshop/rawbayer-load.c:156
 msgid ""
@@ -9794,7 +10406,7 @@ msgstr "Maks gjentakingar"
 
 #: operations/workshop/segment-kmeans.c:33
 msgid "Maximum number of iterations"
-msgstr "Det høgste talet på gjentakingar"
+msgstr "Det høgaste talet på gjentakingar"
 
 #: operations/workshop/segment-kmeans.c:391
 msgid "K-means Segmentation"
@@ -9818,7 +10430,7 @@ msgstr "Breidda på kulørutvalet"
 
 #: operations/workshop/selective-hue-saturation.c:31
 msgid "Width of Hue selection interval  "
-msgstr "Breidde på kulørintervall "
+msgstr "Breidd på kulørintervall "
 
 #: operations/workshop/selective-hue-saturation.c:39
 msgid "Saturation adjustment"
@@ -9855,3 +10467,9 @@ msgid ""
 msgstr ""
 "Blandar pikslar og kvantisering med naboar for å optimera dither ved å "
 "blanda nabopikslar."
+
+#~ msgid "Ctx script"
+#~ msgstr "Ctx-skript"
+
+#~ msgid "Renders a ctx vector graphics"
+#~ msgstr "Lagar ein ctx-vektorgrafikk"

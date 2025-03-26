@@ -8,22 +8,22 @@
 # Wylmer Wang <wantinghard@gmail.com>, 2013
 # 周 周 <annjouno@gmail.com>, 2013
 # 白铭骢 <jeffbai@aosc.xyz>, 2015
-# lumingzh <lumingzh@qq.com>, 2019-2024.
+# lumingzh <lumingzh@qq.com>, 2019-2025.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gegl-master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gegl/issues/\n"
-"POT-Creation-Date: 2024-02-28 01:14+0000\n"
-"PO-Revision-Date: 2024-03-01 18:37+0800\n"
+"POT-Creation-Date: 2025-02-07 22:06+0000\n"
+"PO-Revision-Date: 2025-02-10 18:52+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
-"Language-Team: Chinese - China <i18n-zh@googlegroups.com>\n"
+"Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0\n"
-"X-Generator: Gtranslator 45.3\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Gtranslator 47.1\n"
 
 #: bin/gegl.c:179
 #, c-format
@@ -317,7 +317,7 @@ msgstr "非线性"
 
 #: gegl/gegl-enums.c:123 operations/external/lcms-from-profile.c:31
 msgid "Perceptual"
-msgstr "感官"
+msgstr "感知"
 
 #: gegl/gegl-enums.c:124
 msgid "Linear-premultiplied"
@@ -325,7 +325,7 @@ msgstr "线性-自左乘"
 
 #: gegl/gegl-enums.c:125
 msgid "Perceptual-premultiplied"
-msgstr "感官-自左乘"
+msgstr "感知-自左乘"
 
 #: gegl/gegl-enums.c:126
 msgid "Linear-premultiplied-if-alpha"
@@ -333,7 +333,7 @@ msgstr "若透明则线性自左乘"
 
 #: gegl/gegl-enums.c:127
 msgid "Perceptual-premultiplied-if-alpha"
-msgstr "若透明则感官自左乘"
+msgstr "若透明则感知自左乘"
 
 #: gegl/gegl-enums.c:128
 msgid "add-alpha"
@@ -352,40 +352,40 @@ msgstr "永不"
 msgid "Always"
 msgstr "总是"
 
-#: gegl/gegl-init.c:225
+#: gegl/gegl-init.c:358
 msgid "Where GEGL stores its swap"
 msgstr "GEGL 存储其交换区的位置"
 
-#: gegl/gegl-init.c:230
+#: gegl/gegl-init.c:363
 msgid "Compression algorithm used for data stored in the swap"
 msgstr "用于交换区中数据存储的压缩算法"
 
-#: gegl/gegl-init.c:235
+#: gegl/gegl-init.c:368
 msgid "How much memory to (approximately) use for caching imagery"
 msgstr "多少内存（近似值）用于缓存图像"
 
-#: gegl/gegl-init.c:240
+#: gegl/gegl-init.c:373
 msgid "Default size of tiles in GeglBuffers"
 msgstr "GeglBuffers 中默认平铺大小"
 
-#: gegl/gegl-init.c:245
+#: gegl/gegl-init.c:378
 msgid "The count of pixels to compute simultaneously"
 msgstr "同时计算的像素数量"
 
-#: gegl/gegl-init.c:250
+#: gegl/gegl-init.c:383
 msgid ""
 "The quality of rendering, a value between 0.0 (fast) and 1.0 (reference)"
 msgstr "渲染质量， 0.0（快速）和 1.0（参考）之间的一个值"
 
-#: gegl/gegl-init.c:255
+#: gegl/gegl-init.c:388
 msgid "The number of concurrent processing threads to use"
 msgstr "使用并行处理线程的数量"
 
-#: gegl/gegl-init.c:260
+#: gegl/gegl-init.c:393
 msgid "Disable OpenCL"
 msgstr "禁用 OpenCL"
 
-#: gegl/gegl-init.c:272
+#: gegl/gegl-init.c:405
 msgid "Show GEGL Options"
 msgstr "显示 GEGL 选项"
 
@@ -445,6 +445,7 @@ msgid "Output pad for generated image buffer."
 msgstr "用于生成的图像缓冲区的输出平板。"
 
 #: gegl/operation/gegl-operation-composer3.c:86
+#: gegl/operation/gegl-operation-filter.c:96
 msgid "Input pad, for image buffer input."
 msgstr "用于图像缓冲区输入的输入平板。"
 
@@ -457,6 +458,10 @@ msgstr "辅助图像缓冲区输入平板。"
 #: gegl/operation/gegl-operation-composer3.c:104
 msgid "Second auxiliary image buffer input pad."
 msgstr "第二辅助图像缓冲区输入平板。"
+
+#: gegl/operation/gegl-operation-filter.c:95
+msgid "Input"
+msgstr "输入"
 
 #: operations/common/absolute.c:72
 msgid "Absolute"
@@ -639,12 +644,158 @@ msgstr "裁减透明"
 msgid "Keep alpha values inside a specific range"
 msgstr "保持透明值在一个特定范围内"
 
+#: operations/common/bevel.c:47
+msgid "Chamfer"
+msgstr "倒角"
+
+#: operations/common/bevel.c:49
+msgid "Bump"
+msgstr "凹凸"
+
+#: operations/common/bevel.c:52
+msgid "Bevel Type"
+msgstr "斜面类型"
+
+#: operations/common/bevel.c:55
+msgid "The family of bevel to use"
+msgstr "要使用的斜面类型"
+
+#: operations/common/bevel.c:59
+msgid "None (for use with GIMPs blending options)"
+msgstr "无（用于 GIMP 混合选项）"
+
+#: operations/common/bevel.c:61 operations/common/styles.c:202
+#: operations/common/styles.c:310 operations/common/styles.c:418
+msgid "Hard Light"
+msgstr "硬光"
+
+#: operations/common/bevel.c:63 operations/common/styles.c:59
+#: operations/common/styles.c:198 operations/common/styles.c:414
+msgid "Multiply"
+msgstr "正片叠底"
+
+#: operations/common/bevel.c:65 operations/common/styles.c:206
+#: operations/common/styles.c:312 operations/common/styles.c:422
+msgid "Color Dodge"
+msgstr "颜色减淡"
+
+#: operations/common/bevel.c:67 operations/common/styles.c:204
+#: operations/common/styles.c:420
+msgid "Darken"
+msgstr "变暗"
+
+#: operations/common/bevel.c:69
+msgid "Lighten"
+msgstr "变亮"
+
+#: operations/common/bevel.c:71 operations/common/styles.c:200
+#: operations/common/styles.c:416
+#: operations/workshop/external/paint-select.cc:30
+msgid "Add"
+msgstr "添加"
+
+#: operations/common/bevel.c:74 operations/common-gpl3+/sinus.c:67
+msgid "Blend Mode"
+msgstr "混合模式"
+
+#: operations/common/bevel.c:77
+msgid ""
+"What blending mode the bevel's emboss will be. Light Map is a special blend "
+"mode that allows users to extract the filters output as a light map which "
+"should be put on a layer above or be used with Gimp's blending options."
+msgstr ""
+"倒角凸起将会成为的混合模式。光照映射是一种允许用户提取滤镜输出作为光照映射放"
+"置在图层上方或与 GIMP 混合选项配合使用的特殊混合模式。"
+
+#: operations/common/bevel.c:79
+msgid "Distance Map Setting"
+msgstr "距离映射设置"
+
+#: operations/common/bevel.c:81
+msgid ""
+"Distance Map is unique to chamfer bevel and has three settings that alter "
+"the structure of the chamfer."
+msgstr "距离映射对于倒角斜面是唯一的且具有三种改变倒角结构的设置。"
+
+#: operations/common/bevel.c:84 operations/common/bloom.c:35
+#: operations/common/box-blur.c:25 operations/common/c2g.c:28
+#: operations/common/edge-neon.c:47 operations/common/local-threshold.c:24
+#: operations/common/median-blur.c:42 operations/common/snn-mean.c:26
+#: operations/common/stress.c:27 operations/common/unsharp-mask.c:24
+#: operations/common/vignette.c:40 operations/common/wavelet-blur-1d.c:28
+#: operations/common/wavelet-blur.c:27 operations/common-cxx/focus-blur.c:85
+#: operations/common-cxx/lens-blur.cc:24
+#: operations/common-cxx/variable-blur.c:30
+#: operations/common-gpl3+/shadows-highlights.c:40
+#: operations/common-gpl3+/spiral.c:47 operations/common-gpl3+/supernova.c:44
+#: operations/common-gpl3+/whirl-pinch.c:46
+#: operations/external/matting-levin.c:29 operations/workshop/boxblur-1d.c:27
+#: operations/workshop/boxblur.c:24
+#: operations/workshop/external/spyrograph.c:63
+msgid "Radius"
+msgstr "半径"
+
+#: operations/common/bevel.c:89
+msgid "Radius of softening for making bump of the shape."
+msgstr "形成该形状凹凸的柔化半径。"
+
+#: operations/common/bevel.c:92 operations/common-gpl3+/bump-map.c:56
+#: operations/common-gpl3+/emboss.c:40
+msgid "Elevation"
+msgstr "海拔"
+
+#: operations/common/bevel.c:93
+msgid "Elevation angle of the Bevel."
+msgstr "斜面的高度角。"
+
+#. The only issue  with this filter is that emboss depth= above 15 does nothing on chamfer bevel , but works great on bump bevel.
+#. so I made an extra node just for it that only updates emboss depth=, as a result depth and sharpness' are co-existing properties
+#.
+#. I am fully aware 'depth' and 'detail' are just words used to describe the same thing.
+#: operations/common/bevel.c:104 operations/common-gpl3+/bump-map.c:59
+#: operations/common-gpl3+/emboss.c:45
+#: operations/common-gpl3+/fractal-trace.c:60
+#: operations/common-gpl3+/texturize-canvas.c:44
+msgid "Depth"
+msgstr "深度"
+
+#: operations/common/bevel.c:105
+msgid "Emboss depth - Brings out depth and detail of the bump bevel."
+msgstr "凸起深度 - 显示凹凸斜面的深度和细节。"
+
+#: operations/common/bevel.c:109
+msgid "Light Angle"
+msgstr "光照角度"
+
+#: operations/common/bevel.c:110
+msgid "Direction of a light source illuminating and shading the bevel."
+msgstr "光源照明和着色斜面的方向。"
+
+#: operations/common/bevel.c:309
+msgid "Bevel"
+msgstr "斜面"
+
+#: operations/common/bevel.c:311
+msgid ""
+"Two bevel effects in one place, Chamfer - which simulates lighting of "
+"chamfered 3D-edges, and Bump - the second make a 3D inflation effect by an "
+"emboss covering a blur. Both bevels benefit from color filled alpha defined "
+"shapes."
+msgstr ""
+"同一位置的两个斜面效果：倒角 - 模拟倒角 3D 边缘的光照；凹凸 - 第二个通过覆盖"
+"一层模糊的凸起形成一种 3D 膨胀效果。两种斜面都得益于透明定义形状所填充的颜"
+"色。"
+
+#: operations/common/bevel.c:313
+msgid "Bevel..."
+msgstr "斜面…"
+
 #: operations/common/bilateral-filter.c:26
 #: operations/common/domain-transform.c:29 operations/common/dropshadow.c:46
-#: operations/common-cxx/focus-blur.c:45 operations/common-cxx/lens-blur.cc:25
+#: operations/common/inner-glow.c:58 operations/common-cxx/focus-blur.c:45
+#: operations/common-cxx/lens-blur.cc:25
 #: operations/common-gpl3+/gaussian-blur-selective.c:29
 #: operations/workshop/bilateral-filter-fast.c:43
-#: operations/workshop/inner-glow.c:69
 msgid "Blur radius"
 msgstr "模糊半径"
 
@@ -692,23 +843,6 @@ msgstr "柔和度"
 #: operations/common/bloom.c:31
 msgid "Glow-area edge softness"
 msgstr "辉光区域边缘柔和度"
-
-#: operations/common/bloom.c:35 operations/common/box-blur.c:25
-#: operations/common/c2g.c:28 operations/common/edge-neon.c:47
-#: operations/common/local-threshold.c:24 operations/common/median-blur.c:42
-#: operations/common/snn-mean.c:26 operations/common/stress.c:27
-#: operations/common/unsharp-mask.c:24 operations/common/vignette.c:40
-#: operations/common/wavelet-blur-1d.c:28 operations/common/wavelet-blur.c:27
-#: operations/common-cxx/focus-blur.c:85 operations/common-cxx/lens-blur.cc:24
-#: operations/common-cxx/variable-blur.c:30
-#: operations/common-gpl3+/shadows-highlights.c:40
-#: operations/common-gpl3+/spiral.c:47 operations/common-gpl3+/supernova.c:44
-#: operations/common-gpl3+/whirl-pinch.c:46
-#: operations/external/matting-levin.c:29 operations/workshop/boxblur-1d.c:27
-#: operations/workshop/boxblur.c:24 operations/workshop/bevel.c:83
-#: operations/workshop/external/spyrograph.c:63
-msgid "Radius"
-msgstr "半径"
 
 #: operations/common/bloom.c:36 operations/common-gpl3+/softglow.c:26
 msgid "Glow radius"
@@ -978,14 +1112,13 @@ msgstr "渲染棋盘图案"
 
 #: operations/common/color.c:24 operations/common/color.c:87
 #: operations/common/color-overlay.c:26 operations/common/dropshadow.c:67
-#: operations/common/grid.c:64 operations/common/long-shadow.c:83
-#: operations/common/rectangle.c:48 operations/common/vignette.c:36
-#: operations/common-gpl3+/color-to-alpha.c:29
+#: operations/common/grid.c:64 operations/common/inner-glow.c:80
+#: operations/common/long-shadow.c:83 operations/common/rectangle.c:48
+#: operations/common/vignette.c:36 operations/common-gpl3+/color-to-alpha.c:29
 #: operations/common-gpl3+/supernova.c:60
 #: operations/common-gpl3+/tile-paper.c:31
 #: operations/common-gpl3+/value-propagate.c:54 operations/external/text.c:37
 #: operations/external/vector-fill.c:26 operations/external/vector-stroke.c:27
-#: operations/workshop/inner-glow.c:91
 msgid "Color"
 msgstr "颜色"
 
@@ -1004,10 +1137,16 @@ msgstr "生成用指定颜色完全填充的缓冲区，使用 gegl:crop 以获�
 msgid "Grid size"
 msgstr "网格大小"
 
+#.
+#. property_double (imagehue, _("Hue rotation"),  0.0)
+#. description  (_("Hue adjustment"))
+#. value_range  (-180.0, 180.0)
+#. description (_("Hue rotation of the uploaded image file or whatever is on canvas"))
+#. ui_meta ("visible", "guichange {imageoutlinebevel}")
 #: operations/common/color-assimilation-grid.c:31
 #: operations/common/color-rotate.c:84 operations/common/fattal02.c:39
 #: operations/common/mantiuk06.c:33 operations/common/noise-hsv.c:34
-#: operations/common/saturation.c:404
+#: operations/common/saturation.c:404 operations/common/styles.c:387
 #: operations/external/lcms-from-profile.c:35
 #: operations/workshop/selective-hue-saturation.c:38
 msgid "Saturation"
@@ -1051,7 +1190,7 @@ msgid ""
 "lightness untouched."
 msgstr "拉伸色彩浓度以覆盖最大的可能范围，保持色相和亮度不变。"
 
-#: operations/common/color-overlay.c:27 operations/workshop/inner-glow.c:92
+#: operations/common/color-overlay.c:27 operations/common/inner-glow.c:81
 msgid "The color to paint over the input"
 msgstr "覆盖输入要绘制的颜色"
 
@@ -1765,27 +1904,30 @@ msgid ""
 msgstr ""
 "通过区域变换递归方法实现的边缘保留平滑滤镜。与双向滤镜相似，但计算更快。"
 
-#: operations/common/dropshadow.c:27 operations/common/median-blur.c:27
-#: operations/common/pixelize.c:28 operations/common/vignette.c:26
-#: operations/common-cxx/focus-blur.c:35 operations/workshop/inner-glow.c:39
+#: operations/common/dropshadow.c:27 operations/common/inner-glow.c:30
+#: operations/common/median-blur.c:27 operations/common/pixelize.c:28
+#: operations/common/styles.c:96 operations/common/vignette.c:26
+#: operations/common-cxx/focus-blur.c:35
 msgid "Square"
 msgstr "方形"
 
-#: operations/common/dropshadow.c:28 operations/common/median-blur.c:28
-#: operations/common/newsprint.c:26 operations/common/vignette.c:25
-#: operations/common-cxx/focus-blur.c:34 operations/workshop/inner-glow.c:40
+#: operations/common/dropshadow.c:28 operations/common/inner-glow.c:31
+#: operations/common/median-blur.c:28 operations/common/newsprint.c:26
+#: operations/common/styles.c:97 operations/common/vignette.c:25
+#: operations/common-cxx/focus-blur.c:34
 msgid "Circle"
 msgstr "圆形"
 
-#: operations/common/dropshadow.c:29 operations/common/median-blur.c:29
-#: operations/common/newsprint.c:27 operations/common/pixelize.c:26
+#: operations/common/dropshadow.c:29 operations/common/inner-glow.c:32
+#: operations/common/median-blur.c:29 operations/common/newsprint.c:27
+#: operations/common/pixelize.c:26 operations/common/styles.c:98
 #: operations/common/vignette.c:27 operations/common-cxx/focus-blur.c:36
-#: operations/workshop/inner-glow.c:41
 msgid "Diamond"
 msgstr "菱形"
 
-#: operations/common/dropshadow.c:32 operations/common/layer.c:36
-#: operations/common/rectangle.c:26 operations/common-gpl3+/plasma.c:40
+#: operations/common/dropshadow.c:32 operations/common/inner-glow.c:42
+#: operations/common/layer.c:36 operations/common/rectangle.c:26
+#: operations/common-gpl3+/plasma.c:40
 #: operations/common-gpl3+/polar-coordinates.c:52
 #: operations/common-gpl3+/spiral.c:35 operations/core/crop.c:25
 #: operations/transform/border-align.c:24 operations/transform/reflect.c:26
@@ -1793,16 +1935,17 @@ msgstr "菱形"
 #: operations/transform/scale-size-keepaspect.c:25
 #: operations/transform/shear.c:25 operations/transform/translate.c:25
 #: operations/workshop/external/spyrograph.c:51
-#: operations/workshop/inner-glow.c:51
 msgid "X"
 msgstr "X"
 
-#: operations/common/dropshadow.c:33 operations/workshop/inner-glow.c:52
+#: operations/common/dropshadow.c:33 operations/common/inner-glow.c:43
+#: operations/common/styles.c:145
 msgid "Horizontal shadow offset"
 msgstr "水平阴影偏移"
 
-#: operations/common/dropshadow.c:39 operations/common/layer.c:41
-#: operations/common/rectangle.c:31 operations/common-gpl3+/plasma.c:47
+#: operations/common/dropshadow.c:39 operations/common/inner-glow.c:49
+#: operations/common/layer.c:41 operations/common/rectangle.c:31
+#: operations/common-gpl3+/plasma.c:47
 #: operations/common-gpl3+/polar-coordinates.c:59
 #: operations/common-gpl3+/spiral.c:41 operations/core/crop.c:30
 #: operations/transform/border-align.c:30 operations/transform/reflect.c:30
@@ -1810,27 +1953,27 @@ msgstr "水平阴影偏移"
 #: operations/transform/scale-size-keepaspect.c:30
 #: operations/transform/shear.c:29 operations/transform/translate.c:31
 #: operations/workshop/external/spyrograph.c:57
-#: operations/workshop/inner-glow.c:59
 msgid "Y"
 msgstr "Y"
 
-#: operations/common/dropshadow.c:40 operations/workshop/inner-glow.c:60
+#: operations/common/dropshadow.c:40 operations/common/inner-glow.c:50
+#: operations/common/styles.c:154
 msgid "Vertical shadow offset"
 msgstr "竖直阴影偏移"
 
-#: operations/common/dropshadow.c:53 operations/workshop/inner-glow.c:45
+#: operations/common/dropshadow.c:53 operations/common/inner-glow.c:36
 msgid "Grow shape"
 msgstr "增长形状"
 
-#: operations/common/dropshadow.c:56 operations/workshop/inner-glow.c:48
+#: operations/common/dropshadow.c:56 operations/common/inner-glow.c:39
 msgid "The shape to expand or contract the shadow in"
 msgstr "扩张或收缩包含阴影的形状"
 
-#: operations/common/dropshadow.c:58 operations/workshop/inner-glow.c:77
+#: operations/common/dropshadow.c:58 operations/common/inner-glow.c:66
 msgid "Grow radius"
 msgstr "增长半径"
 
-#: operations/common/dropshadow.c:65 operations/workshop/inner-glow.c:84
+#: operations/common/dropshadow.c:65 operations/common/inner-glow.c:73
 msgid ""
 "The distance to expand the shadow before blurring; a negative value will "
 "contract the shadow instead"
@@ -1844,10 +1987,10 @@ msgstr "阴影的颜色（默认为“黑色”）"
 #. It does make sense to sometimes have opacities > 1 (see GEGL logo
 #. * for example)
 #.
-#: operations/common/dropshadow.c:74 operations/common/layer.c:33
-#: operations/common/opacity.c:25 operations/common/opacity.c:289
-#: operations/external/vector-fill.c:29 operations/external/vector-stroke.c:34
-#: operations/workshop/inner-glow.c:86
+#: operations/common/dropshadow.c:74 operations/common/inner-glow.c:75
+#: operations/common/layer.c:33 operations/common/opacity.c:25
+#: operations/common/opacity.c:289 operations/external/vector-fill.c:29
+#: operations/external/vector-stroke.c:34
 msgid "Opacity"
 msgstr "不透明度"
 
@@ -1889,11 +2032,11 @@ msgid ""
 "is used instead."
 msgstr "在结果中保留负值；如果关闭，结果将替换为绝对值。"
 
-#: operations/common/edge-sobel.c:404
+#: operations/common/edge-sobel.c:397
 msgid "Sobel Edge Detection"
 msgstr "索贝尔边缘检测"
 
-#: operations/common/edge-sobel.c:408
+#: operations/common/edge-sobel.c:401
 msgid "Specialized direction-dependent edge detection"
 msgstr "特定的依赖于方向的边缘检测"
 
@@ -2082,7 +2225,7 @@ msgstr "1D 高斯模糊"
 #: operations/common/icc-save.c:25 operations/common/magick-load.c:26
 #: operations/common/open-buffer.c:25 operations/common/save.c:26
 #: operations/core/load.c:29 operations/external/exr-save.cc:24
-#: operations/external/ff-load.c:29 operations/external/ff-save.c:29
+#: operations/external/ff-load.c:30 operations/external/ff-save.c:30
 #: operations/external/gif-load.c:34 operations/external/jp2-load.c:25
 #: operations/external/jpg-load.c:24 operations/external/jpg-save.c:25
 #: operations/external/npy-save.c:31 operations/external/png-load.c:32
@@ -2209,6 +2352,7 @@ msgid "Chroma adjustment"
 msgstr "色度调整"
 
 #: operations/common/hue-chroma.c:33 operations/common/noise-cie-lch.c:29
+#: operations/common/styles.c:392
 #: operations/workshop/selective-hue-saturation.c:42
 msgid "Lightness"
 msgstr "亮度"
@@ -2239,7 +2383,7 @@ msgstr "ICC 文件加载器"
 
 #: operations/common/icc-load.c:105
 msgid "ICC profile loader."
-msgstr "ICC 配置文件加载器。"
+msgstr "ICC 特性文件加载器。"
 
 #: operations/common/icc-save.c:26
 msgid "Target path and filename"
@@ -2247,11 +2391,11 @@ msgstr "目标路径和文件名"
 
 #: operations/common/icc-save.c:72
 msgid "ICC profile saver"
-msgstr "ICC 配置文件保存器"
+msgstr "ICC 特性文件保存器"
 
 #: operations/common/icc-save.c:74
 msgid "Stores the ICC profile that would be embedded if stored as an image."
-msgstr "如果保存为图像则保存将被嵌入的 ICC 配置文件。"
+msgstr "如果保存为图像则保存将被嵌入的 ICC 特性文件。"
 
 #: operations/common/image-compare.c:26
 msgid "Wrong pixels"
@@ -2324,6 +2468,35 @@ msgstr "图像渐变"
 msgid "Compute gradient magnitude and/or direction by central differences"
 msgstr "使用中心差分计算渐变量级和/或方向"
 
+#: operations/common/inner-glow.c:85
+msgid "Median fix for non-affected pixels on edges"
+msgstr "用于边缘上未受影响像素的中值修复"
+
+#: operations/common/inner-glow.c:87
+msgid ""
+"Median Blur covers unaffected pixels. Making this slider too high will make "
+"it outline-like. So only slide it as high as you need to cover thin shape "
+"corners."
+msgstr ""
+"中值模糊会覆盖未受影响的像素。将该滑块拉的太高会使其形成类似轮廓的效果。所以"
+"仅将其拉到您需要的程度来覆盖细小形状角落。"
+
+#: operations/common/inner-glow.c:171
+msgid "Inner Glow"
+msgstr "内发光"
+
+#: operations/common/inner-glow.c:173
+msgid ""
+"GEGL does an inner shadow glow effect; for more interesting use different "
+"blend mode than the default, Replace."
+msgstr ""
+"GEGL 生成内部阴影发光效果；要获得更多有趣效果可以试用不同的混合模式代替默认模"
+"式。"
+
+#: operations/common/inner-glow.c:175
+msgid "Inner Glow..."
+msgstr "内发光…"
+
 #: operations/common/introspect.c:27
 msgid "Node"
 msgstr "节点"
@@ -2334,13 +2507,13 @@ msgstr "GEGL 图形可视化工具。"
 
 #: operations/common/invert-gamma.c:52
 msgid "Invert in Perceptual space"
-msgstr "在感官空间中反转"
+msgstr "在感知空间中反转"
 
 #: operations/common/invert-gamma.c:56
 msgid ""
 "Invert the components (except alpha) perceptually, the result is the "
 "corresponding \"negative\" image."
-msgstr "感官化的反转分量（透明除外），结果为相应的“负”图像。"
+msgstr "感知化的反转分量（透明除外），结果为相应的“负”图像。"
 
 #: operations/common/invert-linear.c:54 operations/common-gpl3+/bump-map.c:45
 #: operations/workshop/connected-components.c:28
@@ -2746,11 +2919,11 @@ msgstr "细节"
 msgid "Level of emphasis on image gradient details"
 msgstr "对图像渐变细节的着重级别"
 
-#: operations/common/mantiuk06.c:1655
+#: operations/common/mantiuk06.c:1642
 msgid "Mantiuk 2006 Tone Mapping"
 msgstr "Mantiuk 2006 色调映射"
 
-#: operations/common/mantiuk06.c:1659
+#: operations/common/mantiuk06.c:1646
 msgid ""
 "Adapt an image, which may have a high dynamic range, for presentation using "
 "a low dynamic range. This operator constrains contrasts across multiple "
@@ -3079,137 +3252,189 @@ msgstr "剪裁底片灰雾"
 msgid "Clip base + fog to have a pure white output value"
 msgstr "剪裁底片灰雾以获得纯净的白色输出值"
 
-#: operations/common/negative-darkroom.c:52
-msgid "Density boost"
-msgstr "密度增大"
+#: operations/common/negative-darkroom.c:51
+msgid "Add base and fog"
+msgstr "添加底片灰雾"
 
-#: operations/common/negative-darkroom.c:53
+#: operations/common/negative-darkroom.c:52
+msgid "Artificially reintroduce base and fog."
+msgstr "人为引入底片灰雾。"
+
+#: operations/common/negative-darkroom.c:57
+msgid "Cyan density boost"
+msgstr "青色密度增大"
+
+#: operations/common/negative-darkroom.c:58
+#: operations/common/negative-darkroom.c:63
+#: operations/common/negative-darkroom.c:68
 msgid ""
 "Boost paper density to take advantage of increased dynamic range of a "
 "monitor compared to a photographic paper"
 msgstr "增大纸张密度以利用与相纸相比增强了动态范围的显示器"
 
-#: operations/common/negative-darkroom.c:57
+#: operations/common/negative-darkroom.c:62
+msgid "Density boost"
+msgstr "密度增大"
+
+#: operations/common/negative-darkroom.c:67
+msgid "Yellow density boost"
+msgstr "黄色密度增大"
+
+#: operations/common/negative-darkroom.c:72
+msgid "Contrast boost R"
+msgstr "红对比度提高"
+
+#: operations/common/negative-darkroom.c:73
+msgid ""
+"Increase red contrast for papers with fixed contrast (usually color papers)"
+msgstr "为具有固定对比度的纸张增加红色对比度（通常是彩色纸张）"
+
+#: operations/common/negative-darkroom.c:77
 msgid "Contrast boost"
 msgstr "对比度提高"
 
-#: operations/common/negative-darkroom.c:58
+#: operations/common/negative-darkroom.c:78
 msgid "Increase contrast for papers with fixed contrast (usually color papers)"
 msgstr "为具有固定对比度的纸张增加对比度（通常是彩色纸张）"
 
-#: operations/common/negative-darkroom.c:63
+#: operations/common/negative-darkroom.c:82
+msgid "Contrast boost B"
+msgstr "蓝对比度提高"
+
+#: operations/common/negative-darkroom.c:83
+msgid ""
+"Increase blue contrast for papers with fixed contrast (usually color papers)"
+msgstr "为具有固定对比度的纸张增加蓝色对比度（通常是彩色纸张）"
+
+#: operations/common/negative-darkroom.c:88
 msgid "Dodge/burn multiplier"
 msgstr "减淡/加深倍数"
 
-#: operations/common/negative-darkroom.c:64
+#: operations/common/negative-darkroom.c:89
 msgid "The f-stop of dodge/burn for pure white/black auxiliary input"
 msgstr "用于纯净白色/黑色辅助输入的减淡/加深光圈级数"
 
-#: operations/common/negative-darkroom.c:68
+#: operations/common/negative-darkroom.c:93
 msgid "Enable preflashing"
 msgstr "启用预先闪光"
 
-#: operations/common/negative-darkroom.c:69
+#: operations/common/negative-darkroom.c:94
 msgid "Show preflash controls"
 msgstr "显示预先闪光控制"
 
-#: operations/common/negative-darkroom.c:71
+#: operations/common/negative-darkroom.c:96
 msgid "Red preflash"
 msgstr "红色预闪"
 
-#: operations/common/negative-darkroom.c:72
+#: operations/common/negative-darkroom.c:97
 msgid "Preflash the negative with red light to reduce contrast of the print"
 msgstr "使用红色灯光对底片预先闪光以减小打印的对比度"
 
-#: operations/common/negative-darkroom.c:76
+#: operations/common/negative-darkroom.c:101
 msgid "Green preflash"
 msgstr "绿色预闪"
 
-#: operations/common/negative-darkroom.c:77
+#: operations/common/negative-darkroom.c:102
 msgid "Preflash the negative with green light to reduce contrast of the print"
 msgstr "使用绿色灯光对底片预先闪光以减小打印的对比度"
 
-#: operations/common/negative-darkroom.c:81
+#: operations/common/negative-darkroom.c:106
 msgid "Blue preflash"
 msgstr "蓝色预闪"
 
-#: operations/common/negative-darkroom.c:82
+#: operations/common/negative-darkroom.c:107
 msgid "Preflash the negative with blue light to reduce contrast of the print"
 msgstr "使用蓝色灯光对底片预先闪光以减小打印的对比度"
 
-#: operations/common/negative-darkroom.c:86
+#: operations/common/negative-darkroom.c:111
 msgid "Illuminant adjustment"
 msgstr "光源调整"
 
-#: operations/common/negative-darkroom.c:87
+#: operations/common/negative-darkroom.c:112
 msgid "Show illuminant controls"
 msgstr "显示光源控制"
 
-#: operations/common/negative-darkroom.c:88
+#: operations/common/negative-darkroom.c:113
 msgid "X multiplier"
 msgstr "X 倍数"
 
-#: operations/common/negative-darkroom.c:89
+#: operations/common/negative-darkroom.c:114
 msgid "Adjust the X tristimulus value for output"
 msgstr "为输出调整 X 三刺激值"
 
-#: operations/common/negative-darkroom.c:92
+#: operations/common/negative-darkroom.c:117
 msgid "Z multiplier"
 msgstr "Z 倍数"
 
-#: operations/common/negative-darkroom.c:93
+#: operations/common/negative-darkroom.c:118
 msgid "Adjust the Z tristimulus value for output"
 msgstr "为输出调整 Z 三刺激值"
 
-#: operations/common/negative-darkroom.c:386
+#: operations/common/negative-darkroom.c:437
 msgid "Negative Darkroom"
 msgstr "底片暗室"
 
-#: operations/common/negative-darkroom.c:389
-msgid "Simulate a negative film enlargement in an analog darkroom."
-msgstr "在模拟暗室中模拟底片放大。"
+#: operations/common/negative-darkroom.c:440
+msgid "Simulate a film enlargement in an analog darkroom."
+msgstr "在模拟暗室中模拟胶片放大。"
 
 #: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:2
+msgid "Kodak Professional Ultra Endura"
+msgstr "柯达专业 Ultra Endura"
+
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:3
+msgid "Kodak Professional Portra Endura"
+msgstr "柯达专业 Portra Endura"
+
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:4
+msgid "Kodak Professional Supra Endura"
+msgstr "柯达专业 Supra Endura"
+
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:5
+msgid "Kodak Ektachrome Radiance III"
+msgstr "柯达彩色反转片 Radiance III"
+
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:6
 msgid "Fujicolor Crystal Archive Digital Pearl Paper"
 msgstr "富士晶彩数码珠光纸"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:3
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:7
 msgid "Ilford Ilfobrom Galerie FB 1"
 msgstr "依尔福 Ilfobrom Galerie FB 1"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:4
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:8
 msgid "Ilford Ilfobrom Galerie FB 2"
 msgstr "依尔福 Ilfobrom Galerie FB 2"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:5
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:9
 msgid "Ilford Ilfobrom Galerie FB 3"
 msgstr "依尔福 Ilfobrom Galerie FB 3"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:6
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:10
 msgid "Ilford Ilfobrom Galerie FB 4"
 msgstr "依尔福 Ilfobrom Galerie FB 4"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:7
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:11
 msgid "Ilford Multigrade IV RC Deluxe"
 msgstr "依尔福 Multigrade IV RC Deluxe"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:8
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:12
 msgid "Foma Fomabrom C"
 msgstr "福尔玛 Fomabrom C"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:9
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:13
 msgid "Foma Fomabrom N"
 msgstr "福尔玛 Fomabrom N"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:10
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:14
 msgid "Foma Fomabrom Sp"
 msgstr "福尔玛 Fomabrom Sp"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:11
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:15
 msgid "Foma Fomabrom S"
 msgstr "福尔玛 Fomabrom S"
 
-#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:12
+#: operations/common/negative-darkroom/negative-darkroom-curve-enum.c:16
 msgid "Foma Fomabrom Variant III"
 msgstr "福尔玛 Fomabrom Variant III"
 
@@ -3439,11 +3664,11 @@ msgstr ""
 "为期望的纹理局部空间旋转使用的增加系数，该计算方法使之不利于降低饱和度的颜色"
 "且可能在彩色位置更强。"
 
-#: operations/common/newsprint.c:653
+#: operations/common/newsprint.c:662
 msgid "Newsprint"
 msgstr "报纸"
 
-#: operations/common/newsprint.c:658
+#: operations/common/newsprint.c:667
 msgid "Digital halftoning with optional modulations. "
 msgstr "带有可选调制的数字半色调处理。"
 
@@ -3566,11 +3791,11 @@ msgid ""
 "Controls the number of iterations; lower values give less plastic results"
 msgstr "控制迭代次数；降低数值获得更少可塑性结果"
 
-#: operations/common/noise-reduction.c:455
+#: operations/common/noise-reduction.c:461
 msgid "Noise Reduction"
 msgstr "降噪"
 
-#: operations/common/noise-reduction.c:459
+#: operations/common/noise-reduction.c:465
 msgid "Anisotropic smoothing operation"
 msgstr "各向异性平滑操作"
 
@@ -3640,11 +3865,11 @@ msgstr "横向扩散量"
 msgid "Vertical spread amount"
 msgstr "纵向扩散量"
 
-#: operations/common/noise-spread.c:158
+#: operations/common/noise-spread.c:183
 msgid "Noise Spread"
 msgstr "噪点扩散"
 
-#: operations/common/noise-spread.c:162
+#: operations/common/noise-spread.c:187
 msgid "Move pixels around randomly"
 msgstr "随机移动像素"
 
@@ -4257,6 +4482,500 @@ msgstr ""
 "很亮的图像）的图像。该版本与自动拉伸对比度不同在于其工作在 HSV 空间且保留色"
 "相。"
 
+#: operations/common/styles.c:29
+msgid "Color, Outline and Shadow"
+msgstr "颜色、轮廓和阴影"
+
+#: operations/common/styles.c:30
+msgid "Bevel and Inner Glow"
+msgstr "倒角和内发光"
+
+#: operations/common/styles.c:31
+msgid "Image upload and Outline Bevel"
+msgstr "图像上传和轮廓倒角"
+
+#. List of all GUI options
+#. GUI Change list in GUI
+#: operations/common/styles.c:38
+msgid "Part of filter to be displayed"
+msgstr "显示的部分滤镜"
+
+#: operations/common/styles.c:41
+msgid "Display a different part of the GUI"
+msgstr "显示用户界面的不同部分"
+
+#. Color Overlays GUI options begin here
+#: operations/common/styles.c:45
+msgid "Color overlay"
+msgstr "色彩叠加"
+
+#: operations/common/styles.c:47
+msgid "Color overlay setting"
+msgstr "色彩叠加设置"
+
+#: operations/common/styles.c:49
+msgid "Color policy"
+msgstr "色彩策略"
+
+#: operations/common/styles.c:50
+msgid "Change the blend mode of the color overlay"
+msgstr "更改色彩叠加的混合模式"
+
+#: operations/common/styles.c:57
+msgid "No Color"
+msgstr "无颜色"
+
+#: operations/common/styles.c:61
+msgid "Solid Color"
+msgstr "纯色"
+
+#. Outline's normal GUI options begin here
+#: operations/common/styles.c:67
+msgid "Enable Outline"
+msgstr "启用轮廓"
+
+#: operations/common/styles.c:68
+msgid "Disable or enable the outline"
+msgstr "禁用或启用轮廓"
+
+#: operations/common/styles.c:71
+msgid "Outline opacity"
+msgstr "轮廓不透明度"
+
+#: operations/common/styles.c:74
+msgid "Opacity of the outline"
+msgstr "轮廓的不透明度"
+
+#: operations/common/styles.c:78
+msgid "Outline X"
+msgstr "轮廓 X"
+
+#: operations/common/styles.c:79
+msgid "Horizontal outline offset"
+msgstr "水平轮廓偏移"
+
+#: operations/common/styles.c:86
+msgid "Outline Y"
+msgstr "轮廓 Y"
+
+#: operations/common/styles.c:87
+msgid "Vertical outline offset"
+msgstr "竖直轮廓偏移"
+
+#: operations/common/styles.c:101
+msgid "Outline grow shape"
+msgstr "轮廓增长形状"
+
+#: operations/common/styles.c:104
+msgid "The shape to expand or contract the outline in"
+msgstr "轮廓扩张或收缩的形状"
+
+#: operations/common/styles.c:108
+msgid "Outline blur radius"
+msgstr "轮廓模糊半径"
+
+#: operations/common/styles.c:114
+msgid "A mild blur for the outline"
+msgstr "用于轮廓的轻度模糊"
+
+#: operations/common/styles.c:118
+msgid "Outline grow radius"
+msgstr "轮廓增长半径"
+
+#: operations/common/styles.c:125
+msgid "The distance to expand the outline"
+msgstr "轮廓扩张的距离"
+
+#. Shadow's GUI options begin here
+#: operations/common/styles.c:130
+msgid "Outline’s color"
+msgstr "轮廓颜色"
+
+#: operations/common/styles.c:131
+msgid "Color of the outline (defaults to 'black') "
+msgstr "轮廓的颜色（默认为“black”）"
+
+#: operations/common/styles.c:136
+msgid "Shadow/Glow opacity"
+msgstr "阴影/辉光不透明度"
+
+#: operations/common/styles.c:140
+msgid "Shadow opacity which will also enable or disable the shadow glow effect"
+msgstr "将同样启用或禁用阴影辉光效果的阴影不透明度"
+
+#: operations/common/styles.c:144
+msgid "Shadow/Glow X"
+msgstr "阴影/辉光 X"
+
+#: operations/common/styles.c:150
+msgid "Horizontal axis of the shadow glow"
+msgstr "阴影辉光的水平坐标轴"
+
+#: operations/common/styles.c:153
+msgid "Shadow/Glow Y"
+msgstr "阴影/辉光 Y"
+
+#: operations/common/styles.c:159
+msgid "Vertical axis of the shadow glow"
+msgstr "阴影辉光的竖直坐标轴"
+
+#: operations/common/styles.c:162
+msgid "Shadow/Glow’s color"
+msgstr "阴影/辉光颜色"
+
+#. TRANSLATORS: the string 'black' should not be translated
+#: operations/common/styles.c:164
+msgid "The shadow’s color (defaults to 'black')"
+msgstr "阴影的颜色（默认为“black”）"
+
+#: operations/common/styles.c:167
+msgid "Shadow/Glow grow radius"
+msgstr "阴影/辉光增长半径"
+
+#: operations/common/styles.c:174
+msgid "The distance to expand the shadow before blurring."
+msgstr "阴影在模糊之前扩张的距离。"
+
+#: operations/common/styles.c:177
+msgid "Shadow/Glow blur radius"
+msgstr "阴影/辉光模糊半径"
+
+#: operations/common/styles.c:183
+msgid "The shadow’s blur range"
+msgstr "阴影的模糊范围"
+
+#. Bevel's GUI options begin here
+#. This is the Bevel's ENUM List listed in the GUI
+#. This is the ENUM list for bevel's emboss blend modes
+#: operations/common/styles.c:191
+msgid "Enable Bevel"
+msgstr "启用倒角"
+
+#: operations/common/styles.c:192
+msgid "Whether to add a bevel effect"
+msgstr "是否添加斜面效果"
+
+#: operations/common/styles.c:209
+msgid "Bevel blend mode"
+msgstr "斜面混合模式"
+
+#: operations/common/styles.c:210
+msgid "Blend mode of the bevel"
+msgstr "倒角斜面的混合模式"
+
+#: operations/common/styles.c:218
+msgid "Chamfer Bevel"
+msgstr "斜切斜面"
+
+#: operations/common/styles.c:220
+msgid "Bump Bevel"
+msgstr "凹凸斜面"
+
+#: operations/common/styles.c:223
+msgid "Select Bevel"
+msgstr "选择斜面"
+
+#: operations/common/styles.c:226
+msgid "Type of bevel "
+msgstr "斜面类型"
+
+#: operations/common/styles.c:232
+msgid "Bevel depth"
+msgstr "斜面深度"
+
+#: operations/common/styles.c:233
+msgid "Emboss depth for the bevel"
+msgstr "倒角斜面的浮雕深度"
+
+#: operations/common/styles.c:239
+msgid "Bevel elevation"
+msgstr "斜面海拔"
+
+#: operations/common/styles.c:240
+msgid "Emboss elevation of the bevel"
+msgstr "倒角斜面的浮雕海拔高度"
+
+#: operations/common/styles.c:247
+msgid "Bevel azimuth"
+msgstr "斜面方位角"
+
+#: operations/common/styles.c:248
+msgid "Emboss azimuth of the bevel"
+msgstr "倒角斜面的浮雕方位角"
+
+#: operations/common/styles.c:255
+msgid "Bevel radius (bump only)"
+msgstr "斜面半径（仅凹凸可用）"
+
+#: operations/common/styles.c:259
+msgid ""
+"Internal gaussian blur to inflate the bump bevel. This option does not work "
+"on chamfer"
+msgstr "使凹凸斜面膨胀的内部高斯模糊。该选项对斜切斜面无效"
+
+#: operations/common/styles.c:265
+msgid "Levels low output lighting for Bevel"
+msgstr "为斜面平整低输出光照"
+
+#: operations/common/styles.c:266
+msgid "Levels low output as a light adjustment for the bevel"
+msgstr "将低输出作为斜面的光照调整进行平整"
+
+#: operations/common/styles.c:274
+msgid "Levels high output lighting for Bevel"
+msgstr "为斜面平整高输出光照"
+
+#: operations/common/styles.c:275
+msgid "Levels high output as a light adjustment for the bevel"
+msgstr "将高输出作为斜面的光照调整进行平整"
+
+#: operations/common/styles.c:283
+msgid "Dark Bevel/ignore image mode"
+msgstr "深色斜面/忽略图像模式"
+
+#: operations/common/styles.c:284
+msgid ""
+"This instructs the bevel to ignore image details if there is an image file "
+"overlay below it. It also allows bevel to work better when the user selects "
+"darker colors. The effect is noticeable on bump bevel but barely effects "
+"chamfer bevel"
+msgstr ""
+"如果有图像文件叠加在斜面下方该选项将使斜面忽略图像细节。当用户选择较深颜色时"
+"它也可让倒角获得更好效果。这个效果在凹凸斜面上较为明显但在斜切斜面上几乎没有"
+"区别"
+
+#. This operation is extremely important for bevels with image file overlays
+#. Inner Glow GUI options begin here
+#: operations/common/styles.c:294
+msgid "Enable Inner Glow"
+msgstr "启用内发光"
+
+#: operations/common/styles.c:295
+msgid "Whether to add the inner glow effect"
+msgstr "是否添加内发光效果"
+
+#: operations/common/styles.c:304
+msgid "Normal"
+msgstr "标准"
+
+#: operations/common/styles.c:306
+msgid "Overlay"
+msgstr "叠加"
+
+#: operations/common/styles.c:308
+msgid "Screen"
+msgstr "滤色"
+
+#: operations/common/styles.c:314
+msgid "Plus"
+msgstr "相加"
+
+#: operations/common/styles.c:317
+msgid "Blend mode of Inner Glow"
+msgstr "内发光的混合模式"
+
+#: operations/common/styles.c:323
+msgid "Inner Glow's blur radius"
+msgstr "内发光的模糊半径"
+
+#: operations/common/styles.c:329
+msgid "Blur control of the inner glow"
+msgstr "对内发光的模糊控制"
+
+#: operations/common/styles.c:333
+msgid "Inner Glow's grow radius"
+msgstr "内发光的增长半径"
+
+#: operations/common/styles.c:340
+msgid "The distance to expand the inner glow before blurring"
+msgstr "在模糊前扩展内发光的距离"
+
+#: operations/common/styles.c:344
+msgid "Inner Glow's opacity"
+msgstr "内发光的不透明度"
+
+#: operations/common/styles.c:347
+msgid "Opacity of the inner glow"
+msgstr "内发光的不透明度"
+
+#: operations/common/styles.c:351
+msgid "Inner Glow's color"
+msgstr "内发光的颜色"
+
+#: operations/common/styles.c:352
+msgid "The color of the inner glow"
+msgstr "内发光的颜色"
+
+#: operations/common/styles.c:356
+msgid "Inner Glow's unmodified pixel fix"
+msgstr "内发光的未更改像素修复"
+
+#: operations/common/styles.c:358
+msgid "Cover pixels that inner glow might miss"
+msgstr "覆盖内发光可能会丢失的像素"
+
+#. Without this Inner Glow would miss many pixels around alpha defined shapes edges'
+#. Image file overlay GUI options begin here
+#: operations/common/styles.c:365
+msgid "Enable image upload"
+msgstr "启用图像上传"
+
+#: operations/common/styles.c:366 operations/common/styles.c:465
+msgid "Whether to enable or disable the image file upload."
+msgstr "是否启用或禁用图像文件的上传。"
+
+#: operations/common/styles.c:369
+msgid "Image file overlay"
+msgstr "图像文件叠加"
+
+#: operations/common/styles.c:370
+msgid ""
+"Upload an image file from your computer to be in the fill area. Allows (png, "
+"jpg, raw, svg, bmp, tif, ...)"
+msgstr "从您的计算机将图像文件上传至填充区域（png、jpg、raw、svg、bmp、tif…）"
+
+#: operations/common/styles.c:374
+msgid "Opacity of image file overlay"
+msgstr "图像文件叠加的不透明度"
+
+#: operations/common/styles.c:377
+msgid "Opacity of the image file overlay that was uploaded. "
+msgstr "上传的图像文件叠加的不透明度。"
+
+#: operations/common/styles.c:388
+msgid ""
+"Saturation adjustment of the uploaded image file or whatever is on canvas"
+msgstr "对上传的图像文件或任何在画布上对象的饱和度调整"
+
+#: operations/common/styles.c:393
+msgid ""
+"Lightness adjustment of the uploaded image file or whatever is on canvas"
+msgstr "对上传的图像文件或任何在画布上对象的亮度调整"
+
+#. Outline special options in GUI begin here
+#: operations/common/styles.c:398
+msgid "Enable advanced options on Outline (requires outline)"
+msgstr "启用轮廓高级选项（需要轮廓）"
+
+#: operations/common/styles.c:399
+msgid "Turn on advanced outline abilities"
+msgstr "开启高级轮廓能力"
+
+#: operations/common/styles.c:404
+msgid "Enable Outline Bevel (requires advanced options)"
+msgstr "启用轮廓倒角（需要高级选项）"
+
+#: operations/common/styles.c:405
+msgid "Turn on outlines ability to bevel"
+msgstr "开启轮廓的倒角能力"
+
+#: operations/common/styles.c:426
+msgid "Outline Bevel blend mode"
+msgstr "轮廓斜面混合模式"
+
+#: operations/common/styles.c:427
+msgid "Blend mode of the outline bevel"
+msgstr "轮廓斜面的混合模式"
+
+#: operations/common/styles.c:434
+msgid "Outline Bevel depth"
+msgstr "轮廓斜面深度"
+
+#: operations/common/styles.c:435
+msgid "Emboss depth for the outline bevel"
+msgstr "轮廓斜面的浮雕深度"
+
+#: operations/common/styles.c:440
+msgid "Outline Bevel elevation"
+msgstr "轮廓斜面海拔"
+
+#: operations/common/styles.c:441
+msgid "Emboss elevation for the outline bevel"
+msgstr "轮廓斜面的浮雕海拔高度"
+
+#: operations/common/styles.c:447
+msgid "Outline Bevel azimuth"
+msgstr "轮廓斜面方位角"
+
+#: operations/common/styles.c:448
+msgid "Emboss azimuth for the outline bevel"
+msgstr "轮廓斜面的浮雕方位角"
+
+#: operations/common/styles.c:455
+msgid "Outline Bevel radius"
+msgstr "轮廓斜面半径"
+
+#: operations/common/styles.c:456
+msgid "Internal gaussian blur to inflate the outline bevel"
+msgstr "使轮廓斜面膨胀的内部高斯模糊"
+
+#: operations/common/styles.c:464
+msgid "Enable image upload on Outline (requires advanced options)"
+msgstr "启用轮廓上的图像上传（需要高级选项）"
+
+#: operations/common/styles.c:469
+msgid "Outline image file overlay"
+msgstr "轮廓图像文件叠加"
+
+#: operations/common/styles.c:470
+msgid ""
+"Upload an image file from your computer to be in the outline area. Allows "
+"(png, jpg, raw, svg, bmp, tif, ...)"
+msgstr "从您的计算机将图像文件上传至轮廓区域（png、jpg、raw、svg、bmp、tif…）"
+
+#: operations/common/styles.c:475
+msgid "Outline image opacity"
+msgstr "轮廓图像不透明度"
+
+#: operations/common/styles.c:476
+msgid "Outline image opacity adjustment"
+msgstr "轮廓图像不透明度调整"
+
+#: operations/common/styles.c:481
+msgid "Levels low output lighting for Outline Bevel"
+msgstr "为轮廓斜面平整低输出光照"
+
+#: operations/common/styles.c:482
+msgid "Levels low output as a light adjustment for the outline bevel"
+msgstr "将低输出作为轮廓斜面的光照调整进行平整"
+
+#: operations/common/styles.c:489
+msgid "Levels high output lighting for Outline Bevel"
+msgstr "为轮廓斜面平整高输出光照"
+
+#: operations/common/styles.c:490
+msgid "Levels high output as a light adjustment for the outline bevel"
+msgstr "将高输出作为轮廓斜面的光照调整进行平整"
+
+#: operations/common/styles.c:498
+msgid "Outline Dark Bevel/ignore image mode"
+msgstr "轮廓深色斜面/忽略图像模式"
+
+#: operations/common/styles.c:499
+msgid ""
+"This instructs the outline bevel to ignore image details if there is an "
+"image file overlay below it. It also allows outline bevel to work better "
+"when the user selects darker colors."
+msgstr ""
+"如果有图像文件叠加在轮廓斜面下方该选项将使斜面忽略图像细节。当用户选择较深颜"
+"色时它也可让轮廓倒角获得更好效果。"
+
+#: operations/common/styles.c:1247
+msgid "GEGL Styles"
+msgstr "GEGL 样式"
+
+#: operations/common/styles.c:1250
+msgid ""
+"An engine to style text and add popular effects to alpha channel images. "
+"Effects include outline, bevel, shadow, and inner glow all in one place."
+msgstr ""
+"使文字风格化并对透明通道图像添加流行效果的引擎。包括轮廓、倒角、阴影和内发光"
+"等效果都在一个地方。"
+
+#: operations/common/styles.c:1253
+msgid "Text Styling..."
+msgstr "文本样式…"
+
 #: operations/common/svg-huerotate.c:27 operations/common/svg-matrix.c:27
 #: operations/common/svg-saturate.c:25
 msgid "Values"
@@ -4304,7 +5023,7 @@ msgid "Lowest value to be included."
 msgstr "要包含的最低值。"
 
 #: operations/common/threshold.c:33
-msgid "Highest value to be include as white."
+msgid "Highest value to be included as white."
 msgstr "要作为白色包含的最高值。"
 
 #: operations/common/threshold.c:169
@@ -4705,11 +5424,11 @@ msgstr "用于降噪的补丁大小"
 msgid "Noise standard deviation"
 msgstr "噪点标准偏差"
 
-#: operations/common-cxx/denoise-dct.cc:480
+#: operations/common-cxx/denoise-dct.cc:486
 msgid "Denoise DCT"
 msgstr "降噪 DCT"
 
-#: operations/common-cxx/denoise-dct.cc:482
+#: operations/common-cxx/denoise-dct.cc:488
 msgid "Denoising algorithm using a per-patch DCT thresholding"
 msgstr "使用每个补丁 DCT 阈值的降噪算法"
 
@@ -4998,22 +5717,6 @@ msgstr "平铺凹凸贴图"
 msgid "Azimuth"
 msgstr "方位"
 
-#: operations/common-gpl3+/bump-map.c:56 operations/common-gpl3+/emboss.c:40
-#: operations/workshop/bevel.c:91
-msgid "Elevation"
-msgstr "海拔"
-
-#. The only issue  with this filter is that emboss depth= above 15 does nothing on chamfer bevel , but works great on bump bevel.
-#. so I made an extra node just for it that only updates emboss depth=, as a result depth and sharpness' are co-existing properties
-#.
-#. I am fully aware 'depth' and 'detail' are just words used to describe the same thing.
-#: operations/common-gpl3+/bump-map.c:59 operations/common-gpl3+/emboss.c:45
-#: operations/common-gpl3+/fractal-trace.c:60
-#: operations/common-gpl3+/texturize-canvas.c:44
-#: operations/workshop/bevel.c:103
-msgid "Depth"
-msgstr "深度"
-
 #: operations/common-gpl3+/bump-map.c:74
 msgid "Waterlevel"
 msgstr "水位"
@@ -5221,11 +5924,11 @@ msgstr "不透明阈值"
 msgid "The limit above which colors remain opaque."
 msgstr "高于该限制的颜色会保持不透明。"
 
-#: operations/common-gpl3+/color-to-alpha.c:285
+#: operations/common-gpl3+/color-to-alpha.c:283
 msgid "Color to Alpha"
 msgstr "色彩转透明"
 
-#: operations/common-gpl3+/color-to-alpha.c:291
+#: operations/common-gpl3+/color-to-alpha.c:289
 msgid "Convert a specified color to transparency, works best with white."
 msgstr "将指定色彩转换为透明，对白色效果最好。"
 
@@ -5478,6 +6181,22 @@ msgstr "置换中心的 X 坐标"
 #: operations/common-gpl3+/displace.c:89
 msgid "Y coordinate of the displacement center"
 msgstr "置换中心的 Y 坐标"
+
+#: operations/common-gpl3+/displace.c:190
+msgid "Horizontal/Radial"
+msgstr "水平/径向"
+
+#: operations/common-gpl3+/displace.c:191
+msgid "Horizontal or radial per pixel input"
+msgstr "水平或径向每像素输入"
+
+#: operations/common-gpl3+/displace.c:199
+msgid "Vertical/Angular"
+msgstr "竖直/角度"
+
+#: operations/common-gpl3+/displace.c:200
+msgid "Vertical or angular per pixel input"
+msgstr "竖直或有角度的每像素输入"
 
 #: operations/common-gpl3+/displace.c:479
 msgid "Displace"
@@ -6242,31 +6961,31 @@ msgstr "强度模式"
 msgid "Use pixel luminance values"
 msgstr "使用像素的亮度值"
 
-#: operations/common-gpl3+/oilify.c:587
+#: operations/common-gpl3+/oilify.c:612
 msgid "Mask radius buffer"
 msgstr "蒙板半径缓冲区"
 
-#: operations/common-gpl3+/oilify.c:588
+#: operations/common-gpl3+/oilify.c:613
 msgid ""
 "Per pixel buffer for modulating the mask radius, expecting a scaling factor "
 "in range 0.0-1.0"
 msgstr "用于调制蒙板半径的每像素缓冲区，预期值为 0.0-1.0 范围内的缩放系数"
 
-#: operations/common-gpl3+/oilify.c:591
+#: operations/common-gpl3+/oilify.c:616
 msgid "Exponent buffer"
 msgstr "指数缓冲区"
 
-#: operations/common-gpl3+/oilify.c:592
+#: operations/common-gpl3+/oilify.c:617
 msgid ""
 "Per pixel buffer for modulating the exponent parameter, expecting a scaling "
 "factor in range 0.0-1.0"
 msgstr "用于调制指数参数的每像素缓冲区，预期值为 0.0-1.0 范围内的缩放系数"
 
-#: operations/common-gpl3+/oilify.c:603
+#: operations/common-gpl3+/oilify.c:628
 msgid "Oilify"
 msgstr "油画"
 
-#: operations/common-gpl3+/oilify.c:607
+#: operations/common-gpl3+/oilify.c:632
 msgid "Emulate an oil painting"
 msgstr "模拟油画绘制"
 
@@ -6526,10 +7245,6 @@ msgstr "如果设置，图案将有更多扭曲"
 #: operations/common-gpl3+/sinus.c:63
 msgid "Bilinear"
 msgstr "双线性"
-
-#: operations/common-gpl3+/sinus.c:67 operations/workshop/bevel.c:72
-msgid "Blend Mode"
-msgstr "混合模式"
 
 #: operations/common-gpl3+/sinus.c:72
 msgid "Power used to stretch the blend"
@@ -7137,7 +7852,7 @@ msgstr "路径"
 
 #: operations/core/cast-space.c:30 operations/core/convert-space.c:30
 msgid "File system path to ICC matrix profile to load"
-msgstr "要加载的 ICC 矩阵配置文件的文件系统路径"
+msgstr "要加载的 ICC 矩阵特性文件的文件系统路径"
 
 #: operations/core/cast-space.c:127
 msgid "Cast color space"
@@ -7194,7 +7909,7 @@ msgid ""
 "management, setting a pointer to a format overrides the string property and "
 "setting an aux pad overrides both. "
 msgstr ""
-"设置随后在管道中创建 babl-formats 使用的色彩空间，且该 ICC 配置文件将为外部色"
+"设置随后在管道中创建 babl-formats 使用的色彩空间，且该 ICC 特性文件将为外部色"
 "彩管理潜在内嵌，设置对某格式的指针将覆盖该字符串属性且设置辅助平板将覆盖全"
 "部。"
 
@@ -7255,200 +7970,200 @@ msgstr "要写入文件的路径。"
 msgid "tile size to use."
 msgstr "使用的平铺大小。"
 
-#: operations/external/ff-load.c:30
+#: operations/external/ff-load.c:31
 msgid "Path of video file to load"
 msgstr "要加载视频文件的路径"
 
-#: operations/external/ff-load.c:32
+#: operations/external/ff-load.c:33
 msgid "Frame number"
 msgstr "帧号"
 
-#: operations/external/ff-load.c:36 operations/external/gif-load.c:38
+#: operations/external/ff-load.c:37 operations/external/gif-load.c:38
 msgid "frames"
 msgstr "帧"
 
-#: operations/external/ff-load.c:37
+#: operations/external/ff-load.c:38
 msgid ""
 "Number of frames in video, updates at least when first frame has been "
 "decoded."
 msgstr "视频中的帧数，至少在第一帧被解码后会被更新。"
 
-#: operations/external/ff-load.c:41
+#: operations/external/ff-load.c:42
 msgid "audio_sample_rate"
 msgstr "audio_sample_rate"
 
-#: operations/external/ff-load.c:42
+#: operations/external/ff-load.c:43
 msgid "audio_channels"
 msgstr "audio_channels"
 
-#: operations/external/ff-load.c:44
+#: operations/external/ff-load.c:45
 msgid "frame-rate"
 msgstr "frame-rate"
 
-#: operations/external/ff-load.c:45
+#: operations/external/ff-load.c:46
 msgid "Frames per second, permits computing time vs frame"
 msgstr "每秒的帧数，表明计算时间与帧数"
 
-#: operations/external/ff-load.c:49
+#: operations/external/ff-load.c:50
 msgid "video-codec"
 msgstr "video-codec"
 
-#: operations/external/ff-load.c:50
+#: operations/external/ff-load.c:51
 msgid "audio-codec"
 msgstr "audio-codec"
 
-#: operations/external/ff-load.c:52 operations/external/ff-save.c:32
+#: operations/external/ff-load.c:53 operations/external/ff-save.c:33
 msgid "audio"
 msgstr "音频"
 
-#: operations/external/ff-load.c:868
+#: operations/external/ff-load.c:877
 msgid "FFmpeg Frame Loader"
 msgstr "FFmpeg 帧加载器"
 
-#: operations/external/ff-load.c:870
+#: operations/external/ff-load.c:879
 msgid "FFmpeg video frame importer."
 msgstr "FFmpeg 视频帧导入器。"
 
-#: operations/external/ff-save.c:30 operations/external/png-save.c:27
+#: operations/external/ff-save.c:31 operations/external/png-save.c:27
 #: operations/external/ppm-save.c:26 operations/external/rgbe-save.c:27
 msgid "Target path and filename, use '-' for stdout."
 msgstr "目标路径和文件名，请用“-”代表 stdout。"
 
-#: operations/external/ff-save.c:33
+#: operations/external/ff-save.c:34
 msgid "Audio codec"
 msgstr "音频编解码器"
 
-#: operations/external/ff-save.c:34
+#: operations/external/ff-save.c:35
 msgid ""
 "Audio codec to use, or auto to use a good default based on container format."
 msgstr "要使用的音频编解码器，或基于容器格式自动使用好的默认值。"
 
-#: operations/external/ff-save.c:35
+#: operations/external/ff-save.c:36
 msgid "audio sample rate"
 msgstr "音频采样率"
 
-#: operations/external/ff-save.c:36
+#: operations/external/ff-save.c:37
 msgid "-1 means autodetect on first audio fragment"
 msgstr "-1 表示对第一个音频片段自动检测"
 
-#: operations/external/ff-save.c:38
+#: operations/external/ff-save.c:39
 msgid "audio bitrate in kb/s"
 msgstr "音频比特率（kb/s）"
 
-#: operations/external/ff-save.c:39 operations/external/ff-save.c:47
+#: operations/external/ff-save.c:40 operations/external/ff-save.c:48
 msgid "Target encoded video bitrate in kb/s"
 msgstr "目标编码视频比特率（kb/s）"
 
-#: operations/external/ff-save.c:41
+#: operations/external/ff-save.c:42
 msgid "Frames/second"
 msgstr "帧/秒"
 
-#: operations/external/ff-save.c:44
+#: operations/external/ff-save.c:45
 msgid "Video codec"
 msgstr "视频编解码器"
 
-#: operations/external/ff-save.c:45
+#: operations/external/ff-save.c:46
 msgid ""
 "Video codec to use, or auto to use a good default based on container format."
 msgstr "要使用的视频编解码器，或基于容器格式自动使用好的默认值。"
 
-#: operations/external/ff-save.c:46
+#: operations/external/ff-save.c:47
 msgid "video bitrate in kb/s"
 msgstr "视频比特率（kb/s）"
 
-#: operations/external/ff-save.c:48
+#: operations/external/ff-save.c:49
 msgid "Video bufsize"
 msgstr "视频缓冲区大小"
 
-#: operations/external/ff-save.c:50
+#: operations/external/ff-save.c:51
 msgid "Container format"
 msgstr "容器格式"
 
-#: operations/external/ff-save.c:51
+#: operations/external/ff-save.c:52
 msgid "Container format to use, or auto to autodetect based on file extension."
 msgstr "要使用的容器格式，或基于文件扩展名自动检测。"
 
-#: operations/external/ff-save.c:54
+#: operations/external/ff-save.c:55
 msgid "global quality"
 msgstr "全局质量"
 
-#: operations/external/ff-save.c:57
+#: operations/external/ff-save.c:58
 msgid "noise reduction"
 msgstr "降噪"
 
-#: operations/external/ff-save.c:58
+#: operations/external/ff-save.c:59
 msgid "scenechange threshold"
 msgstr "场景变化阈值"
 
-#: operations/external/ff-save.c:59
+#: operations/external/ff-save.c:60
 msgid "video bitrate min"
 msgstr "最小视频比特率"
 
-#: operations/external/ff-save.c:60
+#: operations/external/ff-save.c:61
 msgid "video bitrate max"
 msgstr "最大视频比特率"
 
-#: operations/external/ff-save.c:61
+#: operations/external/ff-save.c:62
 msgid "video bitrate tolerance"
 msgstr "视频比特率容许误差"
 
-#: operations/external/ff-save.c:64
+#: operations/external/ff-save.c:65
 msgid "keyint-min"
 msgstr "keyint-min"
 
-#: operations/external/ff-save.c:65
+#: operations/external/ff-save.c:66
 msgid "trellis"
 msgstr "trellis"
 
-#: operations/external/ff-save.c:66
+#: operations/external/ff-save.c:67
 msgid "qmin"
 msgstr "qmin"
 
-#: operations/external/ff-save.c:67
+#: operations/external/ff-save.c:68
 msgid "qmax"
 msgstr "qmax"
 
-#: operations/external/ff-save.c:68
+#: operations/external/ff-save.c:69
 msgid "max_qdiff"
 msgstr "max_qdiff"
 
-#: operations/external/ff-save.c:69
+#: operations/external/ff-save.c:70
 msgid "me_range"
 msgstr "me_range"
 
-#: operations/external/ff-save.c:70
+#: operations/external/ff-save.c:71
 msgid "max_b_frames"
 msgstr "max_b_frames"
 
-#: operations/external/ff-save.c:71
+#: operations/external/ff-save.c:72
 msgid "gop-size"
 msgstr "gop-size"
 
-#: operations/external/ff-save.c:72
+#: operations/external/ff-save.c:73
 msgid "qcompress"
 msgstr "qcompress"
 
-#: operations/external/ff-save.c:73
+#: operations/external/ff-save.c:74
 msgid "qblur"
 msgstr "qblur"
 
-#: operations/external/ff-save.c:74
+#: operations/external/ff-save.c:75
 msgid "i-quant-factor"
 msgstr "i-quant-factor"
 
-#: operations/external/ff-save.c:75
+#: operations/external/ff-save.c:76
 msgid "i-quant-offset"
 msgstr "i-quant-offset"
 
-#: operations/external/ff-save.c:76
+#: operations/external/ff-save.c:77
 msgid "me-subpel-quality"
 msgstr "me-subpel-quality"
 
-#: operations/external/ff-save.c:1218
+#: operations/external/ff-save.c:1244
 msgid "FFmpeg Frame Saver"
 msgstr "FFmpeg 帧保存器"
 
-#: operations/external/ff-save.c:1220
+#: operations/external/ff-save.c:1246
 msgid "FFmpeg video output sink"
 msgstr "FFmpeg 视频输出接收端"
 
@@ -7495,7 +8210,7 @@ msgstr "无法打开 JPEG 2000 图像"
 
 #: operations/external/jp2-load.c:142
 msgid "Unable to create output color profile"
-msgstr "无法创建输出颜色配置文件"
+msgstr "无法创建输出特性文件"
 
 #: operations/external/jp2-load.c:150
 msgid "Unable to convert image to sRGB color space"
@@ -7612,11 +8327,11 @@ msgstr "使用 libjpeg 的 JPEG 图像保存器"
 
 #: operations/external/lcms-from-profile.c:24
 msgid "Source Profile"
-msgstr "源配置文件"
+msgstr "源特性文件"
 
 #: operations/external/lcms-from-profile.c:25
 msgid "The cmsHPROFILE corresponding to the ICC profile for the input data."
-msgstr "与输入数据的 ICC 配置文件对应的 cmsHPROFILE。"
+msgstr "与输入数据的 ICC 特性文件对应的 cmsHPROFILE。"
 
 #: operations/external/lcms-from-profile.c:33
 msgid "Relative Colorimetric"
@@ -7628,11 +8343,11 @@ msgstr "绝对色度"
 
 #: operations/external/lcms-from-profile.c:41
 msgid "Rendering intent"
-msgstr "渲染效果"
+msgstr "再现意图"
 
 #: operations/external/lcms-from-profile.c:44
 msgid "The rendering intent to use in the conversion."
-msgstr "转换中使用的渲染效果。"
+msgstr "转换中使用的再现意图。"
 
 #: operations/external/lcms-from-profile.c:46
 msgid "Black point compensation"
@@ -7644,7 +8359,7 @@ msgstr "使用黑点补偿的转换。"
 
 #: operations/external/lcms-from-profile.c:244
 msgid "LCMS From Profile"
-msgstr "配置文件至 LCMS"
+msgstr "特性文件至 LCMS"
 
 #: operations/external/lcms-from-profile.c:247
 msgid ""
@@ -7652,8 +8367,8 @@ msgid ""
 "The buffer's data will then be correctly managed by GEGL for further "
 "processing."
 msgstr ""
-"将输入从 ICC 颜色配置文件转换为良好定义的 babl 格式。该缓冲区的数据将为进一步"
-"处理通过 GEGL 被正确管理。"
+"将输入从 ICC 特性文件转换为良好定义的 babl 格式。该缓冲区的数据将为进一步处理"
+"通过 GEGL 被正确管理。"
 
 #: operations/external/matting-levin.c:25
 msgid "Epsilon"
@@ -7832,13 +8547,11 @@ msgstr "使用的填充不透明度"
 
 #: operations/external/path.c:54 operations/external/vector-fill.c:40
 #: operations/external/vector-stroke.c:41
-#: operations/workshop/external/ctx-script.c:26
 msgid "Vector"
 msgstr "矢量"
 
 #: operations/external/path.c:55 operations/external/vector-fill.c:41
 #: operations/external/vector-stroke.c:42
-#: operations/workshop/external/ctx-script.c:27
 msgid "A GeglVector representing the path of the stroke"
 msgstr "一个表示笔廓路径的 GeglVector"
 
@@ -8035,11 +8748,11 @@ msgstr "保存到 GdkPixbuf"
 msgid "Store image in a GdkPixbuf."
 msgstr "将图像保存到 GdkPixbuf 中。"
 
-#: operations/external/sdl2-display.c:196
+#: operations/external/sdl2-display.c:197
 msgid "SDL2 Display"
 msgstr "SDL2 显示"
 
-#: operations/external/sdl2-display.c:199
+#: operations/external/sdl2-display.c:200
 msgid ""
 "Displays the input buffer in an SDL2 window (restricted to one display op/"
 "process, due to SDL2 implementation issues)."
@@ -8054,11 +8767,11 @@ msgstr "图标标题"
 msgid "Icon to be used for output window"
 msgstr "用于输出窗口的图标"
 
-#: operations/external/sdl-display.c:168
+#: operations/external/sdl-display.c:169
 msgid "SDL Display"
 msgstr "SDL 显示"
 
-#: operations/external/sdl-display.c:171
+#: operations/external/sdl-display.c:172
 msgid ""
 "Displays the input buffer in an SDL window (restricted to one display op/"
 "process, due to SDL implementation issues)."
@@ -8190,8 +8903,8 @@ msgid "use floating point"
 msgstr "使用浮点"
 
 #: operations/external/tiff-save.c:31
-msgid "floating point -1 means auto, 0 means integer 1 meant float."
-msgstr "浮点 -1 代表自动，0 代表整型 1 代表浮点。"
+msgid "floating point -1 means auto, 0 means integer, 1 means float."
+msgstr "浮点 -1 代表自动，0 代表整型，1 代表浮点。"
 
 #: operations/external/tiff-save.c:825
 msgid "TIFF File Saver"
@@ -8752,7 +9465,7 @@ msgid ""
 "modifications."
 msgstr ""
 "与 ACES RRT 近似的 HDR 到 SDR 校对滤镜/映射曲线（参考渲染变换）。当向该操作投"
-"送场景参考的图像时，其结果与变换至 sRGB 的显示参考或使用普通 ICC 矩阵配置文件"
+"送场景参考的图像时，其结果与变换至 sRGB 的显示参考或使用普通 ICC 矩阵特性文件"
 "作为 ODT 的输出显示相适应。注意当前状态下仅有亮度与 ACES RRT 近似；不包括高光"
 "和阴影的降饱和度及红色色相修改。"
 
@@ -8825,11 +9538,11 @@ msgstr "平滑"
 msgid "Level of smoothness"
 msgstr "平滑的级别"
 
-#: operations/workshop/bilateral-filter-fast.c:501
+#: operations/workshop/bilateral-filter-fast.c:505
 msgid "Bilateral Box Filter"
 msgstr "双向盒子滤镜"
 
-#: operations/workshop/bilateral-filter-fast.c:506
+#: operations/workshop/bilateral-filter-fast.c:510
 msgid ""
 "A fast approximation of bilateral filter, using a box-filter instead of a "
 "gaussian blur."
@@ -8850,104 +9563,6 @@ msgstr "模糊结果取自对行相邻区域颜色的平均。"
 #: operations/workshop/boxblur.c:75
 msgid "BoxBlur"
 msgstr "盒子模糊"
-
-#: operations/workshop/bevel.c:47
-msgid "Chamfer"
-msgstr "倒角"
-
-#: operations/workshop/bevel.c:49
-msgid "Bump"
-msgstr "凹凸"
-
-#: operations/workshop/bevel.c:52
-msgid "Bevel Type"
-msgstr "斜面类型"
-
-#: operations/workshop/bevel.c:55
-msgid "The family of bevel to use"
-msgstr "要使用的斜面类型"
-
-#: operations/workshop/bevel.c:59
-msgid "None (for use with GIMPs blending options)"
-msgstr "无（用于 GIMP 混合选项）"
-
-#: operations/workshop/bevel.c:61
-msgid "Hard Light"
-msgstr "硬光"
-
-#: operations/workshop/bevel.c:63
-msgid "Multiply"
-msgstr "正片叠底"
-
-#: operations/workshop/bevel.c:65
-msgid "Color Dodge"
-msgstr "颜色减淡"
-
-#: operations/workshop/bevel.c:67
-msgid "Darken"
-msgstr "变暗"
-
-#: operations/workshop/bevel.c:69
-msgid "Lighten"
-msgstr "变亮"
-
-#: operations/workshop/bevel.c:75
-msgid ""
-"What blending mode the bevel's emboss will be. Light Map is a special blend "
-"mode that allows users to extract the filters output as a light map which "
-"should be put on a layer above or be used with Gimp's blending options."
-msgstr ""
-"倒角凸起将会成为的混合模式。光照映射是一种允许用户提取滤镜输出作为光照映射放"
-"置在图层上方或与 GIMP 混合选项配合使用的特殊混合模式。"
-
-#: operations/workshop/bevel.c:78
-msgid "Distance Map Setting"
-msgstr "距离映射设置"
-
-#: operations/workshop/bevel.c:80
-msgid ""
-"Distance Map is unique to chamfer bevel and has three settings that alter "
-"the structure of the chamfer."
-msgstr "距离映射对于倒角斜面是唯一的且具有三种改变倒角结构的设置。"
-
-#: operations/workshop/bevel.c:88
-msgid "Radius of softening for making bump of the shape."
-msgstr "形成该形状凹凸的柔化半径。"
-
-#: operations/workshop/bevel.c:92
-msgid "Elevation angle of the Bevel."
-msgstr "斜面的高度角。"
-
-#: operations/workshop/bevel.c:104
-msgid "Emboss depth - Brings out depth and detail of the bump bevel."
-msgstr "凸起深度 - 显示凹凸斜面的深度和细节。"
-
-#: operations/workshop/bevel.c:108
-msgid "Light Angle"
-msgstr "光照角度"
-
-#: operations/workshop/bevel.c:109
-msgid "Direction of a light source illuminating and shading the bevel."
-msgstr "光源照明和着色斜面的方向。"
-
-#: operations/workshop/bevel.c:299
-msgid "Bevel"
-msgstr "斜面"
-
-#: operations/workshop/bevel.c:301
-msgid ""
-"Two bevel effects in one place, Chamfer - which simulates lighting of "
-"chamfered 3D-edges, and Bump - the second make a 3D inflation effect by an "
-"emboss covering a blur. Both bevels benefit from color filled alpha defined "
-"shapes."
-msgstr ""
-"同一位置的两个斜面效果：倒角 - 模拟倒角 3D 边缘的光照；凹凸 - 第二个通过覆盖"
-"一层模糊的凸起形成一种 3D 膨胀效果。两种斜面都得益于透明定义形状所填充的颜"
-"色。"
-
-#: operations/workshop/bevel.c:303
-msgid "Bevel..."
-msgstr "斜面…"
 
 #: operations/workshop/connected-components.c:25
 msgid "Separator"
@@ -8981,7 +9596,7 @@ msgstr "标准化输出到范围 [基数,基数+步长]"
 msgid "Connected Components"
 msgstr "连接的分量"
 
-#: operations/workshop/connected-components.c:290
+#: operations/workshop/connected-components.c:292
 msgid ""
 "Fills each connected region of the input, separated from the rest of the "
 "input by a given color, with a unique color."
@@ -9027,14 +9642,6 @@ msgstr "同样"
 msgid "Test op to do a 1:1 map of input to output, while sampling"
 msgstr "采样时做一个输入到输出的 1:1 映射来测试操作"
 
-#: operations/workshop/external/ctx-script.c:126
-msgid "Ctx script"
-msgstr "Ctx 脚本"
-
-#: operations/workshop/external/ctx-script.c:128
-msgid "Renders a ctx vector graphics"
-msgstr "渲染 ctx 矢量图形"
-
 #: operations/workshop/external/gluas.c:29
 msgid "Script"
 msgstr "脚本"
@@ -9074,10 +9681,6 @@ msgid ""
 msgstr ""
 "像素级别的滤镜/合成 lua 脚本原型。参阅 http://pippin.gimp.org/image-"
 "processing/ 获取详情。"
-
-#: operations/workshop/external/paint-select.cc:30
-msgid "Add"
-msgstr "添加"
 
 #: operations/workshop/external/paint-select.cc:31
 msgid "Subtract"
@@ -9298,8 +9901,8 @@ msgid ""
 "specified line in the input buffer, plotted in a buffer of the specified "
 "size."
 msgstr ""
-"在指定大小缓冲区中策划的沿输入缓冲区中指定线条为红色、绿色和蓝色分量渲染亮度"
-"配置文件。"
+"在输入缓冲区中沿着指定线为红色、绿色和蓝色分量渲染亮度特性文件，绘制在指定大"
+"小的缓冲区中。"
 
 #: operations/workshop/external/spyrograph.c:27
 msgid "Spyrograph"
@@ -9408,7 +10011,7 @@ msgstr "图像边缘是否也要播种"
 msgid "Voronoi Diagram"
 msgstr "沃罗诺伊图"
 
-#: operations/workshop/external/voronoi-diagram.cc:531
+#: operations/workshop/external/voronoi-diagram.cc:533
 msgid "Paints each non-seed pixel with the color of the nearest seed pixel."
 msgstr "使用最近种子像素的颜色绘制每个非种子像素。"
 
@@ -9487,35 +10090,6 @@ msgstr "渐变映射"
 #: operations/workshop/gradient-map.c:245
 msgid "Applies a color gradient."
 msgstr "应用色彩渐变。"
-
-#: operations/workshop/inner-glow.c:96
-msgid "Median fix for non-effected pixels on edges"
-msgstr "用于边缘上未受影响像素的中值修复"
-
-#: operations/workshop/inner-glow.c:98
-msgid ""
-"Median Blur covers uneffected pixels. Making this slider too high will make "
-"it outline-like. So only slide it has high as you need to cover thin shape "
-"corners.'"
-msgstr ""
-"中值模糊会覆盖未受影响的像素。将该滑块拉的太高会使其形成类似轮廓的效果。所以"
-"仅将其拉到您需要的程度来覆盖细小形状角落。"
-
-#: operations/workshop/inner-glow.c:182
-msgid "Inner Glow"
-msgstr "内发光"
-
-#: operations/workshop/inner-glow.c:184
-msgid ""
-"GEGL does an inner shadow glow effect; for more interesting use different "
-"blend mode than the default, Replace."
-msgstr ""
-"GEGL 生成内部阴影发光效果；要获得更多有趣效果可以试用不同的混合模式代替默认模"
-"式。"
-
-#: operations/workshop/inner-glow.c:186
-msgid "Inner Glow..."
-msgstr "内发光…"
 
 #: operations/workshop/integral-image.c:25
 msgid "squared integral"
@@ -9614,6 +10188,12 @@ msgid ""
 "Shuffles pixels, and quantization with neighbors to optimize dither, by "
 "shuffling neighboring pixels."
 msgstr "混合像素，通过混合邻近像素，并用邻近像素量化来优化递色。"
+
+#~ msgid "Ctx script"
+#~ msgstr "Ctx 脚本"
+
+#~ msgid "Renders a ctx vector graphics"
+#~ msgstr "渲染 ctx 矢量图形"
 
 #~ msgid "Soft Light"
 #~ msgstr "柔光"
