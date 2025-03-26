@@ -16,7 +16,6 @@ gegl_workshop_sources = files(
   'glassoverlay.c',
   'gradient-map.c',
   'integral-image.c',
-  'osg.c',
   'rawbayer-load.c',
   'segment-kmeans.c',
   'shuffle-search.c',
