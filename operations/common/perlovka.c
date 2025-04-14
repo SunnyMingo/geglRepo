@@ -93,6 +93,13 @@ void normalize (int *data, gint size);
 
 void read_options (GeglOperation *operation, PerlovkaOptions *options);
 
+typedef struct
+{
+  GeglOperation *operation;
+  double tick_size;
+  double position;
+} PositionContext;
+
 static void
 prepare (GeglOperation *operation)
 {
@@ -197,12 +204,21 @@ move_and_shrink(guint16 *buffer, gint radius, gint components, gint width, gint 
     }
 }
 
+static void
+progress (void *pc)
+{
+  PositionContext *context = pc;
+  context->position += context->tick_size;
+  gegl_operation_progress (context->operation, context->position, _("Perlovka working..."));
+}
+
 static gboolean
 process (GeglOperation *operation, GeglBuffer *input, GeglBuffer *output,
          const GeglRectangle *roi, gint level)
 {
   PerlovkaOptions options;
   GeglRectangle compute = gegl_operation_get_required_for_output (operation, "input", roi);
+  PositionContext position_context;
   const Babl *format = babl_format (format_code);
   guint16 *buffer, *pbuffer;
   int *perlovka_data, *pdata, *pend;
@@ -211,20 +227,18 @@ process (GeglOperation *operation, GeglBuffer *input, GeglBuffer *output,
   gint width = compute.width;
   gint height = compute.height;
   gint size = width * height;
-  double tick_size = 1 / components;
-  double position = -tick_size;
 
-  void progress (void)
-  {
-    position += tick_size;
-    gegl_operation_progress (operation, position, _("Perlovka working..."));
-  }
+  position_context.operation = operation;
+  position_context.tick_size = 1 / components;
+  position_context.position = -position_context.tick_size;
 
   options.width = width;
   options.height = height;
   options.progress = progress;
+  options.context = &position_context;
+
   read_options (operation, &options);
-  progress ();
+  progress (&position_context);
 
   buffer = g_new (guint16, components * size);
   perlovka_data = g_new (int, size);
@@ -281,7 +295,7 @@ gegl_op_class_init (GeglOpClass *klass)
 
   gegl_operation_class_set_keys (operation_class,
     "title", _("Perlovka Degranulation"),
-    "name", "sundersb:perlovka",
+    "name", "gegl:perlovka",
     "categories", "enhance:noise-reduction",
     "description", _("Reduces granularity in photo films"),
     "gimp:menu-path", "<Image>/Filters/Enhance",
