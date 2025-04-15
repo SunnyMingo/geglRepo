@@ -24,16 +24,16 @@
 enum_start (gegl_perlovka_grid)
   enum_value (GEGL_PERLOVKA_GRID_ODD, "odd", N_("Odd"))
   enum_value (GEGL_PERLOVKA_GRID_EVEN, "even", N_("Even"))
-  enum_value (GEGL_PERLOVKA_GRID_BOTH, "both", N_ ("Both"))
+  enum_value (GEGL_PERLOVKA_GRID_BOTH, "both", N_("Both"))
 enum_end (GeglPerlovkaGrid)
 
 enum_start (gegl_perlovka_matching)
-  enum_value (GEGL_PERLOVKA_MATCHING_STRICT, "strict",N_("Strict"))
+  enum_value (GEGL_PERLOVKA_MATCHING_STRICT, "strict", N_("Strict"))
   enum_value (GEGL_PERLOVKA_MATCHING_SOFT, "soft", N_("Soft"))
 enum_end (GeglPerlovkaMatching)
 
 enum_start (gegl_perlovka_resolver)
-  enum_value (GEGL_PERLOVKA_RESOLVER_MINIMAL, "minimal",N_("Minimal"))
+  enum_value (GEGL_PERLOVKA_RESOLVER_MINIMAL, "minimal", N_("Minimal"))
   enum_value (GEGL_PERLOVKA_RESOLVER_LEAST, "leastOfMax", N_("LeastOfMax"))
   enum_value (GEGL_PERLOVKA_RESOLVER_LARGEST, "largestOfMin", N_("LargestOfMin"))
   enum_value (GEGL_PERLOVKA_RESOLVER_MAXIMAL, "maximal", N_("Maximal"))
@@ -51,7 +51,8 @@ property_int (iterations, _("Iterations"), 5)
   ui_range (1, 100)
 
 property_enum (grid, _("Grid"),
-              GeglPerlovkaGrid, gegl_perlovka_grid, GEGL_PERLOVKA_GRID_ODD)
+              GeglPerlovkaGrid, gegl_perlovka_grid,
+              GEGL_PERLOVKA_GRID_ODD)
   description (_("Grain detection grid"))
 
 property_enum (matching, _("Matching mode"),
@@ -89,8 +90,6 @@ property_boolean (field_matching, _("Field matching"), FALSE)
 
 char *format_code = "CIE Lab u16";
 
-void normalize (int *data, gint size);
-
 void read_options (GeglOperation *operation, PerlovkaOptions *options);
 
 typedef struct
@@ -105,6 +104,11 @@ prepare (GeglOperation *operation)
 {
   const Babl *space = gegl_operation_get_source_space (operation, "input");
   const Babl *format = babl_format_with_space (format_code, space);
+
+  GeglOperationAreaFilter *area = GEGL_OPERATION_AREA_FILTER (operation);
+
+  area->left = area->right = area->top = area->bottom =
+      GEGL_PROPERTIES (operation)->radius;
 
   gegl_operation_set_format (operation, "input", format);
   gegl_operation_set_format (operation, "output", format);
@@ -216,6 +220,7 @@ static gboolean
 process (GeglOperation *operation, GeglBuffer *input, GeglBuffer *output,
          const GeglRectangle *roi, gint level)
 {
+    
   PerlovkaOptions options;
   GeglRectangle compute = gegl_operation_get_required_for_output (operation, "input", roi);
   PositionContext position_context;
