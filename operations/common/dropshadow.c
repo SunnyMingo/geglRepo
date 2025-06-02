@@ -14,6 +14,7 @@
  * License along with GEGL; if not, see <https://www.gnu.org/licenses/>.
  *
  * Copyright 2006, 2010 Øyvind Kolås <pippin@gimp.org>
+ * 2024 Sam Lester (random seed and knock out abilities like my SSG plugin.
  */
 
 #include "config.h"
@@ -21,7 +22,6 @@
 
 
 #ifdef GEGL_PROPERTIES
-
 /* Should correspond to GeglMedianBlurNeighborhood in median-blur.c */
 enum_start (gegl_dropshadow_grow_shape)
   enum_value (GEGL_DROPSHADOW_GROW_SHAPE_SQUARE,  "square",  N_("Square"))
@@ -76,6 +76,10 @@ property_double (opacity, _("Opacity"), 0.5)
   ui_range      (0.0, 1.0)
   ui_steps      (0.01, 0.10)
 
+property_boolean (knockout, _("Knockout"), FALSE)
+    description (_("Remove the original content while keeping the shadow"))
+
+
 #else
 
 #define GEGL_OP_META
@@ -89,6 +93,15 @@ typedef struct
   GeglNode *input;
   GeglNode *grow;
   GeglNode *darken;
+  GeglNode *blur;
+  GeglNode *opacity;
+  GeglNode *color;
+  GeglNode *translate;
+  GeglNode *over;
+  GeglNode *dstout;
+  GeglNode *nothing;
+  GeglNode *alpha_clip;
+  GeglNode *output;
 } State;
 
 static void
@@ -97,17 +110,23 @@ update_graph (GeglOperation *operation)
   GeglProperties *o = GEGL_PROPERTIES (operation);
   State *state = o->user_data;
   if (!state) return;
+  GeglNode *xgrow;
+  GeglNode *xover;
 
   if (fabs (o->grow_radius) > 0.0001)
-  {
-    gegl_node_link_many (state->input, state->grow, state->darken, NULL);
-  }
+  xgrow = state->grow;
   else
-  {
-    gegl_node_link_many (state->input, state->darken, NULL);
-  }
-}
+  xgrow = state->nothing;
 
+  if (o->knockout) xover  = state->dstout;
+  if (!o->knockout) xover  = state->over;
+
+  gegl_node_link_many (state->input, xgrow, state->darken,  state->blur,  state->opacity, state->translate, xover, state->alpha_clip, state->output,
+                       NULL);
+  gegl_node_connect (xover, "aux", state->input, "output");
+  gegl_node_connect (state->darken, "aux", state->color, "output");
+
+}
 
 /* in attach we hook into graph adding the needed nodes */
 static void
@@ -115,14 +134,14 @@ attach (GeglOperation *operation)
 {
   GeglProperties *o = GEGL_PROPERTIES (operation);
   GeglNode  *gegl = operation->node;
-  GeglNode  *input, *output, *over, *translate, *opacity, *grow, *blur, *darken, *color;
+  GeglNode  *input, *output, /* *over, *translate, *opacity, */ *grow, *blur, *darken, *alpha_clip, *color;
   GeglColor *black_color = gegl_color_new ("rgb(0.0,0.0,0.0)");
 
   input     = gegl_node_get_input_proxy (gegl, "input");
   output    = gegl_node_get_output_proxy (gegl, "output");
-  over      = gegl_node_new_child (gegl, "operation", "gegl:over", NULL);
+/*  over      = gegl_node_new_child (gegl, "operation", "gegl:over", NULL);
   translate = gegl_node_new_child (gegl, "operation", "gegl:translate", NULL);
-  opacity   = gegl_node_new_child (gegl, "operation", "gegl:opacity", NULL);
+  opacity   = gegl_node_new_child (gegl, "operation", "gegl:opacity", NULL);*/
   blur      = gegl_node_new_child (gegl, "operation", "gegl:gaussian-blur",
                                          "clip-extent", FALSE,
                                          "abyss-policy", 0,
@@ -132,31 +151,42 @@ attach (GeglOperation *operation)
                                          "alpha-percentile", 100.0,
                                          "abyss-policy",     GEGL_ABYSS_NONE,
                                          NULL);
+  alpha_clip      = gegl_node_new_child (gegl, "operation", "gegl:alpha-clip",
+                                         NULL);
   darken    = gegl_node_new_child (gegl, "operation", "gegl:src-in", NULL);
   color     = gegl_node_new_child (gegl, "operation", "gegl:color",
                                    "value", black_color,
                                    NULL);
+                                   
   State *state = g_malloc0 (sizeof (State));
   o->user_data = state;
-  state->input = input;
   state->grow = grow;
   state->darken = darken;
-
+  state->blur = blur;
+  state->alpha_clip = alpha_clip;
+  state->color  = color;
+  state->input     = input     = gegl_node_get_input_proxy (gegl, "input");
+  state->output    = output    = gegl_node_get_output_proxy (gegl, "output");
+  state->over  = gegl_node_new_child (gegl, "operation", "gegl:over", NULL);
+  state->translate  = gegl_node_new_child (gegl, "operation", "gegl:translate", NULL);
+  state->dstout  = gegl_node_new_child (gegl, "operation", "gegl:dst-out", NULL);
+  state->nothing    = gegl_node_new_child (gegl, "operation", "gegl:nop", NULL);
+  state->opacity    = gegl_node_new_child (gegl, "operation", "gegl:opacity", NULL);
   g_object_unref (black_color);
 
-  gegl_node_link_many (input, grow, darken, blur, opacity, translate, over, output,
+  gegl_node_link_many (input, grow, darken, blur, /*opacity,  translate, over,*/ alpha_clip, output,
                        NULL);
-  gegl_node_connect (over, "aux", input, "output");
+/*  gegl_node_connect (over, "aux", input, "output"); */
   gegl_node_connect (darken, "aux", color, "output");
 
   gegl_operation_meta_redirect (operation, "grow-shape", grow, "neighborhood");
   gegl_operation_meta_redirect (operation, "grow-radius", grow, "radius");
   gegl_operation_meta_redirect (operation, "radius", blur, "std-dev-x");
   gegl_operation_meta_redirect (operation, "radius", blur, "std-dev-y");
-  gegl_operation_meta_redirect (operation, "x", translate, "x");
-  gegl_operation_meta_redirect (operation, "y", translate, "y");
+  gegl_operation_meta_redirect (operation, "x", state->translate, "x");
+  gegl_operation_meta_redirect (operation, "y", state->translate, "y");
   gegl_operation_meta_redirect (operation, "color", color, "value");
-  gegl_operation_meta_redirect (operation, "opacity", opacity, "value");
+  gegl_operation_meta_redirect (operation, "opacity", state->opacity, "value");
 }
 
 static void
@@ -177,8 +207,8 @@ gegl_op_class_init (GeglOpClass *klass)
   operation_class->attach      = attach;
   operation_meta_class->update = update_graph;
 
-  object_class               = G_OBJECT_CLASS (klass); 
-  object_class->dispose      = dispose; 
+  object_class               = G_OBJECT_CLASS (klass);
+  object_class->dispose      = dispose;
 
   gegl_operation_class_set_keys (operation_class,
     "name",        "gegl:dropshadow",
