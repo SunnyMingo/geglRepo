@@ -13,6 +13,7 @@ gegl_workshop_sources = files(
   'ditto.c',
   'band-tune.c',
   'gcr.c',
+  'glassoverlay.c',
   'gradient-map.c',
   'integral-image.c',
   'rawbayer-load.c',
